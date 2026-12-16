@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creator Hub</title>
+<meta name="description" content="Creator Hub: brand deals, media kit, launches and goals in one offline page.">
+<meta name="theme-color" content="#22C7B8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Creator Hub">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237B2FF7'/%3E%3Cpath d='M20 44V20h10a8 8 0 0 1 0 16h-4v8z M26 30h4a2 2 0 0 0 0-4h-4z' fill='%23fff'/%3E%3Ccircle cx='44' cy='40' r='5' fill='%2322C7B8'/%3E%3C/svg%3E">
+<!--
+  CREATOR HUB — single-file, offline, no login.
+  Everything the buyer types is saved in this browser's local storage.
+  Seller settings (shop name, support email) are at the top of the <script> below.
+-->
+<style>
+:root{
+  --bg:#22C7B8; --card:#FFFFFF; --text:#1B1530; --accent:#7B2FF7; --on-accent:#FFFFFF;
+  --muted:rgba(27,21,48,.66); --line:rgba(27,21,48,.14); --accent-soft:rgba(123,47,247,.13);
+  --font-main:'Arial Black','Helvetica Neue',Arial,sans-serif;
+  --font-caption:system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --font-accent:Futura,'Century Gothic','Avenir Next',Avenir,'Trebuchet MS',sans-serif;
+  --radius:20px; --tab-h:70px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-caption);font-size:17px;line-height:1.45;
+  min-height:100vh;padding-bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 28px);-webkit-tap-highlight-color:transparent}
+body[data-page="setup"]{padding-bottom:40px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 0 10px}
+.topbar .wrap{display:flex;align-items:center;gap:10px}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 15px var(--font-main);text-transform:uppercase;letter-spacing:.04em}
+.mark i{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:var(--on-accent);font-style:normal;font-size:16px}
+.saved{margin-left:auto;font:700 12px var(--font-accent);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+.menubtn{min-width:48px;height:48px;border-radius:14px;border:0;background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;cursor:pointer;font:800 13px var(--font-accent);text-transform:uppercase;letter-spacing:.05em}
+body[data-page="setup"] .menubtn{display:none}
+
+/* ---------- headings ---------- */
+h1,h2,h3,.hl{font-family:var(--font-main);text-transform:uppercase;font-weight:900;letter-spacing:.01em;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,8.5vw,44px)}
+h2{font-size:21px}
+h3{font-size:16px}
+.phead{display:flex;align-items:flex-start;gap:12px;margin:10px 0 6px}
+.phead > div{flex:1}
+.sub{margin:8px 0 0;color:var(--muted);font-size:16px}
+.helpbtn{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--text);background:transparent;font:900 20px var(--font-accent);cursor:pointer}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:0 3px 0 rgba(0,0,0,.07)}
+.card > h2:first-child,.card > .ctitle:first-child{margin-bottom:14px}
+.ctitle{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ctitle small{font:700 13px var(--font-accent);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.center{text-align:center}
+
+/* ---------- help box ---------- */
+.help{background:var(--card);border-radius:var(--radius);padding:18px 20px;margin:16px 0;border-left:8px solid var(--accent)}
+.help-t{font:900 15px var(--font-main);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.help ol{margin:6px 0 4px;padding-left:22px}
+.help li{margin:6px 0}
+.link{background:none;border:0;padding:10px 0;min-height:44px;color:var(--accent);font:800 14px var(--font-accent);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- buttons ---------- */
+.btn{min-height:56px;border-radius:16px;padding:0 20px;border:0;background:var(--accent);color:var(--on-accent);
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;cursor:pointer;
+  font:800 16px var(--font-accent);text-transform:uppercase;letter-spacing:.05em;text-decoration:none;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn.soft{background:linear-gradient(var(--accent-soft),var(--accent-soft)),var(--card);color:var(--accent)}
+.btn.ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
+.btn.danger{background:transparent;color:#B3261E;border:2px solid rgba(179,38,30,.35)}
+.btn.sm{min-height:46px;font-size:14px;border-radius:12px;padding:0 14px}
+.btn.inline{width:auto;display:inline-flex}
+.btn + .btn,.btnrow + .btn{margin-top:10px}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.btnrow .btn{margin-top:0}
+.stack > * + *{margin-top:10px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- form fields ---------- */
+.field{margin:0 0 16px}
+.field:last-child{margin-bottom:0}
+.field label,.lbl{display:block;font:800 13px var(--font-accent);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:7px}
+input,textarea,select{width:100%;min-height:54px;font-size:17px;font-family:var(--font-caption);color:var(--text);background:var(--card);
+  border:2px solid var(--line);border-radius:14px;padding:13px 14px;-webkit-appearance:none;appearance:none}
+textarea{resize:vertical;min-height:96px;line-height:1.45}
+select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+::placeholder{color:var(--muted);opacity:.85}
+.hint{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .field{margin-bottom:16px}
+
+/* ---------- [FILL IN] marker ---------- */
+.fillin{display:inline-block;background:#FFF1A8;color:#4D3B00;font:800 12px/1.4 var(--font-accent);letter-spacing:.04em;padding:3px 8px;border-radius:6px;vertical-align:middle;max-width:100%}
+#view:focus{outline:none}
+
+/* ---------- KPI tiles ---------- */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.kpi{background:var(--card);border:0;border-radius:var(--radius);padding:16px;min-height:118px;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3px 0 rgba(0,0,0,.07)}
+.kpi .num{font:900 34px/1 var(--font-accent);letter-spacing:-.01em;word-break:break-word}
+.kpi .lab{font:800 12px var(--font-accent);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.kpi .edit{font-size:12px;color:var(--accent);font-weight:700}
+
+/* ---------- lists / checklist ---------- */
+.list{margin:0 0 12px}
+.row{display:flex;align-items:center;gap:8px;min-height:58px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row input,.row textarea{border:0;min-height:50px;padding:13px 8px;background:transparent;border-radius:10px;flex:1;min-width:0;resize:none;overflow:hidden;line-height:1.4}
+.row input:focus,.row textarea:focus{box-shadow:0 0 0 3px var(--accent-soft)}
+.row.done textarea{text-decoration:line-through;color:var(--muted)}
+.check{flex:none;width:34px;height:34px;border-radius:11px;border:3px solid var(--accent);background:transparent;cursor:pointer;display:grid;place-items:center;color:var(--on-accent);padding:0}
+.check.on{background:var(--accent)}
+.check svg{width:18px;height:18px}
+.x{flex:none;width:46px;height:46px;border:0;background:transparent;color:var(--muted);font-size:26px;line-height:1;border-radius:12px;cursor:pointer}
+.x:hover{background:var(--accent-soft)}
+.progress{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0 14px}
+.progress span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.empty{text-align:center;padding:22px 8px;color:var(--muted)}
+.empty b{display:block;color:var(--text);font:900 18px var(--font-main);text-transform:uppercase;margin-bottom:6px}
+
+/* ---------- chips / pills / segmented ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:8px -2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:46px;padding:0 16px;border-radius:999px;border:2px solid transparent;background:var(--card);cursor:pointer;
+  font:800 14px var(--font-accent);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.chip.on{background:var(--accent);color:var(--on-accent)}
+.chip .n{opacity:.7;margin-left:4px}
+.card .chip{border-color:var(--line)}
+.card .chip.on{border-color:var(--accent)}
+.wrapchips{flex-wrap:wrap;overflow:visible}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:var(--card);padding:6px;border-radius:18px;margin:14px 0}
+.seg button{min-height:50px;border:0;border-radius:13px;background:transparent;cursor:pointer;font:900 15px var(--font-accent);text-transform:uppercase;letter-spacing:.06em}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font:800 12px var(--font-accent);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.s-pitched{background:#ECEAF2;color:#433E5C}.s-booked{background:#DCEAFF;color:#0B4DB3}.s-filming{background:#FFE7D1;color:#8F3F00}
+.s-submitted{background:#F0E2FF;color:#5E17BF}.s-live{background:#D9F5E3;color:#0D6B33}.s-done{background:#E4E4E4;color:#2E2E2E}
+.i-none{background:#ECEAF2;color:#433E5C}.i-sent{background:#DCEAFF;color:#0B4DB3}.i-paid{background:#D9F5E3;color:#0D6B33}.i-overdue{background:#FFE0DE;color:#A1201A}
+
+/* ---------- deal + launch cards ---------- */
+.item{background:var(--card);border-radius:var(--radius);margin:12px 0;box-shadow:0 3px 0 rgba(0,0,0,.07);overflow:hidden}
+.item-main{display:block;width:100%;text-align:left;border:0;background:transparent;padding:18px 18px 12px;cursor:pointer}
+.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.item-name{font:900 19px var(--font-main);text-transform:uppercase;line-height:1.1;word-break:break-word}
+.item-meta{margin-top:8px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:4px 12px}
+.item-meta .late{color:#B3261E;font-weight:800}
+.item-foot{display:flex;gap:8px;padding:0 18px 16px;flex-wrap:wrap}
+.item-foot .btn{flex:1;width:auto;min-width:140px}
+
+/* ---------- deadlines ---------- */
+.due{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:transparent;padding:12px 0;min-height:60px;border-bottom:1px solid var(--line);cursor:pointer}
+.due:last-child{border-bottom:0}
+.due-date{flex:none;width:58px;text-align:center;border-radius:12px;background:var(--accent-soft);padding:6px 0;font:900 12px/1.15 var(--font-accent);text-transform:uppercase;color:var(--accent)}
+.due-date b{display:block;font-size:20px}
+.due.late .due-date{background:#FFE0DE;color:#A1201A}
+.due-txt{flex:1;min-width:0}
+.due-txt b{display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.due-txt span{font-size:14px;color:var(--muted)}
+
+/* ---------- chart ---------- */
+.big{font:900 40px/1 var(--font-accent);letter-spacing:-.01em}
+.chart{width:100%;height:auto;display:block;margin:14px 0 4px;overflow:visible}
+.chart .bar{fill:var(--accent)}
+.chart .bar.past{opacity:.5}
+.chart .bar:hover{opacity:1}
+.chart text{fill:var(--muted);font:700 22px var(--font-accent)}
+.chart text.val{fill:var(--text);font-weight:800}
+.chart line{stroke:var(--line);stroke-width:2}
+
+/* ---------- sheet (full-screen editor) ---------- */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;transform:translateY(102%);transition:transform .25s ease;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet-head{flex:none;padding:calc(env(safe-area-inset-top) + 10px) 0 10px}
+.sheet-head .wrap{display:flex;align-items:center;gap:10px}
+.sheet-head h2{flex:1;font-size:19px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet-head button{min-height:48px;min-width:84px;border-radius:14px;border:0;padding:0 14px;cursor:pointer;font:900 14px var(--font-accent);text-transform:uppercase;letter-spacing:.05em}
+.sheet-head .back{background:var(--card)}
+.sheet-head .done{background:var(--accent);color:var(--on-accent)}
+.sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom) + 40px)}
+body.sheet-open{overflow:hidden}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);box-shadow:0 -2px 14px rgba(0,0,0,.08);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .wrap{display:grid;grid-template-columns:repeat(6,1fr);padding:0 4px;max-width:720px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tab-h);text-decoration:none;color:var(--muted);
+  font:800 10.5px var(--font-accent);text-transform:uppercase;letter-spacing:.04em;border-radius:14px}
+.tab svg{width:26px;height:26px;padding:3px 10px;box-sizing:content-box;border-radius:99px}
+.tab[aria-current="page"]{color:var(--accent)}
+.tab[aria-current="page"] svg{background:var(--accent-soft)}
+body[data-page="setup"] .tabbar{display:none}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 14px);transform:translate(-50%,20px);z-index:60;opacity:0;pointer-events:none;
+  background:var(--text);color:var(--card);border-radius:16px;padding:12px 14px 12px 18px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);
+  font-weight:700;transition:all .25s;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{border:0;border-radius:10px;min-height:42px;padding:0 14px;background:var(--accent);color:var(--on-accent);font:900 13px var(--font-accent);text-transform:uppercase;cursor:pointer}
+
+/* ---------- storage warning ---------- */
+.warnbar{background:#B3261E;color:#fff;padding:12px 16px;font-weight:700;font-size:15px;text-align:center}
+.warn{background:#FFF1A8;color:#4D3B00;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;margin:8px 0}
+
+/* ---------- media kit ---------- */
+.mk{background:var(--card);border-radius:var(--radius);overflow:hidden;margin:16px 0;box-shadow:0 3px 0 rgba(0,0,0,.07)}
+.mk-top{background:var(--accent);color:var(--on-accent);padding:26px 22px 22px}
+.mk-name{font:900 clamp(30px,8vw,42px)/1 var(--font-main);text-transform:uppercase;word-break:break-word}
+.mk-title{font:800 16px var(--font-accent);text-transform:uppercase;letter-spacing:.08em;margin-top:10px}
+.mk-loc{margin-top:6px;opacity:.9}
+.mk-sec{padding:18px 22px;border-top:1px solid var(--line)}
+.mk-sec:first-of-type{border-top:0}
+.mk-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.mk-h h3{color:var(--accent);font-size:14px;letter-spacing:.1em}
+.mk-edit{border:0;background:var(--accent-soft);color:var(--accent);border-radius:10px;min-height:40px;padding:0 12px;font:800 12px var(--font-accent);text-transform:uppercase;letter-spacing:.05em;cursor:pointer}
+.mk-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.mk-stat{background:var(--accent-soft);border-radius:14px;padding:12px}
+.mk-stat b{display:block;font:900 26px/1.05 var(--font-accent)}
+.mk-stat span{font:800 11px var(--font-accent);text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.mk-tags{display:flex;flex-wrap:wrap;gap:8px}
+.mk-tag{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:6px 12px;font:800 13px var(--font-accent);text-transform:uppercase;letter-spacing:.04em}
+.mk-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.mk-row:last-child{border-bottom:0}
+.mk-row b{font-weight:800}
+.mk-row span{text-align:right;color:var(--muted);word-break:break-word}
+.mk p{margin:0;white-space:pre-wrap}
+.mk-foot{padding:12px 22px 18px;font-size:13px;color:var(--muted)}
+
+/* ---------- brand kit ---------- */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.preset{border:2px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;background:var(--card);text-align:left;min-height:84px}
+.preset .dots{display:flex;gap:4px;margin-bottom:8px}
+.preset .dots i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}
+.preset span{font:800 12px var(--font-accent);text-transform:uppercase;letter-spacing:.04em}
+.colorrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.colorrow:last-child{border-bottom:0}
+.colorrow input[type=color]{flex:none;width:58px;height:58px;padding:4px;border-radius:14px;cursor:pointer}
+.colorrow .cname{flex:1;min-width:0}
+.colorrow .cname b{display:block;font:800 15px var(--font-accent);text-transform:uppercase;letter-spacing:.04em}
+.colorrow .cname span{font-size:13px;color:var(--muted)}
+.colorrow input.hex{flex:none;width:118px;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
+.fontprev{margin:8px 0 0;padding:12px 14px;border-radius:12px;background:var(--accent-soft);font-size:20px;line-height:1.2;word-break:break-word}
+pre.prompt{white-space:pre-wrap;word-break:break-word;background:var(--accent-soft);border-radius:14px;padding:14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:12px 0 0;max-height:320px;overflow:auto}
+
+/* ---------- setup ---------- */
+.steps{display:flex;gap:6px;margin:16px 0 8px}
+.steps i{flex:1;height:8px;border-radius:9px;background:rgba(255,255,255,.45)}
+.steps i.on{background:var(--accent)}
+.stepnum{font:800 13px var(--font-accent);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(40px,12vw,64px)}
+.hero .sub{font-size:19px;color:var(--text)}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{padding:10px 0 10px 36px;position:relative;border-bottom:1px solid var(--line)}
+.ticks li:last-child{border-bottom:0}
+.ticks li:before{content:"✓";position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:900;font-size:14px}
+
+/* ---------- about / footer ---------- */
+.foot{margin:34px 0 10px;text-align:center;font-size:13px;color:var(--muted);line-height:1.6}
+.foot a{font-weight:800}
+.log{border-left:4px solid var(--accent);padding:2px 0 2px 14px;margin:12px 0}
+.log b{font:900 15px var(--font-accent)}
+.log ul{margin:6px 0 0;padding-left:18px}
+details summary{cursor:pointer;font:800 14px var(--font-accent);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);min-height:44px;display:flex;align-items:center}
+
+#print-area{display:none}
+@media (min-width:700px){
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .tab{font-size:11.5px}
+}
+@media (max-width:360px){
+  .tab{font-size:9.5px}
+  .tab svg{padding:3px 6px}
+  .kpi .num{font-size:28px}
+  .two{grid-template-columns:1fr;gap:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  @page{margin:12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff!important;padding:0!important;min-height:0}
+  .topbar,.tabbar,.toast,.sheet,.warnbar,.no-print,.helpbtn,.help,.foot{display:none!important}
+  body.print-kit .wrap#view{display:none!important}
+  body.print-kit #print-area{display:block}
+  .mk{box-shadow:none;border:1px solid #ddd;margin:0;font-size:13px}
+  .mk-top{padding:18px 22px}
+  .mk-name{font-size:32px}
+  .mk-sec{break-inside:avoid;padding:10px 22px}
+  .mk-h{margin-bottom:6px}
+  .mk-stats{grid-template-columns:repeat(5,1fr);gap:8px}
+  .mk-stat{padding:8px 10px}
+  .mk-stat b{font-size:20px}
+  .mk-row{padding:5px 0}
+  .mk-foot{padding:8px 22px 12px}
+  .card,.item,.kpi{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body data-page="home">
+<div id="storage-warning" class="warnbar" hidden>⚠ Saving is OFF in this view. Open this file in Chrome, Safari, Edge or Firefox (not a preview window) so your work is kept.</div>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#home" aria-label="Creator Hub home"><i aria-hidden="true">★</i><span id="brandword">Creator Hub</span></a>
+    <span class="saved" id="saved" aria-live="polite">✓ Saved</span>
+    <a class="menubtn" href="#menu" aria-label="Menu: setup, backup and about">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu
+    </a>
+  </div>
+</header>
+
+<main id="view" class="wrap" tabindex="-1"></main>
+
+<nav class="tabbar" aria-label="Main">
+  <div class="wrap" id="tabs"></div>
+</nav>
+
+<div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+  <div class="sheet-head"><div class="wrap">
+    <button class="back" data-act="closeSheet" aria-label="Close">← Back</button>
+    <h2 id="sheet-title"></h2>
+    <button class="done" data-act="closeSheet">Done</button>
+  </div></div>
+  <div class="sheet-body" id="sheet-body"></div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button id="toast-btn" hidden>Undo</button></div>
+<div id="print-area" class="wrap"></div>
+<input type="file" id="importfile" accept="application/json,.json" hidden>
+
+<script>
+(function(){
+'use strict';
+
+/* =====================================================================
+   SELLER SETTINGS — edit these 4 lines before you sell the file.
+   ===================================================================== */
+const PRODUCT = {
+  name: 'Creator Hub',
+  subtitle: 'Your brand deals, media kit, launches and goals in one simple page. Works offline. No login. Your data stays on your device.',
+  version: '1.0.0',
+  shop: '[YOUR SHOP NAME]',      // shown in the license footer, e.g. "Studio Sunny Co."
+  supportEmail: '',              // optional, e.g. "hello@yourshop.com"
+  year: '2026'
+};
+const CHANGELOG = [
+  { v: '1.0.0', date: 'December 2026', notes: [
+    'First release.',
+    'Home dashboard with KPIs, revenue chart, deadlines and monthly checklist.',
+    'Brand Deals tracker, Media Kit (copy as text + save as PDF), Launch Planner with 1-tap templates, Business Planner, Brand Kit.',
+    '5-minute setup. Backup and restore with a JSON file.'
+  ]}
+];
+const LICENSE = 'Personal license. This file is for the buyer’s own creator business. You may use it for as long as you like and edit it for yourself. Please do not resell, share, upload, give away or claim this file (or a copy of it) as your own.';
+
+/* ===================================================================== */
+const STORE_KEY = 'creatorHub.data.v1';
+const STATUSES = [['pitched','Pitched'],['booked','Booked'],['filming','Filming'],['submitted','Submitted'],['live','Live'],['done','Done']];
+const INVOICE = [['none','Not sent'],['sent','Sent'],['paid','Paid'],['overdue','Overdue']];
+const FONTS = [
+  {id:'modern',    name:'Modern Sans',    stack:"system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"},
+  {id:'heavy',     name:'Bold Block',     stack:"'Arial Black','Helvetica Neue',Arial,sans-serif"},
+  {id:'condensed', name:'Tall Condensed', stack:"Impact,Haettenschweiler,'Arial Narrow Bold','Roboto Condensed',sans-serif-condensed,sans-serif"},
+  {id:'geometric', name:'Geometric',      stack:"Futura,'Century Gothic','Avenir Next',Avenir,'Trebuchet MS',sans-serif"},
+  {id:'rounded',   name:'Rounded',        stack:"ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold','Varela Round',Nunito,system-ui,sans-serif"},
+  {id:'serif',     name:'Classic Serif',  stack:"Georgia,'Times New Roman','Noto Serif',serif"},
+  {id:'fancy',     name:'Elegant Serif',  stack:"Didot,'Bodoni 72','Bodoni MT','Playfair Display','Book Antiqua',Palatino,Georgia,serif"},
+  {id:'mono',      name:'Typewriter',     stack:"'Courier New',Courier,ui-monospace,'Roboto Mono',monospace"},
+  {id:'hand',      name:'Handwritten',    stack:"'Bradley Hand','Segoe Print','Marker Felt','Chalkboard SE','Comic Sans MS',cursive"},
+  {id:'custom',    name:'Custom (type a font name)', stack:''}
+];
+const PRESETS = [
+  {name:'Pop (default)', colorBg:'#22C7B8', colorCard:'#FFFFFF', colorText:'#1B1530', colorAccent:'#7B2FF7'},
+  {name:'Blush',         colorBg:'#F8D7DE', colorCard:'#FFFFFF', colorText:'#3A1F2B', colorAccent:'#C2255C'},
+  {name:'Neutral',       colorBg:'#EEE8E0', colorCard:'#FFFFFF', colorText:'#222222', colorAccent:'#1F1F1F'},
+  {name:'Sunny',         colorBg:'#FFD84D', colorCard:'#FFFFFF', colorText:'#1E1E1E', colorAccent:'#D9381E'},
+  {name:'Ocean',         colorBg:'#D7E8FF', colorCard:'#FFFFFF', colorText:'#0E2340', colorAccent:'#1F5FD1'},
+  {name:'Night',         colorBg:'#15121D', colorCard:'#24202F', colorText:'#F4F1FA', colorAccent:'#B794FF'}
+];
+const DEFAULT_BRAND = {
+  fontMain:'heavy', fontCaption:'modern', fontAccent:'geometric',
+  fontMainCustom:'', fontCaptionCustom:'', fontAccentCustom:'',
+  colorText:'#1B1530', colorAccent:'#7B2FF7', colorBg:'#22C7B8', colorCard:'#FFFFFF',
+  tagline:'', voice:[], wordsUse:'', wordsAvoid:''
+};
+const STARTER = {
+  checklist:['Update my follower + view numbers','Send every invoice for finished work','Follow up on unpaid invoices','Pitch 5 new brands','Refresh my media kit','Plan next month’s content','Back up my hub (Menu → Download backup)'],
+  launch:['Decide the offer and the price','Write the sales page or link-in-bio text','Make 3 teaser posts','Email or DM people who asked about it','Launch day post + stories','Reminder post 48 hours later','Last call post','Write down what worked (for next time)'],
+  voice:['Talk like a friend, not a brand.','Short sentences. One idea per line.','Be honest. No fake hype, no made-up numbers.','Use CAPS on 1–2 key words max.','End with one clear next step.'],
+  rates:['1 UGC video (up to 60 sec)','3-video bundle','Extra hook variations (3)','Raw footage add-on','Paid usage rights (30 days)','Whitelisting / Spark Ads (30 days)']
+};
+const CHEERS = ['Nice! ✓','Done ✓','One less thing ✓','Look at you go ✓','Checked off ✓'];
+
+const ICON = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3.5 21 11v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  deals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7M3 13h18"/></svg>',
+  kit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2.4"/><path d="M5.5 16.5c.8-1.8 2-2.6 3.5-2.6s2.7.8 3.5 2.6M15 9.5h3.5M15 13.5h3.5"/></svg>',
+  launch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9.5 14.5 6.5 11.5C7.6 7 11 3.5 20.5 3.5c0 9.5-3.5 12.9-8 14z"/><circle cx="15" cy="9" r="1.6"/><path d="M6.5 15.5c-1.6 1.2-2.6 3.4-3 5 1.6-.4 3.8-1.4 5-3"/></svg>',
+  goals:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg>',
+  brand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.8 1.6-1.5 0-1-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10" cy="7.5" r="1.2" fill="currentColor"/><circle cx="14.8" cy="7.5" r="1.2" fill="currentColor"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>'
+};
+const TABS = [['home','Home'],['deals','Deals'],['kit','Media Kit'],['launch','Launch'],['goals','Goals'],['brand','Brand']];
+
+/* ---------------- state ---------------- */
+function blankPeriod(){ return {focus:'', items:[], notes:''}; }
+function defaults(){
+  return {
+    app:'creator-hub', schema:1, setupDone:false, setupStep:0,
+    settings:{currency:'$', lastExport:null},
+    profile:{name:'',title:'',location:'',bio:'',niches:'',audience:'',brandsList:'',email:'',portfolio:'',
+      stats:{followers:'',views:'',engagement:'',hookRate:'',pastBrands:'',updated:''},
+      socials:[], rates:[]},
+    revenue:{},
+    checklist:{month:'', items:[]},
+    deals:[], launches:[],
+    goals:{week:blankPeriod(), month:blankPeriod(), year:blankPeriod()},
+    brand:JSON.parse(JSON.stringify(DEFAULT_BRAND)),
+    ui:{helpHidden:{}, dealFilter:'active', goalTab:'week'}
+  };
+}
+const BAD_KEYS = {'__proto__':1,'constructor':1,'prototype':1};
+function merge(base, src){
+  if(!src || typeof src!=='object' || Array.isArray(src)) return base;
+  for(const k of Object.keys(src)){
+    if(BAD_KEYS[k]) continue;
+    const bv = base[k], sv = src[k];
+    if(bv && typeof bv==='object' && !Array.isArray(bv) && sv && typeof sv==='object' && !Array.isArray(sv)) base[k] = merge(bv, sv);
+    else if(sv !== undefined) base[k] = sv;
+  }
+  return base;
+}
+function uid(){ return Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4); }
+function fixIds(arr){ if(!Array.isArray(arr)) return []; return arr.filter(x=>x && typeof x==='object').map(x=>{ if(!x.id) x.id = uid(); return x; }); }
+function normalize(s){
+  s.deals = fixIds(s.deals);
+  s.launches = fixIds(s.launches); s.launches.forEach(l=>{ l.tasks = fixIds(l.tasks); });
+  s.checklist.items = fixIds(s.checklist.items);
+  ['week','month','year'].forEach(k=>{ s.goals[k].items = fixIds(s.goals[k].items); });
+  s.profile.socials = fixIds(s.profile.socials); s.profile.rates = fixIds(s.profile.rates);
+  s.brand.voice = fixIds(s.brand.voice);
+  if(!s.revenue || typeof s.revenue!=='object' || Array.isArray(s.revenue)) s.revenue = {};
+  return s;
+}
+
+let storageOK = true;
+function testStorage(){ try{ const k='__ch_test'; localStorage.setItem(k,'1'); const ok = localStorage.getItem(k)==='1'; localStorage.removeItem(k); return ok; }catch(e){ return false; } }
+function load(){
+  let s = defaults();
+  try{ const raw = localStorage.getItem(STORE_KEY); if(raw) s = merge(s, JSON.parse(raw)); }catch(e){}
+  return normalize(s);
+}
+let S;
+let saveTimer = null;
+function save(){ clearTimeout(saveTimer); saveTimer = setTimeout(persist, 250); }
+function persist(){
+  clearTimeout(saveTimer); saveTimer = null;
+  if(!storageOK) return;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(S)); flashSaved(); }
+  catch(e){ toast('Could not save — your browser storage may be full or blocked. Export a backup now.'); }
+}
+let savedT;
+function flashSaved(){ const el=$('#saved'); if(!el) return; el.classList.add('on'); clearTimeout(savedT); savedT=setTimeout(()=>el.classList.remove('on'),1400); }
+
+/* ---------------- helpers ---------------- */
+function $(s, el){ return (el||document).querySelector(s); }
+function esc(v){ return String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function step(o, p){ if(o==null) return undefined; if(p[0]==='#') return Array.isArray(o) ? o.find(x=>x.id===p.slice(1)) : undefined; return o[p]; }
+function resolve(path){ const parts = path.split('.'); let o = S; for(let i=0;i<parts.length-1;i++){ o = step(o, parts[i]); if(o==null) return [null,null]; } return [o, parts[parts.length-1]]; }
+function getPath(path){ const [o,k] = resolve(path); return o ? o[k] : undefined; }
+function setPath(path, v){ const [o,k] = resolve(path); if(o && !BAD_KEYS[k]){ o[k] = v; save(); } }
+function FILL(label){ return `<span class="fillin">[FILL IN]${label?' '+esc(label):''}</span>`; }
+function pad(n){ return String(n).padStart(2,'0'); }
+function ymd(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function monthKey(d){ d = d||new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1); }
+function parseYmd(s){ if(!/^\d{4}-\d{2}-\d{2}$/.test(s||'')) return null; const [y,m,d] = s.split('-').map(Number); return new Date(y,m-1,d); }
+function daysUntil(s){ const t = parseYmd(s); if(!t) return null; const n = new Date(); n.setHours(0,0,0,0); return Math.round((t-n)/86400000); }
+function fmtDate(s, opts){ const d = parseYmd(s); return d ? d.toLocaleDateString(undefined, opts||{month:'short', day:'numeric'}) : ''; }
+function whenText(s){ const n = daysUntil(s); if(n==null) return ''; if(n===0) return 'Today'; if(n===1) return 'Tomorrow'; if(n===-1) return 'Yesterday'; return n>0 ? `In ${n} days` : `${-n} days ago`; }
+function num(v){ if(v==null) return NaN; const s = String(v).replace(/[^0-9.\-]/g,''); return s==='' ? NaN : Number(s); }
+function money(n){ const c = S.settings.currency || ''; if(!isFinite(n)) n = 0; return c + Number(n).toLocaleString(undefined,{maximumFractionDigits:2}); }
+function shortMoney(n){ const c = S.settings.currency || ''; if(n>=1e6) return c+(Math.round(n/1e5)/10)+'M'; if(n>=1e4) return c+(Math.round(n/100)/10)+'K'; return c+Math.round(n).toLocaleString(); }
+function compact(v){
+  const s = String(v==null?'':v).trim(); if(!s) return '';
+  if(!/^[0-9][0-9,]*(\.\d+)?$/.test(s)) return s;
+  const n = Number(s.replace(/,/g,''));
+  if(n>=1e6) return (Math.round(n/1e5)/10)+'M';
+  if(n>=1e4) return (Math.round(n/100)/10)+'K';
+  return n.toLocaleString();
+}
+function pct(v){ const s = String(v==null?'':v).trim(); if(!s) return ''; return /^[0-9.]+$/.test(s) ? s+'%' : s; }
+function firstName(n){ return String(n||'').trim().split(/\s+/)[0]; }
+function hexOK(h){ return /^#[0-9a-f]{6}$/i.test(h||''); }
+function rgb(h){ const n = parseInt(h.slice(1),16); return [(n>>16)&255,(n>>8)&255,n&255]; }
+function lum(h){ return rgb(h).map(v=>{ v/=255; return v<=.03928 ? v/12.92 : Math.pow((v+.055)/1.055,2.4); }).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0); }
+function contrast(a,b){ const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)/(Math.min(x,y)+.05); }
+function statusLabel(id){ const s = STATUSES.find(x=>x[0]===id); return s ? s[1] : 'Pitched'; }
+function invoiceLabel(id){ const s = INVOICE.find(x=>x[0]===id); return s ? s[1] : 'Not sent'; }
+
+/* ---------------- theme ---------------- */
+function fontStack(id, custom){
+  if(id==='custom'){ const c = String(custom||'').replace(/['";{}<>\\]/g,'').trim(); return c ? `'${c}',system-ui,sans-serif` : FONTS[0].stack; }
+  const f = FONTS.find(x=>x.id===id); return f ? f.stack : FONTS[0].stack;
+}
+function applyTheme(){
+  const b = S.brand, r = document.documentElement.style;
+  const bg = hexOK(b.colorBg)?b.colorBg:DEFAULT_BRAND.colorBg, card = hexOK(b.colorCard)?b.colorCard:DEFAULT_BRAND.colorCard;
+  const text = hexOK(b.colorText)?b.colorText:DEFAULT_BRAND.colorText, acc = hexOK(b.colorAccent)?b.colorAccent:DEFAULT_BRAND.colorAccent;
+  const t = rgb(text).join(','), a = rgb(acc).join(',');
+  r.setProperty('--bg', bg); r.setProperty('--card', card); r.setProperty('--text', text); r.setProperty('--accent', acc);
+  r.setProperty('--muted', `rgba(${t},.68)`); r.setProperty('--line', `rgba(${t},.15)`); r.setProperty('--accent-soft', `rgba(${a},.14)`);
+  r.setProperty('--on-accent', contrast(acc,'#FFFFFF') >= contrast(acc,'#111111') ? '#FFFFFF' : '#111111');
+  r.setProperty('--font-main', fontStack(b.fontMain, b.fontMainCustom));
+  r.setProperty('--font-caption', fontStack(b.fontCaption, b.fontCaptionCustom));
+  r.setProperty('--font-accent', fontStack(b.fontAccent, b.fontAccentCustom));
+  const m = document.querySelector('meta[name=theme-color]'); if(m) m.setAttribute('content', bg);
+}
+
+/* ---------------- UI building blocks ---------------- */
+function field(path, label, o){
+  o = o||{};
+  const v = getPath(path); const id = 'f_'+path.replace(/[^a-z0-9]/gi,'_');
+  const ph = esc(o.ph||'');
+  const extra = (o.im?` inputmode="${o.im}"`:'') + (o.rerender?' data-rerender':'') + (o.ac?` autocomplete="${o.ac}"`:' autocomplete="off"');
+  const ctl = o.area
+    ? `<textarea id="${id}" data-bind="${esc(path)}" placeholder="${ph}" rows="${o.rows||3}"${extra}>${esc(v)}</textarea>`
+    : `<input id="${id}" data-bind="${esc(path)}" type="${o.type||'text'}" placeholder="${ph}" value="${esc(v)}"${extra}>`;
+  return `<div class="field"><label for="${id}">${esc(label)}</label>${ctl}${o.hint?`<p class="hint">${o.hint}</p>`:''}</div>`;
+}
+function pageHead(title, sub, helpKey){
+  return `<div class="phead"><div><h1>${title}</h1>${sub?`<p class="sub">${sub}</p>`:''}</div>${helpKey?`<button class="helpbtn" data-act="toggleHelp" data-arg="${helpKey}" aria-label="Show or hide help">?</button>`:''}</div>`;
+}
+function helpBox(key, steps){
+  if(S.ui.helpHidden[key]) return '';
+  return `<div class="help"><div class="help-t">👋 Start here</div><ol>${steps.map(s=>`<li>${s}</li>`).join('')}</ol><button class="link" data-act="hideHelp" data-arg="${key}">Got it — hide this</button></div>`;
+}
+function checklistHTML(arrPath, o){
+  o = o||{};
+  const arr = getPath(arrPath)||[];
+  const done = arr.filter(i=>i.done).length;
+  const bar = arr.length && o.progress!==false ? `<div class="small muted">${done} of ${arr.length} done</div><div class="progress" aria-hidden="true"><span style="width:${Math.round(done/arr.length*100)}%"></span></div>` : '';
+  const rows = arr.map(it=>`<div class="row ${it.done?'done':''}">
+      <button class="check ${it.done?'on':''}" data-act="toggle" data-arg="${arrPath}.#${it.id}.done" aria-pressed="${it.done?'true':'false'}" aria-label="Mark done">${it.done?ICON.check:''}</button>
+      <textarea rows="1" class="grow" data-bind="${arrPath}.#${it.id}.text" data-list="${arrPath}" placeholder="${esc(o.ph||'Type something to do')}" aria-label="Item text">${esc(it.text)}</textarea>
+      <button class="x" data-act="del" data-arg="${arrPath}" data-id="${it.id}" aria-label="Delete item">×</button></div>`).join('');
+  const starter = !arr.length && o.starter ? `<button class="btn soft" data-act="starter" data-arg="${arrPath}" data-kind="${o.starter}">✨ Add starter list</button>` : '';
+  const empty = !arr.length ? `<p class="muted small" style="margin:0 0 12px">${o.empty||'Nothing here yet.'}</p>` : '';
+  return `${bar}${empty}<div class="list">${rows}</div>${starter}<button class="btn ${arr.length?'soft':'ghost'}" data-act="add" data-arg="${arrPath}">+ ${o.addLabel||'Add item'}</button>`;
+}
+function textListHTML(arrPath, o){
+  const arr = getPath(arrPath)||[];
+  const rows = arr.map(it=>`<div class="row"><span aria-hidden="true" style="font-weight:900;color:var(--accent);width:18px;text-align:center">•</span>
+      <textarea rows="1" class="grow" data-bind="${arrPath}.#${it.id}.text" data-list="${arrPath}" placeholder="${esc(o.ph)}" aria-label="Rule">${esc(it.text)}</textarea>
+      <button class="x" data-act="del" data-arg="${arrPath}" data-id="${it.id}" aria-label="Delete">×</button></div>`).join('');
+  const starter = !arr.length && o.starter ? `<button class="btn soft" data-act="starter" data-arg="${arrPath}" data-kind="${o.starter}">✨ Add starter rules</button>` : '';
+  return `<div class="list">${rows}</div>${starter}<button class="btn ${arr.length?'soft':'ghost'}" data-act="add" data-arg="${arrPath}" data-plain="1">+ ${o.addLabel}</button>`;
+}
+function footer(){
+  return `<footer class="foot no-print"><b>${esc(PRODUCT.name.toUpperCase())}</b> · v${esc(PRODUCT.version)}<br>Personal license · © ${esc(PRODUCT.year)} ${esc(PRODUCT.shop)} · <a href="#menu">About, license & updates</a></footer>`;
+}
+
+/* ---------------- derived data ---------------- */
+const BOOKED_PLUS = ['booked','filming','submitted','live','done'];
+function brandsWorked(){
+  const set = new Set(S.deals.filter(d=>BOOKED_PLUS.includes(d.status) && String(d.brand||'').trim()).map(d=>d.brand.trim().toLowerCase()));
+  const past = num(S.profile.stats.pastBrands);
+  return {fromDeals:set.size, past:isFinite(past)?past:0, total:set.size + (isFinite(past)?past:0), pastBlank:String(S.profile.stats.pastBrands||'').trim()===''};
+}
+function hasData(){ return !!(S.profile.name || S.deals.length || S.launches.length || Object.keys(S.revenue).length); }
+function lastMonths(n){ const out = []; const d = new Date(); d.setDate(1); for(let i=n-1;i>=0;i--){ const x = new Date(d.getFullYear(), d.getMonth()-i, 1); out.push(x); } return out; }
+function revFor(key){ const n = num(S.revenue[key]); return isFinite(n) ? n : 0; }
+function unpaid(){ return S.deals.filter(d=>d.invoice==='sent'||d.invoice==='overdue').reduce((a,d)=>a+(isFinite(num(d.fee))?num(d.fee):0),0); }
+
+/* =====================================================================
+   PAGES
+   ===================================================================== */
+function pageHome(){
+  const p = S.profile, st = p.stats;
+  const hi = p.name ? esc(firstName(p.name)) : 'Creator';
+  const today = new Date().toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'});
+  let h = pageHead(`Hi, ${hi}`, esc(today), 'home');
+  h += helpBox('home', [
+    'Tap <b>Menu → Run setup</b> if you haven’t yet. It takes about 5 minutes.',
+    'Tap any number tile to type your real stats (from your app’s analytics).',
+    'Tap <b>Update revenue</b> once a month and type what you earned.',
+    'Work down the <b>monthly checklist</b>. It resets itself every new month.'
+  ]);
+  if(!S.setupDone) h += `<div class="card"><h2>Make it yours</h2><p class="muted" style="margin:8px 0 14px">Add your name, numbers, colors and fonts in about 5 minutes.</p><a class="btn" href="#setup">Start setup</a></div>`;
+  const le = S.settings.lastExport; const days = le ? Math.floor((Date.now()-new Date(le).getTime())/86400000) : null;
+  if(hasData() && (days==null || days>14)) h += `<div class="card"><div class="ctitle"><h2>💾 Back up your hub</h2></div><p class="muted" style="margin:0 0 14px">Last backup: <b>${days==null?'never':days+' days ago'}</b>. Your data lives only in this browser. A backup file keeps it safe.</p><button class="btn" data-act="export">Download backup</button></div>`;
+
+  const bw = brandsWorked();
+  const tile = (lab, val, raw)=>`<button class="kpi" data-act="sheet" data-arg="stats" aria-label="Edit ${esc(lab)}"><span class="lab">${esc(lab)}</span><span class="num">${raw && String(raw).trim() ? esc(val) : FILL()}</span><span class="edit">Tap to edit</span></button>`;
+  h += `<div class="kpis">
+    ${tile('Followers', compact(st.followers), st.followers)}
+    ${tile('Views (30 days)', compact(st.views), st.views)}
+    ${tile('Brands worked', String(bw.total), (bw.total||!bw.pastBlank)?'1':'')}
+    ${tile('Hook rate', pct(st.hookRate), st.hookRate)}
+  </div>`;
+
+  // revenue
+  const months = lastMonths(6); const cur = monthKey();
+  const vals = months.map(d=>revFor(monthKey(d)));
+  const max = Math.max(...vals, 0);
+  const W = 600, H = 230, top = 34, bottom = 40, gap = 2*10, bw2 = (W - gap*(months.length-1)) / months.length;
+  let bars = '';
+  months.forEach((d,i)=>{
+    const v = vals[i]; const hgt = max ? Math.max(v>0?6:0, (v/max)*(H-top-bottom)) : 0;
+    const x = i*(bw2+gap), y = H-bottom-hgt; const isCur = monthKey(d)===cur;
+    const label = d.toLocaleDateString(undefined,{month:'short'});
+    const rr = Math.min(8, hgt/2);
+    if(hgt>0) bars += `<path class="bar ${isCur?'':'past'}" d="M${x},${H-bottom} V${y+rr} Q${x},${y} ${x+rr},${y} H${x+bw2-rr} Q${x+bw2},${y} ${x+bw2},${y+rr} V${H-bottom} Z"><title>${esc(label)}: ${esc(money(v))}</title></path>`;
+    bars += `<rect x="${x}" y="${top-30}" width="${bw2}" height="${H-top-bottom+30}" fill="transparent"><title>${esc(label)}: ${esc(money(v))}</title></rect>`;
+    if(v>0 && (isCur || v===max)) bars += `<text class="val" x="${x+bw2/2}" y="${y-10}" text-anchor="middle">${esc(shortMoney(v))}</text>`;
+    bars += `<text x="${x+bw2/2}" y="${H-10}" text-anchor="middle" ${isCur?'style="fill:var(--text)"':''}>${esc(label.toUpperCase())}</text>`;
+  });
+  const total6 = vals.reduce((a,b)=>a+b,0);
+  const svg = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly revenue, last 6 months: ${months.map((d,i)=>d.toLocaleDateString(undefined,{month:'short'})+' '+money(vals[i])).join(', ')}"><line x1="0" x2="${W}" y1="${H-bottom}" y2="${H-bottom}"/>${bars}</svg>`;
+  const owed = unpaid();
+  h += `<div class="card"><div class="ctitle"><h2>Monthly revenue</h2><small>${esc(new Date().toLocaleDateString(undefined,{month:'long'}))}</small></div>
+    <div class="big">${S.revenue[cur]!=null && String(S.revenue[cur]).trim()!=='' ? esc(money(revFor(cur))) : FILL('this month')}</div>
+    ${max ? svg : `<p class="muted small" style="margin:12px 0">Your chart appears here once you add a month of revenue.</p>`}
+    ${max ? `<p class="small muted" style="margin:0 0 12px">Last 6 months: <b>${esc(money(total6))}</b></p>`:''}
+    ${owed ? `<p class="small" style="margin:0 0 12px">💸 Waiting to be paid: <b>${esc(money(owed))}</b> <span class="muted">(deals with invoice Sent or Overdue)</span></p>`:''}
+    <button class="btn soft" data-act="sheet" data-arg="revenue">Update revenue</button></div>`;
+
+  // deadlines
+  const items = [];
+  S.deals.forEach(d=>{ if(d.status!=='done' && d.deadline){ const n = daysUntil(d.deadline); if(n!=null && n<=14) items.push({date:d.deadline, n, title:d.brand||'Untitled deal', sub:`Deal · ${statusLabel(d.status)}`, act:'deal', id:d.id}); }});
+  S.launches.forEach(l=>{ if(l.date){ const n = daysUntil(l.date); if(n!=null && n>=0 && n<=14) items.push({date:l.date, n, title:l.name||'Untitled launch', sub:'Launch day', act:'launch', id:l.id}); }});
+  items.sort((a,b)=>a.n-b.n);
+  h += `<div class="card"><div class="ctitle"><h2>Due soon</h2><small>Next 14 days</small></div>${items.length ? items.map(it=>{
+      const d = parseYmd(it.date);
+      return `<button class="due ${it.n<0?'late':''}" data-act="sheet" data-arg="${it.act}" data-id="${it.id}"><span class="due-date">${esc(d.toLocaleDateString(undefined,{month:'short'}))}<b>${d.getDate()}</b></span><span class="due-txt"><b>${esc(it.title)}</b><span>${esc(it.sub)} · ${it.n<0?'<strong style="color:#B3261E">Overdue</strong>':esc(whenText(it.date))}</span></span></button>`;
+    }).join('') : `<div class="empty"><b>Nothing due 🎉</b>Deadlines from Brand Deals and launch days show up here.</div><a class="btn soft" href="#deals">Go to Brand Deals</a>`}</div>`;
+
+  // checklist
+  h += `<div class="card"><div class="ctitle"><h2>Monthly checklist</h2><small>${esc(new Date().toLocaleDateString(undefined,{month:'long'}))}</small></div>
+    ${checklistHTML('checklist.items',{starter:'checklist', addLabel:'Add to checklist', empty:'Your repeat-every-month to-dos. Ticks clear on the 1st of each month.'})}</div>`;
+  return h;
+}
+
+function pageDeals(){
+  let h = pageHead('Brand Deals', 'Every deal from first pitch to paid.', 'deals');
+  h += helpBox('deals', [
+    'Tap <b>+ Add a deal</b> when you pitch a brand or a brand reaches out.',
+    'Fill in what you know. Leave the rest blank — it saves as you type.',
+    'Tap the <b>Next step</b> button on a deal to move it along: Pitched → Booked → Filming → Submitted → Live → Done.',
+    'Set the invoice to <b>Sent</b> when you bill, and <b>Paid</b> when money lands.'
+  ]);
+  const f = S.ui.dealFilter;
+  const count = id => id==='all' ? S.deals.length : id==='active' ? S.deals.filter(d=>d.status!=='done').length : S.deals.filter(d=>d.status===id).length;
+  const chips = [['active','Active'],['all','All']].concat(STATUSES);
+  h += `<div class="chips" role="tablist" aria-label="Filter deals">${chips.map(([id,l])=>`<button class="chip ${f===id?'on':''}" role="tab" aria-selected="${f===id}" data-act="dealFilter" data-arg="${id}">${esc(l)}<span class="n">${count(id)}</span></button>`).join('')}</div>`;
+  h += `<button class="btn" data-act="newDeal">+ Add a deal</button>`;
+  let list = S.deals.filter(d=> f==='all' ? true : f==='active' ? d.status!=='done' : d.status===f);
+  list = list.slice().sort((a,b)=> (a.deadline||'9999') < (b.deadline||'9999') ? -1 : (a.deadline||'9999') > (b.deadline||'9999') ? 1 : 0);
+  if(!list.length){
+    h += `<div class="card empty"><b>${S.deals.length?'Nothing in this view':'No deals yet'}</b>${S.deals.length?'Try another filter above.':'Tap “+ Add a deal” to add your first one. Pitches count too!'}</div>`;
+  } else {
+    h += list.map(d=>{
+      const idx = STATUSES.findIndex(s=>s[0]===d.status); const next = STATUSES[idx+1];
+      const n = d.deadline ? daysUntil(d.deadline) : null; const late = n!=null && n<0 && d.status!=='done';
+      const fee = String(d.fee||'').trim() ? money(num(d.fee)) : '';
+      return `<div class="item"><button class="item-main" data-act="sheet" data-arg="deal" data-id="${d.id}">
+        <div class="item-top"><span class="item-name">${d.brand?esc(d.brand):FILL('brand')}</span><span class="pill s-${esc(d.status||'pitched')}">${esc(statusLabel(d.status))}</span></div>
+        <div class="item-meta">${d.deadline?`<span class="${late?'late':''}">📅 ${esc(fmtDate(d.deadline))}${late?' · overdue':''}</span>`:'<span>📅 No deadline</span>'}${fee?`<span>💰 ${esc(fee)}</span>`:''}<span>🧾 <span class="pill i-${esc(d.invoice||'none')}">${esc(invoiceLabel(d.invoice))}</span></span></div>
+        ${d.deliverables?`<div class="item-meta">${esc(String(d.deliverables).split('\n')[0]).slice(0,90)}</div>`:''}
+      </button>
+      <div class="item-foot">${next?`<button class="btn sm soft" data-act="advance" data-id="${d.id}">Next step → ${esc(next[1])}</button>`:`<span class="small muted" style="padding:10px 0">✓ Finished</span>`}</div></div>`;
+    }).join('');
+  }
+  const booked = S.deals.filter(d=>BOOKED_PLUS.includes(d.status)).reduce((a,d)=>a+(isFinite(num(d.fee))?num(d.fee):0),0);
+  const paid = S.deals.filter(d=>d.invoice==='paid').reduce((a,d)=>a+(isFinite(num(d.fee))?num(d.fee):0),0);
+  if(S.deals.length) h += `<div class="card"><div class="two"><div><div class="lbl">Booked value</div><div class="big" style="font-size:28px">${esc(money(booked))}</div></div><div><div class="lbl">Paid</div><div class="big" style="font-size:28px">${esc(money(paid))}</div></div></div><p class="small muted" style="margin:10px 0 0">Waiting to be paid: <b>${esc(money(unpaid()))}</b></p></div>`;
+  return h;
+}
+
+function kitHTML(editable){
+  const p = S.profile, st = p.stats, bw = brandsWorked();
+  const ed = (sheet, label)=> editable ? `<button class="mk-edit no-print" data-act="sheet" data-arg="${sheet}">✎ ${label||'Edit'}</button>` : '';
+  const val = (v, fmt)=> String(v||'').trim() ? esc(fmt?fmt(v):v) : FILL();
+  const niches = String(p.niches||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const brands = String(p.brandsList||'').split(',').map(s=>s.trim()).filter(Boolean);
+  let h = `<article class="mk"><header class="mk-top">
+      <div class="mk-name">${p.name?esc(p.name):'<span class="fillin">[FILL IN] Your name</span>'}</div>
+      <div class="mk-title">${p.title?esc(p.title):'<span class="fillin">[FILL IN] Your title</span>'}</div>
+      <div class="mk-loc">📍 ${p.location?esc(p.location):'<span class="fillin">[FILL IN] Location</span>'}</div>
+      ${editable?`<div style="margin-top:14px" class="no-print"><button class="mk-edit" style="background:rgba(255,255,255,.9);color:#222" data-act="sheet" data-arg="basics">✎ Edit name & bio</button></div>`:''}
+    </header>`;
+  h += `<section class="mk-sec"><div class="mk-h"><h3>About</h3>${ed('basics')}</div><p>${p.bio?esc(p.bio):FILL('A short bio: who you are, what you make, who watches.')}</p></section>`;
+  h += `<section class="mk-sec"><div class="mk-h"><h3>Niches</h3>${ed('basics')}</div><div class="mk-tags">${niches.length?niches.map(n=>`<span class="mk-tag">${esc(n)}</span>`).join(''):FILL('e.g. skincare, home, budget travel')}</div></section>`;
+  h += `<section class="mk-sec"><div class="mk-h"><h3>Stats</h3>${ed('stats')}</div><div class="mk-stats">
+      <div class="mk-stat"><b>${val(st.followers, compact)}</b><span>Followers</span></div>
+      <div class="mk-stat"><b>${val(st.views, compact)}</b><span>Views (30 days)</span></div>
+      <div class="mk-stat"><b>${val(st.engagement, pct)}</b><span>Engagement rate</span></div>
+      <div class="mk-stat"><b>${val(st.hookRate, pct)}</b><span>Hook rate</span></div>
+      <div class="mk-stat"><b>${(bw.total||!bw.pastBlank)?bw.total:FILL()}</b><span>Brands worked with</span></div>
+    </div>${p.audience?`<p style="margin-top:12px"><b>Audience:</b> ${esc(p.audience)}</p>`:''}</section>`;
+  if(brands.length) h += `<section class="mk-sec"><div class="mk-h"><h3>Brands I’ve worked with</h3>${ed('basics')}</div><div class="mk-tags">${brands.map(n=>`<span class="mk-tag">${esc(n)}</span>`).join('')}</div></section>`;
+  h += `<section class="mk-sec"><div class="mk-h"><h3>Socials</h3>${ed('socials')}</div>${p.socials.length?p.socials.map(s=>`<div class="mk-row"><b>${s.platform?esc(s.platform):FILL('platform')}</b><span>${s.handle?esc(s.handle):FILL('@handle')}${s.followers?` · ${esc(compact(s.followers))} followers`:''}${s.link?`<br><small>${esc(s.link)}</small>`:''}</span></div>`).join(''):`<div class="mk-row"><b>${FILL('platform')}</b><span>${FILL('@handle')}</span></div>`}</section>`;
+  h += `<section class="mk-sec"><div class="mk-h"><h3>Rates</h3>${ed('rates')}</div>${p.rates.length?p.rates.map(r=>`<div class="mk-row"><b>${r.item?esc(r.item):FILL('deliverable')}</b><span>${r.price?esc(r.price):FILL('price')}</span></div>`).join(''):`<div class="mk-row"><b>${FILL('deliverable')}</b><span>${FILL('price')}</span></div>`}</section>`;
+  h += `<section class="mk-sec"><div class="mk-h"><h3>Let’s work together</h3>${ed('contact')}</div>
+      <div class="mk-row"><b>Email</b><span>${val(p.email)}</span></div>
+      <div class="mk-row"><b>Portfolio</b><span>${val(p.portfolio)}</span></div></section>`;
+  h += `<div class="mk-foot">${st.updated?`Stats updated ${esc(fmtDate(st.updated,{month:'long', day:'numeric', year:'numeric'}))}.`:'Stats date: '+FILL()}</div></article>`;
+  return h;
+}
+function kitText(){
+  const p = S.profile, st = p.stats, bw = brandsWorked();
+  const F = v => String(v||'').trim() ? v : '[FILL IN]';
+  const L = [];
+  L.push(`${F(p.name).toUpperCase()} — ${F(p.title)}`);
+  L.push(`Location: ${F(p.location)}`);
+  L.push('', 'ABOUT', F(p.bio));
+  L.push('', 'NICHES: ' + F(String(p.niches||'').split(',').map(s=>s.trim()).filter(Boolean).join(', ')));
+  L.push('', 'STATS' + (st.updated?` (updated ${fmtDate(st.updated,{month:'long', day:'numeric', year:'numeric'})})`:''));
+  L.push(`Followers: ${F(compact(st.followers))}`, `Views (last 30 days): ${F(compact(st.views))}`, `Engagement rate: ${F(pct(st.engagement))}`, `Hook rate: ${F(pct(st.hookRate))}`, `Brands worked with: ${(bw.total||!bw.pastBlank)?bw.total:'[FILL IN]'}`);
+  if(p.audience) L.push(`Audience: ${p.audience}`);
+  const brands = String(p.brandsList||'').split(',').map(s=>s.trim()).filter(Boolean);
+  if(brands.length) L.push('', 'BRANDS I’VE WORKED WITH', brands.join(', '));
+  L.push('', 'SOCIALS');
+  if(p.socials.length) p.socials.forEach(s=>L.push(`${F(s.platform)}: ${F(s.handle)}${s.followers?` (${compact(s.followers)} followers)`:''}${s.link?` — ${s.link}`:''}`)); else L.push('[FILL IN]');
+  L.push('', 'RATES');
+  if(p.rates.length) p.rates.forEach(r=>L.push(`${F(r.item)} — ${F(r.price)}`)); else L.push('[FILL IN]');
+  L.push('', 'CONTACT', `Email: ${F(p.email)}`, `Portfolio: ${F(p.portfolio)}`);
+  return L.join('\n');
+}
+function pageKit(){
+  let h = `<div class="no-print">` + pageHead('Media Kit', 'Fill it in once. It updates everywhere.', 'kit');
+  h += helpBox('kit', [
+    'Tap <b>Edit my info</b> and fill in your name, title and bio.',
+    'Tap <b>✎ Edit</b> on any section below to change just that part.',
+    'Yellow <span class="fillin">[FILL IN]</span> tags show what’s still missing.',
+    'Done? Tap <b>Copy as text</b> to paste into an email or DM, or <b>Save as PDF</b> to attach it.'
+  ]);
+  h += `<div class="stack"><button class="btn" data-act="sheet" data-arg="basics">✎ Edit my info</button></div>
+    <div class="btnrow"><button class="btn soft" data-act="copyKit">Copy as text</button><button class="btn soft" data-act="printKit">Save as PDF</button></div></div>`;
+  h += kitHTML(true);
+  h += `<p class="small muted center no-print">To save as PDF: tap <b>Save as PDF</b>, then choose “Save as PDF” as the printer.</p>`;
+  return h;
+}
+
+function pageLaunch(){
+  let h = pageHead('Launch Planner', 'Plan a launch. Reuse it next time in 1 tap.', 'launch');
+  h += helpBox('launch', [
+    'Tap <b>+ New launch</b> and give it a name, an offer and a date.',
+    'Tap <b>✨ Add starter tasks</b> for a ready-made to-do list, then tick things off.',
+    'Next time, tap <b>Use as template</b> on an old launch. It copies the tasks with fresh checkboxes.'
+  ]);
+  h += `<button class="btn" data-act="newLaunch">+ New launch</button>`;
+  if(!S.launches.length){ h += `<div class="card empty"><b>No launches yet</b>A launch can be a digital product, a course, a collab drop, a new service — anything you want to sell.</div>`; return h; }
+  const sorted = S.launches.slice().sort((a,b)=>(a.date||'9999')<(b.date||'9999')?-1:1);
+  const upcoming = sorted.filter(l=>!l.date || daysUntil(l.date)>=0), past = sorted.filter(l=>l.date && daysUntil(l.date)<0).reverse();
+  const card = l=>{
+    const t = l.tasks||[], done = t.filter(x=>x.done).length;
+    return `<div class="item"><button class="item-main" data-act="sheet" data-arg="launch" data-id="${l.id}">
+      <div class="item-top"><span class="item-name">${l.name?esc(l.name):FILL('launch name')}</span>${l.date?`<span class="pill s-booked">${esc(whenText(l.date))}</span>`:''}</div>
+      <div class="item-meta"><span>📅 ${l.date?esc(fmtDate(l.date,{weekday:'short', month:'short', day:'numeric'})):'No date yet'}</span>${l.offer?`<span>🎁 ${esc(l.offer)}</span>`:''}${l.goal?`<span>🎯 ${esc(l.goal)}</span>`:''}</div>
+      ${t.length?`<div class="small muted" style="margin-top:10px">${done} of ${t.length} tasks done</div><div class="progress" style="margin-bottom:0"><span style="width:${Math.round(done/t.length*100)}%"></span></div>`:''}
+    </button><div class="item-foot"><button class="btn sm soft" data-act="dupLaunch" data-id="${l.id}">⧉ Use as template</button></div></div>`;
+  };
+  if(upcoming.length) h += `<h2 style="margin:24px 0 4px">Coming up</h2>` + upcoming.map(card).join('');
+  if(past.length) h += `<h2 style="margin:24px 0 4px">Past launches</h2><p class="muted small" style="margin:4px 0">Reuse one as a template so you never start from zero.</p>` + past.map(card).join('');
+  return h;
+}
+
+function weekRange(){ const d = new Date(); d.setHours(0,0,0,0); const day = (d.getDay()+6)%7; const s = new Date(d); s.setDate(d.getDate()-day); const e = new Date(s); e.setDate(s.getDate()+6); const o = {month:'short', day:'numeric'}; return s.toLocaleDateString(undefined,o)+' – '+e.toLocaleDateString(undefined,o); }
+function pageGoals(){
+  const tab = S.ui.goalTab || 'week';
+  let h = pageHead('Business Planner', 'Week, month and year goals. One view at a time.', 'goals');
+  h += helpBox('goals', [
+    'Pick <b>Week</b>, <b>Month</b> or <b>Year</b> below.',
+    'Write your <b>one big focus</b>. Just one — that’s the trick.',
+    'Add 3–5 small goals you can tick off. Small wins count.',
+    'New week? Tap <b>Start fresh</b> to clear finished goals.'
+  ]);
+  h += `<div class="seg" role="tablist">${[['week','Week'],['month','Month'],['year','Year']].map(([id,l])=>`<button role="tab" aria-selected="${tab===id}" class="${tab===id?'on':''}" data-act="goalTab" data-arg="${id}">${l}</button>`).join('')}</div>`;
+  const label = tab==='week' ? 'This week · '+weekRange() : tab==='month' ? new Date().toLocaleDateString(undefined,{month:'long', year:'numeric'}) : String(new Date().getFullYear());
+  h += `<p class="stepnum" style="margin:4px 0 0">${esc(label)}</p>`;
+  h += `<div class="card">${field(`goals.${tab}.focus`, `My one big focus this ${tab}`, {area:true, rows:2, ph:tab==='week'?'e.g. Film and send all 3 videos for my booked deals':tab==='month'?'e.g. Land 2 new paid brand deals':'e.g. Build a creator business that pays my bills'})}</div>`;
+  h += `<div class="card"><h2>Goals</h2>${checklistHTML(`goals.${tab}.items`, {addLabel:'Add a goal', ph:'Type a goal', empty:'Add 3–5 small goals. Tick them as you go.'})}</div>`;
+  h += `<div class="card">${field(`goals.${tab}.notes`, 'Notes & wins', {area:true, rows:4, ph:'What went well? What will you do differently?'})}</div>`;
+  h += `<button class="btn ghost" data-act="freshGoals" data-arg="${tab}">Start fresh ${tab} (clear finished goals)</button>`;
+  return h;
+}
+
+function fontSelect(key, label, role){
+  const b = S.brand; const cur = b[key];
+  return `<div class="field"><label for="sel_${key}">${esc(label)}</label>
+    <select id="sel_${key}" data-bind="brand.${key}" data-rerender>${FONTS.map(f=>`<option value="${f.id}" ${cur===f.id?'selected':''}>${esc(f.name)}</option>`).join('')}</select>
+    ${cur==='custom'?`<input style="margin-top:8px" data-bind="brand.${key}Custom" value="${esc(b[key+'Custom'])}" placeholder="Type the exact font name, e.g. Poppins" autocomplete="off" aria-label="Custom font name"><p class="hint">Works only if that font is installed on this device.</p>`:''}
+    <div class="fontprev" style="font-family:${esc(fontStack(cur, b[key+'Custom']))};${role==='main'?'text-transform:uppercase;font-weight:900':role==='accent'?'font-weight:800':''}">${role==='main'?'Big bold headline':role==='accent'?'12.4K · BUTTONS · LABELS':'This is how your captions and body text look.'}</div>
+    </div>`;
+}
+function colorRow(key, name, desc){
+  const v = S.brand[key];
+  return `<div class="colorrow"><input type="color" data-color="${key}" value="${esc(hexOK(v)?v:DEFAULT_BRAND[key])}" aria-label="${esc(name)} color picker">
+    <div class="cname"><b>${esc(name)}</b><span>${esc(desc)}</span></div>
+    <input class="hex" data-hex="${key}" value="${esc(v)}" maxlength="7" aria-label="${esc(name)} hex code" autocomplete="off" spellcheck="false"></div>`;
+}
+function contrastWarnings(){
+  const b = S.brand; const w = [];
+  if(![b.colorText,b.colorCard,b.colorBg,b.colorAccent].every(hexOK)) return '';
+  if(contrast(b.colorText,b.colorCard)<4.5) w.push('Text is hard to read on cards. Try a darker text color or a lighter card color.');
+  if(contrast(b.colorText,b.colorBg)<4.5) w.push('Text is hard to read on the background. Try a lighter background or darker text.');
+  if(contrast(b.colorAccent,b.colorCard)<2.5) w.push('Accent color is hard to see on cards.');
+  return w.map(x=>`<div class="warn">⚠ ${esc(x)}</div>`).join('');
+}
+function brandPrompt(){
+  const p = S.profile, b = S.brand;
+  const fname = (id,c)=> id==='custom' ? (c||'custom font') : (FONTS.find(f=>f.id===id)||FONTS[0]).name;
+  const F = v => String(v||'').trim() ? v : '[FILL IN]';
+  const rules = b.voice.map(v=>v.text).filter(Boolean);
+  return [
+    'Use this brand kit for everything you write or design for me.',
+    '',
+    `CREATOR: ${F(p.name)} — ${F(p.title)}${p.location?` (${p.location})`:''}`,
+    `TAGLINE: ${F(b.tagline)}`,
+    `NICHES: ${F(p.niches)}`,
+    p.audience ? `AUDIENCE: ${p.audience}` : 'AUDIENCE: [FILL IN]',
+    p.bio ? `ABOUT ME: ${p.bio}` : 'ABOUT ME: [FILL IN]',
+    '',
+    'COLORS:',
+    `- Text: ${b.colorText}`, `- Accent: ${b.colorAccent}`, `- Background: ${b.colorBg}`, `- Cards / panels: ${b.colorCard}`,
+    '',
+    'FONTS:',
+    `- Headlines (bold, all caps): ${fname(b.fontMain,b.fontMainCustom)}`,
+    `- Captions / body text: ${fname(b.fontCaption,b.fontCaptionCustom)}`,
+    `- Accent (numbers, labels, buttons): ${fname(b.fontAccent,b.fontAccentCustom)}`,
+    '',
+    'VOICE RULES:',
+    ...(rules.length ? rules.map(r=>'- '+r) : ['- [FILL IN]']),
+    `WORDS I USE: ${F(b.wordsUse)}`,
+    `WORDS I NEVER USE: ${F(b.wordsAvoid)}`,
+    '',
+    'Follow the voice rules. Never invent stats, results or testimonials. If anything above says [FILL IN], ask me for it instead of guessing.'
+  ].join('\n');
+}
+function pageBrand(){
+  let h = pageHead('Brand Kit', 'Your colors, fonts and voice. Change them and the whole hub changes.', 'brand');
+  h += helpBox('brand', [
+    'Tap a <b>preset</b> to try a look, or pick your own colors below.',
+    'Choose your 3 fonts. They use fonts already on your device, so the hub works offline.',
+    'Add your <b>voice rules</b> — how you sound when you write.',
+    'Tap <b>Copy brand prompt</b> and paste it into any AI tool so it writes in your style.'
+  ]);
+  h += `<div class="card"><h2>Quick looks</h2><div class="swatches">${PRESETS.map((p,i)=>`<button class="preset" data-act="preset" data-arg="${i}" style="background:${p.colorBg};color:${p.colorText};border-color:${p.colorBg}"><div class="dots"><i style="background:${p.colorAccent}"></i><i style="background:${p.colorCard}"></i><i style="background:${p.colorText}"></i></div><span>${esc(p.name)}</span></button>`).join('')}</div></div>`;
+  h += `<div class="card"><h2>Colors</h2>${colorRow('colorAccent','Accent','Buttons, highlights, media kit header')}${colorRow('colorBg','Background','Behind everything')}${colorRow('colorCard','Cards','The panels (white by default)')}${colorRow('colorText','Text','All words')}<div id="cwarn">${contrastWarnings()}</div></div>`;
+  h += `<div class="card"><h2>Fonts</h2>${fontSelect('fontMain','Main font (headlines)','main')}${fontSelect('fontCaption','Caption font (body text)','caption')}${fontSelect('fontAccent','Accent font (numbers, labels, buttons)','accent')}
+    <p class="hint">Fonts can look a little different on phone vs. laptop. That’s normal — each device uses its own built-in fonts.</p></div>`;
+  h += `<div class="card"><h2>Voice</h2>${field('brand.tagline','Tagline',{ph:'[FILL IN] e.g. Honest reviews for busy people'})}
+    <div class="lbl">Voice rules</div>${textListHTML('brand.voice',{ph:'e.g. Talk like a friend, not a brand.', addLabel:'Add a rule', starter:'voice'})}
+    <div style="height:16px"></div>${field('brand.wordsUse','Words I use',{ph:'e.g. obsessed, real talk, game-changer'})}${field('brand.wordsAvoid','Words I never use',{ph:'e.g. synergy, hack, guru'})}</div>`;
+  h += `<div class="card"><h2>Brand prompt</h2><p class="muted" style="margin:0 0 14px">Copy this into ChatGPT, Claude, Canva or any AI tool. It tells the tool your colors, fonts and voice.</p>
+    <button class="btn" data-act="copyPrompt">Copy brand prompt</button><details><summary>Preview the prompt</summary><pre class="prompt">${esc(brandPrompt())}</pre></details></div>`;
+  h += `<button class="btn ghost" data-act="resetStyle">Reset to default style</button>`;
+  return h;
+}
+
+function pageMenu(){
+  const le = S.settings.lastExport;
+  let h = `<div class="hero" style="padding-top:10px"><h1>${esc(PRODUCT.name)}</h1><p class="sub">${esc(PRODUCT.subtitle)}</p><p class="stepnum" style="margin-top:10px">Version ${esc(PRODUCT.version)}</p></div>`;
+  h += `<div class="card"><h2>Setup</h2><p class="muted" style="margin:8px 0 14px">Fill in your name, stats, colors and fonts step by step.</p><a class="btn" href="#setup" data-act="restartSetup">Run setup</a></div>`;
+  h += `<div class="card"><h2>💾 Backup & restore</h2>
+    <p class="muted" style="margin:8px 0 14px">Your data lives only in <b>this browser on this device</b>. Clearing your browser history can erase it. Download a backup every week or two. Last backup: <b>${le?esc(new Date(le).toLocaleDateString()):'never'}</b>.</p>
+    <button class="btn" data-act="export">Download backup (.json)</button>
+    <button class="btn soft" data-act="importPick">Restore from backup file</button>
+    <details style="margin-top:10px"><summary>Other ways (copy / paste)</summary>
+      <p class="small muted">If downloads don’t work on your device, copy your backup as text and paste it in a note or email to yourself.</p>
+      <button class="btn sm soft" data-act="copyBackup">Copy backup as text</button>
+      <div class="field" style="margin-top:12px"><label for="pastebox">Paste a backup here to restore</label><textarea id="pastebox" rows="4" placeholder="Paste backup text here"></textarea></div>
+      <button class="btn sm soft" data-act="importPaste">Restore from pasted text</button>
+    </details>
+    <p class="small muted" style="margin-top:14px"><b>Moving to a new device or getting an update?</b> Download a backup here, open the new file there, then tap Restore.</p></div>`;
+  h += `<div class="card"><h2>Settings</h2>${field('settings.currency','Currency symbol',{ph:'$', hint:'Used for fees and revenue. e.g. $, £, €, A$'})}
+    <button class="btn soft" data-act="showHelp">Show all “Start here” help boxes again</button></div>`;
+  h += `<div class="card"><h2>Update log</h2>${CHANGELOG.map(c=>`<div class="log"><b>v${esc(c.v)}</b> <span class="small muted">· ${esc(c.date)}</span><ul>${c.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}
+    <p class="small muted">To update: download a backup, open the newest file from where you bought it, then restore your backup.</p></div>`;
+  h += `<div class="card"><h2>License</h2><p style="margin:8px 0 0">${esc(LICENSE)}</p><p class="small muted">© ${esc(PRODUCT.year)} ${esc(PRODUCT.shop)}. All rights reserved.${PRODUCT.supportEmail?` Help: ${esc(PRODUCT.supportEmail)}`:''}</p>
+    <p class="small muted">Your privacy: this file has no login, no tracking and sends nothing anywhere. Everything you type stays in your browser.</p></div>`;
+  h += `<div class="card"><h2>Start over</h2><p class="muted" style="margin:8px 0 14px">Erase everything in this hub on this device. Download a backup first if you might want it back.</p><button class="btn danger" data-act="eraseAll">Erase all my data</button></div>`;
+  return h;
+}
+
+/* ---------------- setup wizard ---------------- */
+const SETUP_STEPS = 5;
+function pageSetup(){
+  const s = S.setupStep||0;
+  if(s===0){
+    return `<div class="hero"><p class="stepnum">Welcome to</p><h1>${esc(PRODUCT.name)}</h1><p class="sub">${esc(PRODUCT.subtitle)}</p></div>
+      <div class="card"><h2>What’s inside</h2><ul class="ticks" style="margin-top:10px">
+        <li><b>Home dashboard</b> — your numbers, revenue, deadlines, monthly checklist</li>
+        <li><b>Brand Deals</b> — pitch to paid, in one list</li>
+        <li><b>Media Kit</b> — copy as text or save as PDF</li>
+        <li><b>Launch Planner</b> — reuse past launches in 1 tap</li>
+        <li><b>Business Planner</b> — week, month and year goals</li>
+        <li><b>Brand Kit</b> — your colors, fonts and voice</li></ul></div>
+      <div class="card"><h2>Let’s set it up</h2><p class="muted" style="margin:8px 0 14px">5 quick steps, about 5 minutes. Skip anything you don’t know yet — you can change it all later.</p>
+      <button class="btn" data-act="setupNext">Start setup</button><button class="btn ghost" data-act="setupSkip">Skip — let me look around</button></div>
+      ${footer()}`;
+  }
+  const bar = `<div class="steps" aria-hidden="true">${Array.from({length:SETUP_STEPS},(_,i)=>`<i class="${i<s?'on':''}"></i>`).join('')}</div><p class="stepnum">Step ${s} of ${SETUP_STEPS}</p>`;
+  const nav = `<div class="btnrow" style="margin-top:18px"><button class="btn ghost" data-act="setupBack">← Back</button><button class="btn" data-act="setupNext">${s===SETUP_STEPS?'Finish ✓':'Next →'}</button></div>
+    <button class="link" style="display:block;margin:10px auto" data-act="setupSkip">Skip setup for now</button>`;
+  let body = '';
+  if(s===1) body = `<h1>Who are you?</h1><p class="sub">This goes on your dashboard and media kit.</p><div class="card">
+      ${field('profile.name','Your name or creator name',{ph:'[FILL IN] e.g. Jordan Example', ac:'name'})}
+      ${field('profile.title','Your title',{ph:'[FILL IN] e.g. UGC Creator & Lifestyle Creator'})}
+      ${field('profile.location','Where you’re based',{ph:'[FILL IN] e.g. Austin, TX'})}
+      ${field('settings.currency','Currency symbol',{ph:'$'})}</div>`;
+  if(s===2) body = `<h1>Your numbers</h1><p class="sub">Use real numbers from your app’s analytics. Don’t know one? Leave it blank for now.</p><div class="card">
+      ${field('profile.stats.followers','Total followers (all platforms)',{ph:'[FILL IN] e.g. 12400', im:'decimal'})}
+      ${field('profile.stats.views','Views in the last 30 days',{ph:'[FILL IN] e.g. 250000', im:'decimal'})}
+      ${field('profile.stats.hookRate','Hook rate %',{ph:'[FILL IN] e.g. 45', im:'decimal', hint:'% of viewers still watching after the first 3 seconds.'})}
+      ${field('profile.stats.engagement','Engagement rate %',{ph:'[FILL IN] e.g. 6.2', im:'decimal'})}
+      ${field('profile.stats.pastBrands','Brands you’ve already worked with',{ph:'[FILL IN] e.g. 8', im:'numeric', hint:'Just a count. Deals you add later are counted for you.'})}</div>`;
+  if(s===3) body = `<h1>How brands reach you</h1><p class="sub">Shows on your media kit.</p><div class="card">
+      ${field('profile.email','Business email',{type:'email', ph:'[FILL IN] e.g. hello@yourname.com', ac:'email'})}
+      ${field('profile.portfolio','Portfolio link',{type:'url', ph:'[FILL IN] e.g. yourname.com/portfolio', im:'url'})}
+      ${field('profile.niches','Your niches (separate with commas)',{ph:'[FILL IN] e.g. skincare, home, budget travel'})}</div>`;
+  if(s===4) body = `<h1>Pick your colors</h1><p class="sub">Tap a look, or choose your own. The whole hub changes as you go.</p>
+      <div class="card"><div class="swatches">${PRESETS.map((p,i)=>`<button class="preset" data-act="preset" data-arg="${i}" style="background:${p.colorBg};color:${p.colorText};border-color:${p.colorBg}"><div class="dots"><i style="background:${p.colorAccent}"></i><i style="background:${p.colorCard}"></i><i style="background:${p.colorText}"></i></div><span>${esc(p.name)}</span></button>`).join('')}</div></div>
+      <div class="card">${colorRow('colorAccent','Accent','Buttons + highlights')}${colorRow('colorBg','Background','Behind everything')}${colorRow('colorText','Text','All words')}<div id="cwarn">${contrastWarnings()}</div></div>`;
+  if(s===5) body = `<h1>Pick your fonts</h1><p class="sub">Three fonts: headlines, captions, and accents.</p><div class="card">
+      ${fontSelect('fontMain','Main font (headlines)','main')}${fontSelect('fontCaption','Caption font (body text)','caption')}${fontSelect('fontAccent','Accent font (numbers, labels, buttons)','accent')}</div>`;
+  return bar + body + nav;
+}
+
+/* =====================================================================
+   SHEETS (full-screen editors)
+   ===================================================================== */
+let SHEET = null;
+const SHEETS = {
+  deal(id){
+    const d = S.deals.find(x=>x.id===id); if(!d) return null; const P = `deals.#${id}`;
+    return {title: d.brand || 'New deal', html: `<div class="card">
+      ${field(P+'.brand','Brand',{ph:'[FILL IN] e.g. Sunny Skincare Co.'})}
+      <div class="lbl">Status</div><div class="chips wrapchips" style="margin-bottom:12px">${STATUSES.map(([sid,l])=>`<button class="chip ${d.status===sid?'on':''}" data-act="dealSet" data-id="${id}" data-k="status" data-arg="${sid}">${l}</button>`).join('')}</div>
+      <div class="two">${field(P+'.deadline','Deadline',{type:'date'})}${field(P+'.fee',`Fee (${S.settings.currency||''})`,{type:'number', im:'decimal', ph:'[FILL IN]'})}</div>
+      ${field(P+'.deliverables','Deliverables',{area:true, rows:3, ph:'e.g. 2 x 30-sec videos + 3 hook variations + raw footage'})}
+      ${field(P+'.usage','Usage rights',{ph:'e.g. Organic only / 30 days paid ads / Whitelisting 60 days'})}
+      ${field(P+'.contact','Contact',{ph:'e.g. Name, email or @handle of the brand person'})}
+      <div class="lbl">Invoice</div><div class="chips wrapchips" style="margin-bottom:12px">${INVOICE.map(([iid,l])=>`<button class="chip ${d.invoice===iid?'on':''}" data-act="dealSet" data-id="${id}" data-k="invoice" data-arg="${iid}">${l}</button>`).join('')}</div>
+      ${field(P+'.notes','Notes',{area:true, rows:4, ph:'Briefs, links, revision notes, anything else'})}
+      </div><button class="btn danger" data-act="delDeal" data-id="${id}">Delete this deal</button>`};
+  },
+  launch(id){
+    const l = S.launches.find(x=>x.id===id); if(!l) return null; const P = `launches.#${id}`;
+    return {title: l.name || 'New launch', html: `<div class="card">
+      ${field(P+'.name','Launch name',{ph:'[FILL IN] e.g. Spring Preset Pack'})}
+      ${field(P+'.offer','Offer',{ph:'e.g. 10 Lightroom presets for $19'})}
+      <div class="two">${field(P+'.date','Launch date',{type:'date'})}${field(P+'.goal','Goal',{ph:'e.g. 50 sales'})}</div></div>
+      <div class="card"><h2>Tasks</h2>${checklistHTML(P+'.tasks',{starter:'launch', addLabel:'Add a task', ph:'Type a task', empty:'Add your to-dos, or start from the starter list.'})}</div>
+      <div class="card">${field(P+'.notes','Notes / what worked',{area:true, rows:4, ph:'Write this after the launch so next time is easier.'})}</div>
+      <button class="btn soft" data-act="dupLaunch" data-id="${id}">⧉ Duplicate as template</button>
+      <button class="btn danger" data-act="delLaunch" data-id="${id}">Delete this launch</button>`};
+  },
+  basics(){ return {title:'My info', html:`<div class="card">
+      ${field('profile.name','Name',{ph:'[FILL IN] e.g. Jordan Example'})}
+      ${field('profile.title','Title',{ph:'[FILL IN] e.g. UGC Creator'})}
+      ${field('profile.location','Location',{ph:'[FILL IN] e.g. Austin, TX'})}
+      ${field('profile.bio','Short bio',{area:true, rows:5, ph:'[FILL IN] 2–3 sentences: who you are, what you make, who watches.'})}
+      ${field('profile.niches','Niches (separate with commas)',{ph:'[FILL IN] e.g. skincare, home, budget travel'})}
+      ${field('profile.audience','Audience (optional)',{ph:'e.g. Mostly women 25–34, top country US — from your analytics'})}
+      ${field('profile.brandsList','Brands you’ve worked with (optional, commas)',{ph:'Only list brands you really worked with'})}
+    </div><div class="btnrow"><button class="btn soft" data-act="sheet" data-arg="contact">Contact →</button><button class="btn soft" data-act="sheet" data-arg="stats">Stats →</button></div>`}; },
+  contact(){ return {title:'Contact', html:`<div class="card">
+      ${field('profile.email','Business email',{type:'email', ph:'[FILL IN] e.g. hello@yourname.com'})}
+      ${field('profile.portfolio','Portfolio link',{type:'url', im:'url', ph:'[FILL IN] e.g. yourname.com/portfolio'})}</div>
+      <div class="btnrow"><button class="btn soft" data-act="sheet" data-arg="socials">Socials →</button><button class="btn soft" data-act="sheet" data-arg="rates">Rates →</button></div>`}; },
+  stats(){ return {title:'My stats', html:`<p class="sub" style="margin:4px 0 0">Type real numbers from your app’s analytics. These show on Home <b>and</b> your Media Kit.</p><div class="card">
+      ${field('profile.stats.followers','Total followers (all platforms)',{ph:'[FILL IN] e.g. 12400', im:'decimal'})}
+      ${field('profile.stats.views','Views in the last 30 days',{ph:'[FILL IN] e.g. 250000', im:'decimal'})}
+      ${field('profile.stats.hookRate','Hook rate %',{ph:'[FILL IN] e.g. 45', im:'decimal', hint:'% of viewers still watching after the first 3 seconds.'})}
+      ${field('profile.stats.engagement','Engagement rate %',{ph:'[FILL IN] e.g. 6.2', im:'decimal'})}
+      ${field('profile.stats.pastBrands','Brands worked with before this hub',{ph:'[FILL IN] e.g. 8', im:'numeric', hint:`Booked deals in Brand Deals are added on top (right now: ${brandsWorked().fromDeals}).`})}
+      ${field('profile.stats.updated','Stats last checked on',{type:'date', hint:'Brands like to see how fresh your numbers are.'})}
+    </div><button class="btn soft" data-act="statsToday">Set “last checked” to today</button>`}; },
+  socials(){ const arr = S.profile.socials; return {title:'Socials', html:`${arr.map(s=>`<div class="card">
+      <div class="two">${field(`profile.socials.#${s.id}.platform`,'Platform',{ph:'e.g. TikTok'})}${field(`profile.socials.#${s.id}.handle`,'Handle',{ph:'e.g. @yourname'})}</div>
+      <div class="two">${field(`profile.socials.#${s.id}.followers`,'Followers',{ph:'e.g. 8200', im:'decimal'})}${field(`profile.socials.#${s.id}.link`,'Link',{ph:'Profile link', im:'url'})}</div>
+      <button class="btn sm danger" data-act="del" data-arg="profile.socials" data-id="${s.id}">Remove</button></div>`).join('') || '<div class="card empty"><b>No socials yet</b>Add each platform you post on.</div>'}
+      <button class="btn" data-act="addRow" data-arg="profile.socials">+ Add a social</button>`}; },
+  rates(){ const arr = S.profile.rates; return {title:'Rates', html:`<p class="sub" style="margin:4px 0 0">Your prices. Write them how you like, e.g. “$250” or “From $250”.</p>${arr.length?`<div class="card">${arr.map(r=>`<div class="two" style="align-items:end">${field(`profile.rates.#${r.id}.item`,'Deliverable',{ph:'e.g. 1 UGC video'})}<div style="display:flex;gap:6px;align-items:flex-end">${field(`profile.rates.#${r.id}.price`,'Price',{ph:'[FILL IN]'})}<button class="x" style="margin-bottom:20px" data-act="del" data-arg="profile.rates" data-id="${r.id}" aria-label="Remove rate">×</button></div></div>`).join('')}</div>`:'<div class="card empty"><b>No rates yet</b>Add your own, or start from the common list (you fill in the prices).</div>'}
+      ${arr.length?'':`<button class="btn soft" data-act="starter" data-arg="profile.rates" data-kind="rates">✨ Add common deliverables</button>`}
+      <button class="btn" data-act="addRow" data-arg="profile.rates">+ Add a rate</button>`}; },
+  revenue(){ const ms = lastMonths(12).reverse(); return {title:'Revenue', html:`<p class="sub" style="margin:4px 0 0">Type what you actually earned each month. Leave blank if you don’t know.</p><div class="card">
+      ${ms.map(d=>{ const k = monthKey(d); return `<div class="field"><label for="rev_${k}">${esc(d.toLocaleDateString(undefined,{month:'long', year:'numeric'}))} (${esc(S.settings.currency||'')})</label><input id="rev_${k}" data-rev="${k}" type="number" inputmode="decimal" placeholder="[FILL IN]" value="${esc(S.revenue[k]||'')}"></div>`; }).join('')}
+    </div>`}; },
+  copy(){ return {title:'Copy this text', html:`<div class="card"><p class="muted" style="margin:0 0 10px">Your device blocked auto-copy. Press and hold in the box, choose <b>Select All</b>, then <b>Copy</b>.</p><textarea id="copybox" rows="16" readonly>${esc(COPY_FALLBACK)}</textarea></div>`}; }
+};
+function openSheet(kind, id){
+  SHEET = {kind, id};
+  renderSheet(true);
+  const el = $('#sheet'); el.classList.add('open'); el.setAttribute('aria-hidden','false'); document.body.classList.add('sheet-open');
+  setTimeout(()=>{ const b = $('#sheet .done'); if(b) b.focus({preventScroll:true}); }, 260);
+}
+function renderSheet(reset){
+  if(!SHEET) return;
+  const r = SHEETS[SHEET.kind] && SHEETS[SHEET.kind](SHEET.id);
+  if(!r){ closeSheet(); return; }
+  const body = $('#sheet-body'); const st = body.scrollTop;
+  $('#sheet-title').textContent = r.title;
+  body.innerHTML = `<div class="wrap">${r.html}</div>`;
+  growAll(body);
+  body.scrollTop = reset ? 0 : st;
+}
+function closeSheet(silent){
+  if(!SHEET) return;
+  const {kind, id} = SHEET; SHEET = null;
+  // tidy: remove an untouched new deal/launch
+  if(kind==='deal'){ const d = S.deals.find(x=>x.id===id); if(d && d._new && !['brand','contact','deliverables','deadline','fee','usage','notes'].some(k=>String(d[k]||'').trim())){ S.deals = S.deals.filter(x=>x.id!==id); save(); } else if(d){ delete d._new; save(); } }
+  if(kind==='launch'){ const l = S.launches.find(x=>x.id===id); if(l && l._new && !['name','offer','date','goal','notes'].some(k=>String(l[k]||'').trim()) && !l.tasks.length){ S.launches = S.launches.filter(x=>x.id!==id); save(); } else if(l){ delete l._new; save(); } }
+  const el = $('#sheet'); el.classList.remove('open'); el.setAttribute('aria-hidden','true'); document.body.classList.remove('sheet-open');
+  if(!silent) render(true);
+}
+
+/* =====================================================================
+   RENDER
+   ===================================================================== */
+const PAGES = {home:pageHome, deals:pageDeals, kit:pageKit, launch:pageLaunch, goals:pageGoals, brand:pageBrand, menu:pageMenu, setup:pageSetup};
+function current(){ const h = location.hash.replace('#',''); return PAGES[h] ? h : 'home'; }
+function render(keepScroll){
+  const p = current(); const y = window.scrollY;
+  document.body.dataset.page = p;
+  $('#view').innerHTML = PAGES[p]() + (p!=='setup' ? footer() : '');
+  $('#tabs').innerHTML = TABS.map(([id,l])=>`<a class="tab" href="#${id}" ${p===id?'aria-current="page"':''}>${ICON[id]}<span>${l}</span></a>`).join('');
+  $('#brandword').textContent = PRODUCT.name;
+  growAll($('#view'));
+  if(keepScroll) window.scrollTo(0, y);
+}
+function grow(el){ el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+function growAll(root){ root.querySelectorAll('textarea.grow').forEach(grow); }
+function rerender(){ render(true); if(SHEET) renderSheet(false); }
+
+/* ---------------- toast ---------------- */
+let toastT, undoSnap = null;
+function toast(msg, undo){
+  const t = $('#toast'), b = $('#toast-btn');
+  $('#toast-msg').textContent = msg; b.hidden = !undo; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('on'), undo ? 6000 : 2800);
+}
+function pushUndo(){ undoSnap = JSON.stringify(S); }
+$('#toast-btn').addEventListener('click', ()=>{
+  if(!undoSnap) return; S = normalize(merge(defaults(), JSON.parse(undoSnap))); undoSnap = null;
+  persist(); applyTheme(); rerender(); toast('Brought it back ✓');
+});
+
+/* ---------------- copy ---------------- */
+let COPY_FALLBACK = '';
+function copyText(text, okMsg){
+  const fallback = ()=>{
+    try{ const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length); const ok = document.execCommand('copy'); ta.remove(); if(ok){ toast(okMsg); return; } }catch(e){}
+    COPY_FALLBACK = text; openSheet('copy');
+  };
+  if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(()=>toast(okMsg), fallback); } else fallback();
+}
+
+/* ---------------- backup ---------------- */
+function exportData(){
+  S.settings.lastExport = new Date().toISOString(); persist();
+  const data = JSON.stringify(Object.assign({}, S, {exportedAt:new Date().toISOString(), productVersion:PRODUCT.version}), null, 2);
+  try{
+    const blob = new Blob([data], {type:'application/json'}); const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `creator-hub-backup-${ymd(new Date())}.json`;
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('Backup downloaded ✓ Keep it somewhere safe');
+  }catch(e){ copyText(data, 'Backup copied as text ✓ Paste it somewhere safe'); }
+  rerender();
+}
+function importText(txt){
+  let obj; try{ obj = JSON.parse(txt); }catch(e){ toast('That file isn’t a Creator Hub backup.'); return; }
+  if(!obj || obj.app!=='creator-hub'){ toast('That file isn’t a Creator Hub backup.'); return; }
+  if(!confirm('Restore this backup? It replaces everything currently in this hub on this device.')) return;
+  pushUndo();
+  S = normalize(merge(defaults(), obj)); delete S.exportedAt; delete S.productVersion;
+  persist(); applyTheme(); location.hash = 'home'; rerender(); toast('Backup restored ✓', true);
+}
+$('#importfile').addEventListener('change', e=>{
+  const f = e.target.files && e.target.files[0]; if(!f) return;
+  const r = new FileReader(); r.onload = ()=>importText(String(r.result)); r.readAsText(f); e.target.value = '';
+});
+
+/* ---------------- print media kit ---------------- */
+function printKit(){
+  $('#print-area').innerHTML = kitHTML(false);
+  document.body.classList.add('print-kit');
+  const done = ()=>{ document.body.classList.remove('print-kit'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(()=>{ window.print(); setTimeout(done, 1500); }, 60);
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+function focusBind(path){ setTimeout(()=>{ const el = document.querySelector(`[data-bind="${CSS.escape ? CSS.escape(path) : path}"]`); if(el){ el.focus(); el.scrollIntoView({block:'center', behavior:'smooth'}); } }, 30); }
+function addTo(arrPath, plain){ const arr = getPath(arrPath); if(!Array.isArray(arr)) return; const it = plain ? {id:uid(), text:''} : {id:uid(), text:'', done:false}; arr.push(it); save(); rerender(); focusBind(`${arrPath}.#${it.id}.text`); }
+
+const ACTIONS = {
+  closeSheet(){ closeSheet(); },
+  sheet(el){ openSheet(el.dataset.arg, el.dataset.id); },
+  toggleHelp(el){ const k = el.dataset.arg; S.ui.helpHidden[k] = !S.ui.helpHidden[k]; save(); rerender(); if(!S.ui.helpHidden[k]) window.scrollTo({top:0, behavior:'smooth'}); },
+  hideHelp(el){ S.ui.helpHidden[el.dataset.arg] = true; save(); rerender(); toast('Hidden. Tap ? to see it again.'); },
+  showHelp(){ S.ui.helpHidden = {}; save(); toast('Help boxes are back ✓'); },
+  toggle(el){
+    const p = el.dataset.arg; const v = !getPath(p); setPath(p, v);
+    rerender();
+    if(v){ const arrPath = p.split('.#').slice(0,-1).join('.#'); const arr = getPath(arrPath.replace(/\.$/,'')) ; toast(Array.isArray(arr) && arr.length && arr.every(i=>i.done) ? 'All done! 🎉' : CHEERS[Math.floor(Math.random()*CHEERS.length)]); }
+  },
+  add(el){ addTo(el.dataset.arg, !!el.dataset.plain); },
+  addRow(el){ const arr = getPath(el.dataset.arg); const it = el.dataset.arg==='profile.socials' ? {id:uid(), platform:'', handle:'', followers:'', link:''} : {id:uid(), item:'', price:''}; arr.push(it); save(); rerender(); const sb = $('#sheet-body'); setTimeout(()=>{ sb.scrollTop = sb.scrollHeight; }, 30); },
+  del(el){
+    const arr = getPath(el.dataset.arg); if(!Array.isArray(arr)) return; pushUndo();
+    const i = arr.findIndex(x=>x.id===el.dataset.id); if(i>-1) arr.splice(i,1); save(); rerender(); toast('Deleted', true);
+  },
+  starter(el){
+    const arr = getPath(el.dataset.arg); const kind = el.dataset.kind;
+    (STARTER[kind]||[]).forEach(t=> arr.push(kind==='rates' ? {id:uid(), item:t, price:''} : kind==='voice' ? {id:uid(), text:t} : {id:uid(), text:t, done:false}));
+    save(); rerender(); toast('Added ✓ Edit or delete anything');
+  },
+  dealFilter(el){ S.ui.dealFilter = el.dataset.arg; save(); rerender(); },
+  newDeal(){ const d = {id:uid(), brand:'', contact:'', deliverables:'', deadline:'', fee:'', usage:'', invoice:'none', notes:'', status:'pitched', _new:true}; S.deals.unshift(d); save(); openSheet('deal', d.id); setTimeout(()=>focusBind(`deals.#${d.id}.brand`), 280); },
+  dealSet(el){ const d = S.deals.find(x=>x.id===el.dataset.id); if(!d) return; d[el.dataset.k] = el.dataset.arg; save(); renderSheet(false); if(el.dataset.k==='status' && el.dataset.arg==='done') toast('Deal done! 🎉 Set the invoice when you bill.'); },
+  advance(el){
+    const d = S.deals.find(x=>x.id===el.dataset.id); if(!d) return; const i = STATUSES.findIndex(s=>s[0]===d.status);
+    if(i < STATUSES.length-1){ pushUndo(); d.status = STATUSES[i+1][0]; save(); rerender(); toast(d.status==='done' ? 'Deal done! 🎉 Don’t forget the invoice.' : `Moved to ${statusLabel(d.status)} ✓`, true); }
+  },
+  delDeal(el){ pushUndo(); S.deals = S.deals.filter(x=>x.id!==el.dataset.id); SHEET = null; closeSheetUI(); save(); render(true); toast('Deal deleted', true); },
+  newLaunch(){ const l = {id:uid(), name:'', offer:'', date:'', goal:'', notes:'', tasks:[], _new:true}; S.launches.unshift(l); save(); openSheet('launch', l.id); setTimeout(()=>focusBind(`launches.#${l.id}.name`), 280); },
+  dupLaunch(el){
+    const src = S.launches.find(x=>x.id===el.dataset.id); if(!src) return;
+    const copy = {id:uid(), name:(src.name||'Launch')+' (copy)', offer:src.offer||'', date:'', goal:src.goal||'', notes:'', tasks:(src.tasks||[]).map(t=>({id:uid(), text:t.text, done:false}))};
+    S.launches.unshift(copy); save(); if(SHEET) closeSheet(true); openSheet('launch', copy.id); render(true); toast('Copied! Set a new date ✓');
+  },
+  delLaunch(el){ pushUndo(); S.launches = S.launches.filter(x=>x.id!==el.dataset.id); SHEET = null; closeSheetUI(); save(); render(true); toast('Launch deleted', true); },
+  goalTab(el){ S.ui.goalTab = el.dataset.arg; save(); rerender(); },
+  freshGoals(el){ const g = S.goals[el.dataset.arg]; const n = g.items.filter(i=>i.done).length; if(!n){ toast('No finished goals to clear yet.'); return; } pushUndo(); g.items = g.items.filter(i=>!i.done); save(); rerender(); toast(`Cleared ${n} finished goal${n>1?'s':''} ✓`, true); },
+  preset(el){ const p = PRESETS[+el.dataset.arg]; if(!p) return; pushUndo(); Object.assign(S.brand, {colorBg:p.colorBg, colorCard:p.colorCard, colorText:p.colorText, colorAccent:p.colorAccent}); save(); applyTheme(); rerender(); toast(`${p.name} look ✓`, true); },
+  resetStyle(){ pushUndo(); ['fontMain','fontCaption','fontAccent','fontMainCustom','fontCaptionCustom','fontAccentCustom','colorText','colorAccent','colorBg','colorCard'].forEach(k=>S.brand[k]=DEFAULT_BRAND[k]); save(); applyTheme(); rerender(); toast('Default style back ✓', true); },
+  copyPrompt(){ copyText(brandPrompt(), 'Brand prompt copied ✓'); },
+  copyKit(){ copyText(kitText(), 'Media kit copied ✓ Paste it anywhere'); },
+  printKit(){ printKit(); },
+  statsToday(){ S.profile.stats.updated = ymd(new Date()); save(); renderSheet(false); toast('Date set ✓'); },
+  export(){ exportData(); },
+  importPick(){ $('#importfile').click(); },
+  copyBackup(){ copyText(JSON.stringify(S), 'Backup copied ✓ Paste it in a note or email to yourself'); },
+  importPaste(){ const t = $('#pastebox'); if(t && t.value.trim()) importText(t.value.trim()); else toast('Paste your backup text in the box first.'); },
+  eraseAll(){
+    if(!confirm('Erase EVERYTHING in this hub on this device? This cannot be undone.')) return;
+    if(!confirm('Last check: erase all data now?')) return;
+    try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+    S = normalize(defaults()); persist(); applyTheme(); location.hash = 'setup'; rerender(); toast('Everything erased. Fresh start ✓');
+  },
+  restartSetup(){ S.setupStep = 0; save(); },
+  setupNext(){ if((S.setupStep||0) >= SETUP_STEPS){ finishSetup(); return; } S.setupStep = (S.setupStep||0)+1; save(); render(); window.scrollTo(0,0); },
+  setupBack(){ S.setupStep = Math.max(0,(S.setupStep||0)-1); save(); render(); window.scrollTo(0,0); },
+  setupSkip(){ S.setupStep = 0; S.ui.skippedSetup = true; save(); location.hash = 'home'; toast('No problem — Menu → Run setup any time.'); }
+};
+function closeSheetUI(){ const el = $('#sheet'); el.classList.remove('open'); el.setAttribute('aria-hidden','true'); document.body.classList.remove('sheet-open'); }
+function finishSetup(){ S.setupDone = true; S.setupStep = 0; if(!S.profile.stats.updated && ['followers','views','hookRate','engagement'].some(k=>String(S.profile.stats[k]||'').trim())) S.profile.stats.updated = ymd(new Date()); save(); location.hash = 'home'; toast('Your hub is ready 🎉'); }
+
+document.addEventListener('click', e=>{
+  const el = e.target.closest('[data-act]'); if(!el) return;
+  const fn = ACTIONS[el.dataset.act]; if(!fn) return;
+  if(el.tagName==='A' && el.dataset.act!=='restartSetup') e.preventDefault();
+  fn(el, e);
+});
+document.addEventListener('input', e=>{
+  const t = e.target;
+  if(t.classList && t.classList.contains('grow')) grow(t);
+  if(t.dataset.bind){
+    setPath(t.dataset.bind, t.value);
+    if(t.dataset.bind.indexOf('profile.stats.')===0 && t.dataset.bind!=='profile.stats.updated') S.profile.stats.updated = ymd(new Date());
+    if(t.dataset.bind.indexOf('brand.')===0) applyTheme();
+    if(SHEET && (SHEET.kind==='deal'||SHEET.kind==='launch') && (/\.(brand|name)$/.test(t.dataset.bind))) $('#sheet-title').textContent = t.value || (SHEET.kind==='deal'?'New deal':'New launch');
+  }
+  if(t.dataset.rev){ const v = t.value; if(v==='') delete S.revenue[t.dataset.rev]; else S.revenue[t.dataset.rev] = v; save(); }
+  if(t.dataset.color){ S.brand[t.dataset.color] = t.value.toUpperCase(); save(); applyTheme(); const hx = document.querySelector(`[data-hex="${t.dataset.color}"]`); if(hx) hx.value = t.value.toUpperCase(); const w = $('#cwarn'); if(w) w.innerHTML = contrastWarnings(); }
+  if(t.dataset.hex){ let v = t.value.trim(); if(v && v[0]!=='#') v = '#'+v; if(hexOK(v)){ S.brand[t.dataset.hex] = v.toUpperCase(); save(); applyTheme(); const c = document.querySelector(`[data-color="${t.dataset.hex}"]`); if(c) c.value = v; const w = $('#cwarn'); if(w) w.innerHTML = contrastWarnings(); } }
+});
+document.addEventListener('change', e=>{
+  const t = e.target;
+  if(t.dataset.bind && t.hasAttribute('data-rerender')){ applyTheme(); rerender(); }
+  if(t.dataset.hex && !hexOK(t.value.trim()) && !hexOK('#'+t.value.trim())){ t.value = S.brand[t.dataset.hex]; }
+});
+document.addEventListener('keydown', e=>{
+  const t = e.target;
+  if(e.key==='Enter' && t.dataset && t.dataset.list && !e.isComposing){ e.preventDefault(); const arr = getPath(t.dataset.list); const plain = Array.isArray(arr) && arr.length && !('done' in arr[0]); addTo(t.dataset.list, plain); }
+  if(e.key==='Escape' && SHEET) closeSheet();
+});
+window.addEventListener('hashchange', ()=>{ if(SHEET) closeSheet(true); render(); window.scrollTo(0,0); $('#view').focus({preventScroll:true}); });
+window.addEventListener('pagehide', persist);
+window.addEventListener('resize', ()=>{ growAll(document); });
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') persist(); });
+window.addEventListener('storage', e=>{ if(e.key===STORE_KEY && e.newValue){ try{ S = normalize(merge(defaults(), JSON.parse(e.newValue))); applyTheme(); rerender(); }catch(err){} } });
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+storageOK = testStorage();
+if(!storageOK) $('#storage-warning').hidden = false;
+S = load();
+const mk = monthKey();
+let bootToast = '';
+if(S.checklist.month !== mk){
+  if(S.checklist.month && S.checklist.items.some(i=>i.done)){ S.checklist.items.forEach(i=>i.done=false); bootToast = 'New month — your checklist is fresh ✓'; }
+  S.checklist.month = mk; persist();
+}
+applyTheme();
+if(!S.setupDone && !S.ui.skippedSetup && !hasData() && !location.hash) location.replace('#setup');
+render();
+if(bootToast) setTimeout(()=>toast(bootToast), 600);
+})();
+</script>
+</body>
+</html>
