@@ -6,25 +6,25 @@ Modeled on the "AI employees" setup in the reel (Content Studio, Distribution, C
 
 | # | Employee | Role | Owns | Runs (Hawai'i time) | Leaves you |
 |---|---|---|---|---|---|
-| 01 | **Hazel** | Chief of Staff | Reads everyone's work, spots what quietly stopped, picks your top 3 moves | Weekdays 6:00 AM | The morning brief (Doc plus a Gmail draft to yourself) |
-| 02 | **Juno** | Content Studio | Weekly content plan, hooks, scripts, captions, Canva carousels, batch-filming list | Weekdays 4:10 AM | Scripts and Canva drafts |
-| 03 | **Pia** | Distribution | One post turned into IG/TikTok/FB versions, Planoly drafts, repurposing old winners, the Friday email | Weekdays 4:30 AM | Unscheduled Planoly drafts |
-| 04 | **Rae** | Brand Deals | Finds 5 brands a day already paying for UGC, writes the pitch, follows up | Weekdays 4:50 AM | Gmail pitch drafts and the Brand Pipeline sheet |
-| 05 | **Wren** | Client Success | Inbox sweep, reply drafts, deadlines, revisions, contract red flags, testimonials | Weekdays 5:10 AM | Gmail reply drafts and the Client Projects sheet |
-| 06 | **Dot** | Numbers | Weekly scoreboard: applications, deals, client work, PayPal, content | Mondays 5:30 AM | The scoreboard Doc and late-invoice reminder drafts |
+| 01 | **Hazel** | Chief of Staff | Reads everyone's work, spots what quietly stopped, picks your top 3 moves | Weekdays 5:47 AM | The morning brief (Doc plus a Gmail draft to yourself) |
+| 02 | **Juno** | Content Studio | Weekly content plan, hooks, scripts, captions, Canva carousels, batch-filming list | Weekdays 1:13 AM | Scripts and Canva drafts |
+| 03 | **Pia** | Distribution | One post turned into IG/TikTok/FB versions, Planoly drafts, repurposing old winners, the Friday email | Weekdays 1:37 AM | Unscheduled Planoly drafts |
+| 04 | **Rae** | Brand Deals | Finds 5 brands a day already paying for UGC, writes the pitch, follows up | Weekdays 2:07 AM | Gmail pitch drafts and the Brand Pipeline sheet |
+| 05 | **Wren** | Client Success | Inbox sweep, reply drafts, deadlines, revisions, contract red flags, testimonials | Weekdays 2:23 AM | Gmail reply drafts and the Client Projects sheet |
+| 06 | **Dot** | Numbers | Weekly scoreboard: applications, deals, client work, PayPal, content | Mondays 3:17 AM | The scoreboard Doc and late-invoice reminder drafts |
 
-Your existing job-board tasks in `../ugc-autopilot/` (Billo 3:00, Insense 3:20, JoinBrands 3:40) still run first. Hazel checks on them too.
+The six employees run as Claude cloud scheduled tasks, so your computer doesn't need to be awake for them. Your job-board tasks in `../ugc-autopilot/` (Billo 3:00, Insense 3:20, JoinBrands 3:40) still run on your computer, and Hazel checks on them too.
 
 ## How a morning works
 
 ```
-3:00–3:40  Billo, Insense, JoinBrands apply to posted jobs
-4:10       Juno   writes today's script / carousel
-4:30       Pia    turns it into platform versions, stages it in Planoly
-4:50       Rae    finds 5 new brands, drafts pitches and follow-ups
-5:10       Wren   answers the inbox (as drafts), checks deadlines
-5:30 (Mon) Dot    builds the weekly scoreboard
-6:00       Hazel  reads all of it and writes your brief
+1:13       Juno   writes today's script / carousel
+1:37       Pia    turns it into platform versions, stages it in Planoly
+2:07       Rae    finds 5 new brands, drafts pitches and follow-ups
+2:23       Wren   answers the inbox (as drafts), checks deadlines
+3:00–3:40  Billo, Insense, JoinBrands apply to posted jobs (on your computer)
+3:17 (Mon) Dot    builds the weekly scoreboard
+5:47       Hazel  reads all of it and writes your brief
 ```
 
 You open one thing: **Hazel's brief**. It gives you 3 moves with links, what's already done, what's waiting on you, and anything that broke.

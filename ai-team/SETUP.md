@@ -1,50 +1,29 @@
 # Hiring the team: setup
 
-About 20 minutes, once.
+The six employees are set up as **Claude cloud scheduled tasks**. They run in the cloud, so your computer doesn't need to be on. Each run starts a fresh session with the prompt from its file in this folder.
 
-## 1. Connect the tools in Claude
+| Task | File | Repeat | Time (HST) | Connectors it needs |
+|---|---|---|---|---|
+| [Juno: Content Studio](https://claude.ai/code/routines/trig_01MapDp67h5wDetHciirhMVi) | `02-juno-content-studio.md` | Weekdays | 1:13 AM | Google Drive, Docs, Sheets, Canva, Instagram, Planoly, DarkUGC, Sandcastles, Blueprint |
+| [Pia: Distribution](https://claude.ai/code/routines/trig_01JBj4wgk8N1HBSpERK3QfEv) | `03-pia-distribution.md` | Weekdays | 1:37 AM | Google Drive, Docs, Sheets, Gmail, Planoly, Instagram |
+| [Rae: Brand Deals](https://claude.ai/code/routines/trig_0153XPS26NUJqmDWWn3f9xBu) | `04-rae-brand-deals.md` | Weekdays | 2:07 AM | Gmail, Google Drive, Docs, Sheets, DarkUGC, adspo, Motion |
+| [Wren: Client Success](https://claude.ai/code/routines/trig_013nHT6u4RTnEZ8yNyWFfMpK) | `05-wren-client-success.md` | Weekdays | 2:23 AM | Gmail, Google Calendar, Drive, Docs, Sheets |
+| [Dot: Numbers](https://claude.ai/code/routines/trig_011wpBF95ojucEv6maEs83DF) | `06-dot-numbers.md` | Mondays | 3:17 AM | Gmail, Google Drive, Docs, Sheets, PayPal, Instagram, Planoly |
+| [Hazel: Chief of Staff](https://claude.ai/code/routines/trig_01Hb8YbMSoRYZBaKsn1xsCok) | `01-hazel-chief-of-staff.md` | Weekdays | 5:47 AM | Gmail, Google Calendar, Drive, Docs, Sheets |
 
-In Claude, go to Settings → Connectors and make sure these are connected and signed in:
+Hazel goes last on purpose, after your job-board tasks (3:00–3:40 on your computer) have finished.
 
-| Connector | Used by |
-|---|---|
-| Gmail, Google Calendar, Google Drive, Google Sheets, Google Docs | Everyone |
-| Instagram, Planoly | Juno, Pia, Dot |
-| Canva | Juno |
-| DarkUGC, Sandcastles, Blueprint, adspo, Motion | Juno, Rae |
-| PayPal | Dot |
+## 1. Add the connectors (required)
 
-If one is missing, that employee logs "Blocked" for that part and keeps doing the rest.
+The tasks were created without connectors, and without them they can't reach Gmail, Drive or anything else. Open each link in the table, edit the task, and add the connectors in its row. Make sure each one is connected and signed in under Settings → Connectors first.
 
-## 2. Create one scheduled task per employee
+## 2. Run each one once while you watch
 
-In the Claude desktop app, go to Scheduled tasks → New task. For each employee:
+Open each task and press "Run now", in the order of the table. Read what it made, and fix anything that's off (see "Changing an employee" in `TEAM.md`). Hazel's first brief is only useful once the others have run at least once.
 
-1. Name it after the employee (for example "Hazel: Chief of Staff").
-2. Paste the **whole** contents of the employee's file as the prompt.
-3. Set the time from the table below, in Hawai'i time.
+## 3. Changing a prompt
 
-| Task | File | Repeat | Time (HST) |
-|---|---|---|---|
-| Juno: Content Studio | `02-juno-content-studio.md` | Weekdays | 4:10 AM |
-| Pia: Distribution | `03-pia-distribution.md` | Weekdays | 4:30 AM |
-| Rae: Brand Deals | `04-rae-brand-deals.md` | Weekdays | 4:50 AM |
-| Wren: Client Success | `05-wren-client-success.md` | Weekdays | 5:10 AM |
-| Dot: Numbers | `06-dot-numbers.md` | Mondays | 5:30 AM |
-| Hazel: Chief of Staff | `01-hazel-chief-of-staff.md` | Weekdays | 6:00 AM |
-
-They're 20 minutes apart so each one can read the work of the one before. Hazel goes last on purpose.
-
-## 3. Run each one once while you watch
-
-Hire them one at a time, in the order of the table. Press "Run now", read what it made, and add a `## Corrections` line if anything is off. Hazel's first brief is only useful once the others have run at least once.
-
-If you'd rather start small: hire **Wren** (client inbox) and **Hazel** first, run them for a week, then add the rest.
-
-## 4. For the early-morning runs to work
-
-- The computer must be on and awake, with the Claude desktop app open (same as the job-board tasks).
-- If a connector signs you out, that employee logs "Blocked" and Hazel tells you in the brief. Sign back in and it picks up the next day.
+The files in this folder are the source. After editing one, paste the new text into its task's prompt too. The task keeps its own copy, plus a first paragraph saying it runs in the cloud.
 
 ## Each morning
 
