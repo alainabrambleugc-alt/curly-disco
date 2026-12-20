@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications", "menu-bar"]}</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf8ec,#1d1a1f);--ink:light-dark(#4b3442,#f4ece6);--dim:light-dark(#86717d,#b9a9b2);
@@ -91,6 +92,11 @@ textarea{min-height:190px;resize:vertical;line-height:1.45}
 .flow button{border:1px solid var(--line);background:transparent;border-radius:99px;min-height:36px;padding:0 12px;font:600 13.5px Quicksand,sans-serif;cursor:pointer}
 .flow button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #src a{color:var(--plum);word-break:break-all}
+.dragbar{display:none}
+body.app .dragbar{display:block;position:fixed;top:0;left:0;right:0;height:36px;app-region:drag;-webkit-app-region:drag;z-index:40}
+body.app .wrap{padding-top:44px}
+body.app button,body.app input,body.app textarea,body.app select,body.app a{app-region:no-drag;-webkit-app-region:no-drag}
+#appbtn[hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:none;gap:12px;align-items:center;z-index:50;max-width:calc(100vw - 24px);font-weight:600}
 #toast.on{display:flex}
 #toast button{background:var(--orb);color:var(--orbink);border:0;border-radius:10px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}
@@ -104,6 +110,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.45}
 </style>
 </head>
 <body>
+<div class="dragbar" aria-hidden="true"></div>
 <div class="wrap">
  <div class="top">
   <div class="hero">
@@ -133,6 +140,7 @@ textarea{min-height:190px;resize:vertical;line-height:1.45}
    <button class="btn dark" id="find">find new leads</button>
    <button class="btn" id="draftall">draft pitches</button>
    <button class="btn ghost" id="addlead">+ add a lead yourself</button>
+   <button class="btn ghost" id="appbtn" hidden></button>
    <span class="note" id="busy" style="margin:0;align-self:center"></span>
   </div>
   <div class="filters" id="filters"></div>
@@ -221,6 +229,7 @@ function render(){
   const nd=inLane(ui.lane).filter(([,v])=>(v.status||'new')==='new'&&!v.draft).length;
   $('#draftall').textContent=nd?`draft ${nd} pitch${nd>1?'es':''}`:'draft pitches';
   $('#draftall').disabled=!sample||!nd;$('#find').disabled=!sample;
+  appSync(c('new'));
   const rows=rowsNow();
   $('#list').innerHTML=rows.length?rows.map(([id,v])=>{const s=v.status||'new',sc=+v.score||0;
     return `<button class="row" data-id="${esc(id)}"><span class="av">${esc(initials(v.name))}</span><span class="nm"><b>${esc(v.name||'untitled')}</b>${sc?`<span class="sc${sc>=8?' hi':''}">${sc}/10</span>`:''}<small>${esc(v.handle||v.url||'')}</small></span><span class="ab">${esc(v.about||'')}</span><span class="st ${esc(s)}">${esc((FLOW.find(f=>f[0]===s)||['',s])[1])}${s==='sent'&&v.sentAt?' '+esc(v.sentAt.slice(5).replace('-','/')):''}</span></button>`}).join('')
@@ -327,6 +336,95 @@ async function draftAll(){
   catch(e){busy('');toast(e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':'could not draft right now.')}
 }
 
+
+/* ---------- desktop app ---------- */
+let dk=null, appLast=-1, alertsOn=false, trayOn=false;
+const seenKey='pitchDesk.seen';
+function drawIcon(px){
+  const z=px||256, cv=document.createElement('canvas');cv.width=cv.height=z;const g=cv.getContext('2d'),k=z/256;
+  g.scale(k,k);
+  g.beginPath();g.roundRect(16,16,224,224,52);g.fillStyle='#e8d8f0';g.fill();
+  const r=g.createRadialGradient(128,132,10,128,132,92);r.addColorStop(0,'#fff7b0');r.addColorStop(.55,'#f6e46a');r.addColorStop(1,'rgba(246,228,106,0)');
+  g.fillStyle=r;g.beginPath();g.arc(128,132,92,0,Math.PI*2);g.fill();
+  g.fillStyle='#f6e46a';g.beginPath();g.arc(128,132,58,0,Math.PI*2);g.fill();
+  g.fillStyle='#82609c';g.beginPath();g.moveTo(84,130);g.lineTo(176,92);g.lineTo(150,176);g.lineTo(128,146);g.closePath();g.fill();
+  g.fillStyle='#5b3f73';g.beginPath();g.moveTo(128,146);g.lineTo(176,92);g.lineTo(122,168);g.closePath();g.fill();
+  return cv.toDataURL('image/png');
+}
+function drawTray(){
+  const cv=document.createElement('canvas');cv.width=cv.height=36;const g=cv.getContext('2d');
+  g.fillStyle='#000';g.beginPath();g.moveTo(3,17);g.lineTo(33,4);g.lineTo(24,32);g.lineTo(17,22);g.closePath();g.fill();
+  g.globalCompositeOperation='destination-out';g.lineWidth=2.5;g.beginPath();g.moveTo(17,22);g.lineTo(31,6);g.stroke();
+  return cv.toDataURL('image/png');
+}
+function appSync(n){
+  if(!dk||!dk.window||n===appLast)return; appLast=n;
+  dk.app.dock.setBadge(n?String(n):'').catch(()=>{});
+  if(trayOn)setTray(n);
+}
+function setTray(n){
+  dk.tray.set({icon:drawTray(),title:n?`${n} new`:'',toolTip:n?`${n} lead${n>1?'s':''} to review`:'no new leads',
+    menu:[{label:n?`review ${n} new lead${n>1?'s':''}`:'open pitch desk',click:()=>{ui.stage='discovery';ui.show='new';saveUI();render();dk.window.show().catch(()=>{})}},
+      {label:'find new leads',click:()=>{dk.window.show().catch(()=>{});findLeads()}},
+      {type:'separator'},{label:'open in the browser',href:'https://claude.ai/artifact/DsS4S93HCbDb3AYjyUcLY1'}]}).catch(()=>{trayOn=false});
+}
+function noticeNew(){
+  if(!dk||!dk.window)return;
+  let seen=null;try{seen=JSON.parse(localStorage.getItem(seenKey)||'null')}catch(e){}
+  const ids=Object.keys(leads);
+  if(!Array.isArray(seen)){try{localStorage.setItem(seenKey,JSON.stringify(ids))}catch(e){}return}
+  const fresh=ids.filter(id=>!seen.includes(id)&&(leads[id].status||'new')==='new');
+  try{localStorage.setItem(seenKey,JSON.stringify(ids))}catch(e){}
+  if(!fresh.length||!alertsOn)return;
+  const names=fresh.map(id=>leads[id].name).slice(0,3).join(', ');
+  dk.notification.show({body:`claude found ${fresh.length} new lead${fresh.length>1?'s':''} for you: ${names}${fresh.length>3?' and more':''}. tap the menu bar to review.`.slice(0,300)}).catch(()=>{});
+}
+async function permsSync(){
+  const b=$('#appbtn');let st={};
+  try{st=await dk.permissions.state()}catch(e){b.hidden=true;return}
+  alertsOn=st.notifications==='granted';
+  const wasTray=trayOn;trayOn=st['menu-bar']==='granted';
+  if(trayOn&&!wasTray){appLast=-1;render()}
+  const ask=['notifications','menu-bar'].filter(k=>st[k]==='prompt');
+  const denied=['notifications','menu-bar'].some(k=>st[k]==='denied');
+  if(ask.length){b.hidden=false;b.textContent='turn on menu bar + alerts';b.onclick=async()=>{try{await dk.permissions.request(ask)}catch(e){toast('could not ask right now. try again in a moment.')}permsSync()}}
+  else if(denied){b.hidden=false;b.textContent='menu bar + alerts are off: change';b.onclick=async()=>{try{await dk.permissions.manage()}catch(e){}permsSync()}}
+  else b.hidden=true;
+}
+async function setupDesktop(d){
+  dk=d||null; if(!dk)return;
+  const b=$('#appbtn');
+  if(!dk.window){
+    let st='unavailable';try{st=await dk.install.state()}catch(e){}
+    const offer=s=>{
+      if(s==='opened'||s==='cancelled')return;
+      const open=s==='installed'&&dk.install.open;
+      if(open||s==='available'){b.hidden=false;b.textContent=open?'open the desktop app':'install as a desktop app';
+        b.onclick=()=>dk.install[open?'open':'request']().then(offer,()=>{})}
+      else b.hidden=true;
+    };
+    offer(st);return;
+  }
+  document.body.classList.add('app');
+  dk.app.dock.setIcon(drawIcon(256)).catch(()=>{});
+  dk.window.setOptions({titleBarStyle:'hiddenInset',dragHeight:36,width:1120,height:800,minWidth:400,minHeight:520}).catch(()=>{});
+  const go=l=>{ui.lane=l;ui.stage='discovery';saveUI();render()};
+  dk.Menu.setApplicationMenu([
+    {label:'Leads',submenu:[
+      {label:'Find new leads',accelerator:'CmdOrCtrl+Shift+F',click:()=>findLeads()},
+      {label:'Draft pitches',accelerator:'CmdOrCtrl+Shift+D',click:()=>draftAll()},
+      {label:'Add a lead yourself',accelerator:'CmdOrCtrl+N',click:()=>openLead(null)},
+      {type:'separator'},
+      {label:'Brands',accelerator:'CmdOrCtrl+1',click:()=>go('brand')},
+      {label:'Agencies & platforms',accelerator:'CmdOrCtrl+2',click:()=>go('agency')},
+      {label:'Podcasts',accelerator:'CmdOrCtrl+3',click:()=>go('podcast')}]},
+    {role:'editMenu'}
+  ]).catch(()=>{});
+  appLast=-1;render();
+  permsSync();
+  addEventListener('focus',()=>permsSync());
+}
+
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-l],[data-stage],[data-show],[data-score],.row,[data-act]'); if(!t)return;
@@ -349,10 +447,11 @@ function local(){try{const s=JSON.parse(localStorage.getItem('pitchDesk.leads')|
   const c=window.claude; if(!c||!c.use){clearTimeout(timer);local();return}
   c.use('sample').then(async s=>{sample=s||null;if(s){try{webOK=!!(await s.limits()).webSearch}catch(e){}}render()}).catch(()=>{});
   c.use('mcp').then(m=>{mcp=m||null}).catch(()=>{});
+  c.use('desktop').then(setupDesktop).catch(()=>{});
   let d=null;try{d=await c.use('db')}catch(e){}
   if(!d){clearTimeout(timer);local();return}
   db=d;
-  db.collection('leads').onSnapshot(snap=>{clearTimeout(timer);const n={};snap.docs.forEach(s=>{const v=s.data();if(v&&v.name)n[s.id]={...v}});leads=n;render()},
+  db.collection('leads').onSnapshot(snap=>{clearTimeout(timer);const n={};snap.docs.forEach(s=>{const v=s.data();if(v&&v.name)n[s.id]={...v}});leads=n;render();noticeNew()},
     ()=>{clearTimeout(timer);toast('could not load your leads. refresh to try again.')});
 })();
 }
