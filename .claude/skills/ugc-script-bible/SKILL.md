@@ -75,6 +75,12 @@ Always write the on-screen text and the first visual for the hook too. The hook 
 
 Rotate the person, not the hook. One product, six people, six different videos.
 
+## Gate 4b: hooks come from research, not imagination
+
+When Alaina asks for a better hook, don't brainstorm. Pull the 100 to 200 most-viewed videos and ads in that niche (DarkUGC top_hooks and search, Meta Ad Library through Adspo or Motion, Blueprint outliers, Sandcastles watchlist, Apify TikTok scraping when it connects). Group their openings into shared patterns (the template under the words), with view counts and links. Then rewrite the strongest 2 to 3 patterns for this one person, in Alaina's words, with delivery marks. Say which videos each pattern came from.
+
+Her own proven pattern (Chef Preserve, first Trybe sale: 27.2% hook rate, 3.5% click rate): **"If you think [mistaken belief about the problem], I thought so too."** Rotate the person; keep the pattern.
+
 ## Gate 5: the script structure (timed)
 
 | Time | Section | Job |
@@ -85,7 +91,24 @@ Rotate the person, not the hook. One product, six people, six different videos.
 | ~25 to 33s | GET THE CLICK | Anchoring/comparison ("A clinic charges per session. This charges you once."), curiosity ("Be careful reading the reviews from couples."), scarcity + proof (real only), guarantee + offer. |
 | Last 5s | THE CLOSE | Real urgency + risk reversal (guarantee) + benefit echo. Never a vague "link below". Match the CTA's energy to the video. |
 
-For each section write: the line(s) to say, **FILM:** the exact shot, **ON SCREEN:** the text overlay. It is a toolkit: Alaina says it her way, not word for word.
+For each section write: the line(s) to say, **FILM:** the exact shot, **ON SCREEN:** the text overlay, and **delivery marks**.
+
+### Gate 5b: delivery marks (Alaina's voice)
+
+Measured on her first sale: the hook starts high and drops about 10 semitones into a quiet admission; the longest pause (0.7s) sits right before the relief payoff; features are said about 4 semitones lower and calmer; the tagline is low and slow. Mark every script with:
+- **[UP]** disbelief or challenge ("If you think a regular bag...")
+- **[DOWN]** confiding drop ("...I thought so too.")
+- **[PAUSE]** before the payoff or relief line
+- **[CALM]** expert voice for features and logic
+- **[ENERGY]** keep hook-level energy going into seconds 3 to 12 (her retention fell from 27% to 7% there)
+
+### Lessons from her own numbers
+
+First sale (Chef Preserve, top of funnel, 40s): hook 27.2%, hold 15.5%, 181 clicks, 3.5% click rate, 1 order, 6.5s average watch. Retention: 27% at 0:03, 7% at the selling point (0:12), 1% at the CTA (0:36).
+- Prove the hook's promise by second 3 to 5 (a demo beats setup lines).
+- Put the reason to click by 10 to 15 seconds; almost nobody hears a 0:36 CTA.
+- Aim for 20 to 30 seconds.
+- One point per video. A second point (e.g. "works when the power's out") is a second video for a second person. It is a toolkit: Alaina says it her way, not word for word.
 
 Every script also delivers:
 - The same person in all 7 hook formats (so she can rotate hooks on one body).
@@ -119,18 +142,18 @@ Read your numbers afterwards: a 55% hook rate with 0.1% click-through means the 
 
 ## Gate 7: the 10-reviewer ad panel
 
-Run the script past all ten, in character, one at a time. Each gives a score out of 10, the exact line that loses points, and the fix. These are expert roles, not real named people.
+Run the script past all ten, in character, one at a time. Each gives a score out of 10, the exact line that loses points, and the fix. Where a reviewer is named after a marketer, it applies that person's published framework; never write it as if the real person said it.
 
-1. **The one person** (the customer named in Gate 1): Do I feel seen in the first 3 seconds? Is this my actual life? Would I stop?
-2. **Direct-response copy chief**: Level 100 on every line? Feature + so + outcome? Any filler, any generic line?
-3. **Hook specialist**: One of the 7 formats done right? Specific person + specific pain, front-loaded? Visual and on-screen text set? Not a dead hook?
-4. **Retention editor**: Does 3 to 15s pay off the hook? Pacing, cuts, no dead air, a reason to keep watching at every beat?
-5. **Meta media buyer**: Genuinely new vs. what's running? Funnel start and awareness match? Will the call-out attract buyers, not rage-baiters? Would the algorithm give it spend?
-6. **Shop / affiliate conversion lead**: Is there a reason to click today? Anchoring, curiosity, real scarcity, guarantee + offer? CTA strong and specific?
-7. **Consumer psychologist**: Below the surface? Is the secret wish real and emotionally true? Identity, relationships, self-image?
-8. **UGC creative director**: Doesn't look like an ad? Every beat filmable ("film it, don't describe it")? Format, colour, setting, believable for Alaina?
-9. **Brand and compliance lead**: Claims safe, facts exact, no fake scarcity, platform policy and disclosure OK?
-10. **The skeptical scroller**: Finds the single weakest line and the moment they'd swipe away.
+1. **The one person** (Colin Reich's lens; the customer named in Gate 1): Do I feel seen in the first 3 seconds? Is this my actual life? One person, one pain, a real dream outcome?
+2. **Value equation** (lens built on Alex Hormozi's published value equation): Is the dream outcome big and vivid? Is the perceived likelihood proven on screen? Is the time delay short and the effort and sacrifice low? Does it hook, retain and reward?
+3. **Hook specialist**: Is the hook a proven pattern pulled from top-performing videos (Gate 4b), done in one of the 7 formats? Specific person + pain, front-loaded? Visual and on-screen text set? Not a dead hook?
+4. **Retention editor**: Seconds 3 to 12 are where viewers leave. Is the hook's promise proven by second 3 to 5? Pacing, cuts, no dead air? Names the exact second people would swipe.
+5. **Meta media buyer**: Genuinely new vs what's running? Funnel stage and awareness level (Eugene Schwartz's five levels) matched? Will the call-out pull buyers, not rage-baiters? Would it get spend?
+6. **Click and conversion lead**: Is there a reason to click by 10 to 15 seconds, not only at the end? Curiosity loop, anchoring, real scarcity, guarantee + offer, matched to the funnel stage the brief allows (top-of-funnel briefs get soft CTAs)?
+7. **Consumer psychologist**: Below the surface? Is the secret wish emotionally true? Identity, relationships, self-image ("prepared, not paranoid")?
+8. **UGC creative director**: Doesn't look like an ad? Every beat filmable, proof shown not told? Format, colour, setting, believable for Alaina?
+9. **Voice and delivery coach**: Does it sound like Alaina? Delivery marks set (see Gate 5b), energy held from the hook into seconds 3 to 12?
+10. **Brand and compliance lead**: Claims safe, facts exact, brand name spelled right in captions and on screen, no fake scarcity, platform policy and disclosure covered?
 
 **Pass bar: every reviewer scores 9 or 10, and the checklist is 18/18.** If anyone scores 8 or below, rewrite the flagged lines and run the whole panel again. Up to 3 rounds; if it still fails, say which reviewer is unhappy and why when you hand it over.
 

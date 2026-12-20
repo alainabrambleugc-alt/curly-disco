@@ -153,6 +153,7 @@ input.t:focus,textarea:focus,select:focus{border-color:var(--pink)}
 .pill{display:inline-block;font:700 12.5px var(--cond);letter-spacing:.08em;padding:3px 8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);margin-right:5px}
 .pill.ok{color:var(--ok);border-color:rgba(74,222,128,.4)}
 .pill.no{color:var(--red);border-color:rgba(255,92,92,.4)}
+.perf{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:8px 0}.perf div{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}.perf span{display:block;font:600 11.5px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}.perf b{font-size:15px}
 details.acc{border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-bottom:9px}
 details.acc summary{padding:13px 15px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
 details.acc summary::after{content:"+";color:var(--pink);font-size:20px;line-height:1}
@@ -526,7 +527,7 @@ details.acc>div{padding:0 15px 14px;font-size:14.8px}
  <div class="panel">
   <h2>The ten</h2>
   <div id="reviewers"></div>
-  <p class="small">Expert roles, not real named people.</p>
+  <p class="small">Expert lenses. Where a lens names a marketer, it applies their published framework; it is not them speaking.</p>
  </div>
  <div class="panel" id="panelRun">
   <h2>Run the panel</h2>
@@ -571,7 +572,7 @@ details.acc>div{padding:0 15px 14px;font-size:14.8px}
 <section class="view" id="view-tracker">
  <div class="kick"><span>12</span>Track</div>
  <h1>Script <i>tracker.</i></h1>
- <p class="lead">Every script, its one person, its gates and where it is. Saved to your account, so Claude can read it too.</p>
+ <p class="lead">Every script, its one person, its gates, and what it actually did on Trybe and Meta. Saved to your account, so Claude can read it and find the patterns that sell.</p>
  <div class="stats" id="tStats"></div>
  <details class="acc" id="tAddBox" open>
   <summary>Add a script</summary>
@@ -592,8 +593,10 @@ details.acc>div{padding:0 15px 14px;font-size:14.8px}
      <div><label class="f" for="t_status">Status</label><select id="t_status"></select></div>
     </div>
     <label class="f" for="t_hookline">Hook line</label><input class="t" id="t_hookline">
-    <label class="f" for="t_notes">Notes, link, results</label><textarea id="t_notes"></textarea>
-    <div class="row"><button class="btn" type="submit">Save script</button></div>
+    <label class="f" for="t_notes">Notes, link, what you learned</label><textarea id="t_notes"></textarea>
+    <h3>Results (copy from Trybe / Meta)</h3>
+    <div class="grid2" id="tPerf"></div>
+    <div class="row"><button class="btn" type="submit" id="tSave">Save script</button><button class="btn ghost" type="button" id="tCancel" hidden>Cancel edit</button></div>
    </form>
   </div>
  </details>
@@ -669,7 +672,7 @@ $("ckList").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.pr
 $("ckReset").onclick=()=>{ck=[];LS.set("cb_check",ck);drawCk()};
 drawCk();
 
-const REVIEWERS=[["The one person","The customer the script names. Do I feel seen in the first 3 seconds? Is this my actual life? Would I stop?"],["Direct-response copy chief","Level 100 on every line? Feature + so + outcome? Any filler or generic line?"],["Hook specialist","One of the 7 formats done right? Specific person + pain, front-loaded? Visual and on-screen text set? Not a dead hook?"],["Retention editor","Do seconds 3–15 pay off the hook? Pacing, cuts, no dead air, a reason to keep watching at every beat?"],["Meta media buyer","Genuinely new? Funnel and awareness matched? Will the call-out pull buyers, not rage-baiters? Would it get spend?"],["Shop conversion lead","A reason to click today? Anchoring, curiosity, real scarcity, guarantee + offer? CTA specific and strong?"],["Consumer psychologist","Below the surface? Is the secret wish emotionally true? Identity, relationships, self-image?"],["UGC creative director","Doesn't look like an ad? Every beat filmable? Format, colour, setting, believable for the creator?"],["Brand + compliance lead","Claims safe, facts exact, no fake scarcity, platform policy and disclosure covered?"],["The skeptical scroller","Finds the single weakest line and the exact second they'd swipe away."]];
+const REVIEWERS=[["The one person","Colin Reich's lens. The customer the script names: do I feel seen in the first 3 seconds? Is this my actual life? One person, one pain, a real dream outcome?"],["Value equation","Lens built on Alex Hormozi's published value equation: is the dream outcome big and vivid, is the perceived likelihood proven on screen, is the time delay short and the effort low? Hook, retain, reward."],["Hook specialist","Is the hook a proven pattern from top-performing videos, done in one of the 7 formats? Specific person + pain, front-loaded, visual and on-screen text set? Not a dead hook?"],["Retention editor","Seconds 3–12 are where viewers leave. Is the hook's promise proven by second 3–5? Pacing, cuts, no dead air? Names the exact second people would swipe."],["Meta media buyer","Genuinely new vs what's running? Funnel stage and Schwartz awareness level matched? Will the call-out pull buyers, not rage-baiters? Would it get spend?"],["Click + conversion lead","A reason to click by 10–15 seconds, not only at the end? Curiosity loop, anchoring, real scarcity, guarantee + offer, matched to the funnel stage the brief allows?"],["Consumer psychologist","Below the surface? Is the secret wish emotionally true? Identity, relationships, self-image (“prepared, not paranoid”)?"],["UGC creative director","Doesn't look like an ad? Every beat filmable, proof shown not told? Format, colour, setting, believable for the creator?"],["Voice + delivery coach","Does it fit how the creator actually talks? Delivery marks set: high disbelief into a low confiding drop on the hook, a pause before the payoff, calm expert voice for features, energy held into seconds 3–12."],["Brand + compliance lead","Claims safe, facts exact, brand name spelled right on screen, no fake scarcity, platform policy and disclosure covered?"]];
 $("reviewers").innerHTML=REVIEWERS.map((r,i)=>`<div class="rv"><div class="num">${i+1}</div><b>${r[0]}</b><p>${r[1]}</p></div>`).join("");
 
 const MISTAKES=[["Copying a video that's already winning","Meta already has the proven version and won't give yours spend. Create something new."],["“Different” videos that aren't different","Same video, few words changed, same room, same shirt: the same creative to Meta. Change the setting, format, story or person."],["Dead hooks","Anything already all over the brand's ads is burnt out. Invent your own."],["Opening with the product and the discount","That's a bottom-of-funnel ad. Hold the product back 10–15 seconds and earn attention with a story."],["Talking to everyone","“If you're a parent” talks to no one. Add qualifiers until it's one person."],["Level 1 lines","“You guys have to try it.” If it could be said about any product, cut it."],["Naked features","“90 LEDs” means nothing. Feature + so + outcome."],["Making it look like an ad","The moment it looks like an ad, people scroll. Feel like a friend's post."],["Great hook, weak middle","Stopping the scroll is half the job. If 3–15 don't deliver what the hook promised, no spend."],["Viral for the wrong reason","High hook rate, no clicks = the wrong people. Specific call-outs over shock."],["Dumping videos at the end of the month","Ads need about 7 days to learn. Front-load weeks 1–2."],["Weak or missing CTA","Real urgency + guarantee, never a vague “link below”."],["An angle that isn't believable for you","The camera can tell when it's not your real life."],["Wrong facts or medical claims","Exact brand wording only. Supports / helps / promotes, never cures / treats / fixes."]];
@@ -756,7 +759,10 @@ const RULES=`THE CONTENT BIBLE RULES (one person, one pain; Colin Reich's method
 9. Get the click: anchoring/comparison, curiosity, real scarcity + proof, guarantee + offer.
 10. Close: real urgency + risk reversal (guarantee) + benefit echo. Never vague "link below". Never fake scarcity.
 11. Compliance: supports/helps, never cures/treats/fixes. Use only the given facts. Never invent facts about the creator.
-12. Believable for the creator's real life. Label: ANGLE | CONCEPT.`;
+12. Believable for the creator's real life. Label: ANGLE | CONCEPT.
+13. Value equation (Hormozi's framework): make the dream outcome vivid, prove the likelihood on screen, shrink the time delay and the effort.
+14. Data from the creator's own first sale: hook 27%, but retention fell to 7% by second 12 and 1% by the CTA. So prove the hook's promise by second 3-5, put a reason to click by 10-15s, keep it 20-30s.
+15. Delivery marks in every script: [UP] disbelief, [DOWN] confiding drop, [PAUSE] before the payoff, [CALM] expert voice for features. One point per video: a second point is a second video.`;
 const CHECKTXT=CHECK.map((c,i)=>`${i+1}. ${c[0]}: ${c[1]}`).join("\n");
 const REVTXT=REVIEWERS.map((r,i)=>`${i+1}. ${r[0]}: ${r[1]}`).join("\n");
 const use=n=>{try{return window.claude?.use?Promise.resolve(window.claude.use(n)):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
@@ -829,6 +835,9 @@ const STATUSES=["Idea","Scripted","Panel passed","Ready to film","Filmed","Submi
 $("t_status").innerHTML=STATUSES.map(s=>`<option${s==="Ready to film"?" selected":""}>${s}</option>`).join("");
 $("tFilter").innerHTML=`<option value="">All statuses</option>`+STATUSES.map(s=>`<option>${s}</option>`).join("");
 $("t_hook").innerHTML=FORMATS.map(f=>`<option>${f.n}</option>`).join("")+"<option>Other</option>";
+const PERF=[["live","Went live (date)","date"],["hookRate","Hook rate %","n"],["holdRate","Hold rate %","n"],["sellPct","Still watching at selling point %","n"],["ctaPct","Still watching at CTA %","n"],["avgWatch","Avg watch (seconds)","n"],["clicks","Link clicks","n"],["ctr","Click rate %","n"],["spend","Spend","s"],["orders","Orders","n"],["sales","Sales $","n"],["earned","Earned $","n"]];
+$("tPerf").innerHTML=PERF.map(f=>`<div><label class="f" for="tp_${f[0]}">${f[1]}</label>${f[2]==="s"?`<select id="tp_${f[0]}"><option value="">–</option><option>Low</option><option>Medium</option><option>High</option></select>`:`<input class="t" id="tp_${f[0]}" ${f[2]==="date"?'type="date"':'type="number" step="any" min="0" inputmode="decimal"'}>`}</div>`).join("");
+let editing=null;
 let rows=[],db=null,dbLive=false;
 const loadLocal=()=>{rows=LS.get("cb_rows",[]);drawTracker()};
 loadLocal();
@@ -843,26 +852,41 @@ async function saveRow(r){
 }
 async function delRow(id){if(db){try{await db.doc("scripts/"+id).delete();return}catch(e){}}rows=rows.filter(r=>r.id!==id);LS.set("cb_rows",rows);drawTracker()}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+const TF=["brand","platform","person","pain","hook","funnel","angle","concept","check","panel","show","status","hookline","notes"];
 $("tForm").addEventListener("submit",e=>{e.preventDefault();
- const r={id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:today(),brand:$("t_brand").value.trim(),platform:$("t_platform").value.trim(),person:$("t_person").value.trim(),pain:$("t_pain").value.trim(),hook:$("t_hook").value,funnel:$("t_funnel").value,angle:$("t_angle").value.trim(),concept:$("t_concept").value.trim(),check:$("t_check").value===""?null:+$("t_check").value,panel:$("t_panel").value===""?null:+$("t_panel").value,showdown:$("t_show").value,status:$("t_status").value,hookline:$("t_hookline").value.trim(),notes:$("t_notes").value.trim()};
- if(!r.brand)return;saveRow(r);e.target.reset();$("t_status").value="Ready to film";toast("Saved");
+ const old=editing?rows.find(x=>x.id===editing):null;
+ const r={...(old||{}),id:old?old.id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:old?old.date:today(),brand:$("t_brand").value.trim(),platform:$("t_platform").value.trim(),person:$("t_person").value.trim(),pain:$("t_pain").value.trim(),hook:$("t_hook").value,funnel:$("t_funnel").value,angle:$("t_angle").value.trim(),concept:$("t_concept").value.trim(),check:$("t_check").value===""?null:+$("t_check").value,panel:$("t_panel").value===""?null:+$("t_panel").value,showdown:$("t_show").value,status:$("t_status").value,hookline:$("t_hookline").value.trim(),notes:$("t_notes").value.trim()};
+ PERF.forEach(f=>{const v=$("tp_"+f[0]).value;r[f[0]]=v===""?null:(f[2]==="n"?+v:v)});
+ if(!r.brand)return;saveRow(r);endEdit();toast(old?"Updated":"Saved");
 });
+function endEdit(){editing=null;$("tForm").reset();$("t_status").value="Ready to film";$("tSave").textContent="Save script";$("tCancel").hidden=true;$("tAddBox").querySelector("summary").textContent="Add a script"}
+$("tCancel").onclick=endEdit;
+function startEdit(id){const r=rows.find(x=>x.id===id);if(!r)return;editing=id;
+ const m={brand:"t_brand",platform:"t_platform",person:"t_person",pain:"t_pain",hook:"t_hook",funnel:"t_funnel",angle:"t_angle",concept:"t_concept",check:"t_check",panel:"t_panel",showdown:"t_show",status:"t_status",hookline:"t_hookline",notes:"t_notes"};
+ Object.entries(m).forEach(([k,id])=>{$(id).value=r[k]??""});PERF.forEach(f=>{$("tp_"+f[0]).value=r[f[0]]??""});
+ $("tSave").textContent="Update script";$("tCancel").hidden=false;const box=$("tAddBox");box.open=true;box.querySelector("summary").textContent="Edit: "+(r.brand||"");box.scrollIntoView({block:"start"})}
+const pct=v=>v==null?"–":v+"%";
+function perfLine(r){if(!PERF.some(f=>r[f[0]]!=null&&f[0]!=="live"))return "";
+ const bits=[["Hook",pct(r.hookRate)],["Hold",pct(r.holdRate)],["At sell point",pct(r.sellPct)],["At CTA",pct(r.ctaPct)],["Avg watch",r.avgWatch==null?"–":r.avgWatch+"s"],["Clicks",r.clicks??"–"],["CTR",pct(r.ctr)],["Spend",r.spend||"–"],["Orders",r.orders??"–"],["Sales",r.sales==null?"–":"$"+r.sales],["Earned",r.earned==null?"–":"$"+r.earned]];
+ return `<div class="perf">${bits.map(b=>`<div><span>${b[0]}</span><b>${esc(b[1])}</b></div>`).join("")}</div>`}
+
 function drawTracker(){
  const q=$("tSearch").value.toLowerCase(),f=$("tFilter").value;
  const list=[...rows].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.id>a.id?1:-1)).filter(r=>(!f||r.status===f)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
  $("hdrCount").textContent=rows.length;
  const n=s=>rows.filter(r=>r.status===s).length,passed=rows.filter(r=>r.check===18&&r.panel>=9).length;
- $("tStats").innerHTML=`<div><b>${rows.length}</b><span>Scripts</span></div><div><b>${passed}</b><span>Passed all gates</span></div><div><b>${n("Submitted")+n("Approved")+n("Winner")}</b><span>Submitted+</span></div><div><b>${n("Winner")}</b><span>Winners</span></div>`;
- $("tList").innerHTML=list.length?list.map(r=>`<div class="trow"><div class="h"><div><b>${esc(r.brand)}</b><div class="m">${esc(r.date)} · ${esc(r.platform)} · ${esc(r.hook)} · ${esc(r.funnel)} funnel</div></div><button class="mini" data-del="${esc(r.id)}" aria-label="Delete">✕</button></div>`+
+ const earned=rows.reduce((a,r)=>a+(+r.earned||0),0),best=Math.max(0,...rows.map(r=>+r.hookRate||0)),orders=rows.reduce((a,r)=>a+(+r.orders||0),0);
+ $("tStats").innerHTML=`<div><b>${rows.length}</b><span>Scripts</span></div><div><b>${passed}</b><span>Passed all gates</span></div><div><b>${orders}</b><span>Orders</span></div><div><b>$${earned.toFixed(2)}</b><span>Earned</span></div>`+(best?`<p class="small" style="grid-column:1/-1;margin:0">Best hook rate so far: ${best}%</p>`:"");
+ $("tList").innerHTML=list.length?list.map(r=>`<div class="trow"><div class="h"><div><b>${esc(r.brand)}</b><div class="m">${esc(r.date)} · ${esc(r.platform)} · ${esc(r.hook)} · ${esc(r.funnel)} funnel</div></div><span style="display:flex;gap:6px;flex:none"><button class="mini" data-edit="${esc(r.id)}">Edit</button> <button class="mini" data-del="${esc(r.id)}" aria-label="Delete">✕</button></span></div>`+
  `<p><span>Person:</span> ${esc(r.person)}</p>${r.pain?`<p><span>Pain:</span> ${esc(r.pain)}</p>`:""}${r.hookline?`<p><span>Hook:</span> “${esc(r.hookline)}”</p>`:""}<p><span>Label:</span> ANGLE: ${esc(r.angle)} | CONCEPT: ${esc(r.concept)}</p>`+
- `<p><span class="pill ${r.check===18?"ok":"no"}">Checklist ${r.check??"–"}/18</span><span class="pill ${r.panel>=9?"ok":"no"}">Panel low ${r.panel??"–"}</span><span class="pill">${esc(r.showdown)}</span></p>${r.notes?`<p class="small">${esc(r.notes)}</p>`:""}`+
+ `<p><span class="pill ${r.check===18?"ok":"no"}">Checklist ${r.check??"–"}/18</span><span class="pill ${r.panel>=9?"ok":"no"}">Panel low ${r.panel??"–"}</span><span class="pill">${esc(r.showdown)}</span></p>${perfLine(r)}${r.notes?`<p class="small">${esc(r.notes)}</p>`:""}`+
  `<p><label class="small" for="st_${esc(r.id)}">Status </label><select id="st_${esc(r.id)}" data-st="${esc(r.id)}">${STATUSES.map(s=>`<option${s===r.status?" selected":""}>${s}</option>`).join("")}</select></p></div>`).join(""):`<div class="panel small">No scripts yet. Build one in the Script Writer and tap “Add to tracker”.</div>`;
 }
 $("tList").addEventListener("change",e=>{const id=e.target.dataset.st;if(!id)return;const r=rows.find(x=>x.id===id);if(r)saveRow({...r,status:e.target.value})});
-$("tList").addEventListener("click",e=>{const id=e.target.dataset.del;if(!id)return;const b=e.target;if(b.dataset.sure){delRow(id)}else{b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="✕"}},2500)}});
+$("tList").addEventListener("click",e=>{if(e.target.dataset.edit){startEdit(e.target.dataset.edit);return}const id=e.target.dataset.del;if(!id)return;const b=e.target;if(b.dataset.sure){delRow(id)}else{b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="✕"}},2500)}});
 $("tSearch").oninput=drawTracker;$("tFilter").onchange=drawTracker;
-$("tCsv").onclick=()=>{const K=["date","brand","platform","person","pain","hook","hookline","funnel","angle","concept","check","panel","showdown","status","notes"];copy([K.join(","),...rows.map(r=>K.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n"))};
-addEventListener("claude:export",e=>e.detail.setRows("#tList",rows.map(r=>({Date:r.date,Brand:r.brand,Platform:r.platform,Person:r.person,Pain:r.pain,Hook:r.hookline,Format:r.hook,Funnel:r.funnel,Angle:r.angle,Concept:r.concept,Checklist:r.check,Panel:r.panel,Showdown:r.showdown,Status:r.status,Notes:r.notes}))));
+$("tCsv").onclick=()=>{const K=["date","brand","platform","person","pain","hook","hookline","funnel","angle","concept","check","panel","showdown","status","notes",...PERF.map(f=>f[0])];copy([K.join(","),...rows.map(r=>K.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n"))};
+addEventListener("claude:export",e=>e.detail.setRows("#tList",rows.map(r=>({Date:r.date,Brand:r.brand,Platform:r.platform,Person:r.person,Pain:r.pain,Hook:r.hookline,Format:r.hook,Funnel:r.funnel,Angle:r.angle,Concept:r.concept,Checklist:r.check,Panel:r.panel,Showdown:r.showdown,Status:r.status,Notes:r.notes,"Hook rate %":r.hookRate,"Hold rate %":r.holdRate,"At sell point %":r.sellPct,"At CTA %":r.ctaPct,"Avg watch s":r.avgWatch,Clicks:r.clicks,"CTR %":r.ctr,Spend:r.spend,Orders:r.orders,"Sales $":r.sales,"Earned $":r.earned}))));
 
 go(location.hash.slice(1)||"home",false);
 }

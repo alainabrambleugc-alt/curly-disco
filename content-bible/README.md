@@ -12,5 +12,6 @@ The live app: https://claude.ai/artifact/Tno3bE5c26BvZx2nPM4LqW (private to Alai
 
 Row fields: `id, date, brand, platform, person, pain, hook, hookline, funnel, angle, concept, check (0-18), panel (lowest score), showdown, status, notes`.
 Statuses: Idea, Scripted, Panel passed, Ready to film, Filmed, Submitted, Approved, Winner, Rejected.
+Results fields (copied from Trybe / Meta): `live, hookRate, holdRate, sellPct, ctaPct, avgWatch, clicks, ctr, spend, orders, sales, earned`.
 
 The rules themselves live in `.claude/skills/ugc-script-bible/SKILL.md` and `METHOD.md`.
