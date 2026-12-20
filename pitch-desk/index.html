@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pitch desk</title>
+<meta name="claude:search" content="A pastel outreach desk for a UGC creator: Claude finds brands, UGC agencies and podcasts that fit, scores each lead out of 10, drafts a pitch in the creator's voice, and the creator approves, sends and tracks replies, bookings and posted work. Lanes for brands, agencies and podcasts, filters by status and fit score, and one-tap copy, open profile or save to Gmail drafts. Like a creator CRM or influencer outreach tracker in cream, lilac, pink and butter yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications", "menu-bar"]}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8ec,#1d1a1f);--ink:light-dark(#4b3442,#f4ece6);--dim:light-dark(#86717d,#b9a9b2);
+--paper:light-dark(#fffdf6,#28242b);--line:light-dark(#e6dfcc,#3a3540);
+--lilac:light-dark(#e8d8f0,#3a2f45);--pink:light-dark(#f5cfd7,#4a2c37);--butter:light-dark(#efe88c,#4a4521);
+--plum:light-dark(#82609c,#c7a6dd);--orb:#f6e46a;--orbink:#5a4a1a;--ok:light-dark(#2f7a4d,#8fd6a8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+h1,h2,h3,.q{font-family:Quicksand,Nunito,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(3vw,16px) 48px}
+.top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px 22px}
+.hero small{font:600 14px Quicksand,sans-serif;color:var(--dim)}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:4px 0 14px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.steps div{border-top:2px solid var(--ink);padding-top:8px;font-size:14.5px;line-height:1.4}
+.steps b{display:block;font:700 13px Quicksand,sans-serif;color:var(--dim)}
+.tally{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.tally div{display:flex;align-items:baseline;gap:10px}
+.tally b{font:700 34px/1 Quicksand,sans-serif;min-width:2ch}
+.tally span{font-size:14.5px;color:var(--dim)}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.lane{border:0;border-radius:18px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:12px;min-height:64px}
+.lane[data-l=brand]{background:var(--lilac)}.lane[data-l=agency]{background:var(--pink)}.lane[data-l=podcast]{background:var(--butter)}
+.lane b{display:block;font:700 17px Quicksand,sans-serif}
+.lane span{font-size:14px;color:var(--dim)}
+.lane.on{box-shadow:0 0 0 3px var(--ink) inset}
+.lane i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font:700 16px Quicksand,sans-serif;flex:none}
+.desk{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:16px 18px}
+.crumb{font:600 13.5px Quicksand,sans-serif;color:var(--dim);margin-bottom:8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pill{border:1px solid var(--line);background:transparent;border-radius:99px;min-height:38px;padding:0 14px;cursor:pointer;font:600 14px Quicksand,sans-serif}
+.pill.on{background:var(--plum);border-color:var(--plum);color:var(--paper)}
+.pill em{font-style:normal;opacity:.75;margin-left:4px}
+.lab{font:600 13px Quicksand,sans-serif;color:var(--dim);margin:0 4px 0 10px}
+.note{font-size:14px;color:var(--dim);margin:10px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.btn{border:0;border-radius:12px;min-height:44px;padding:0 16px;font:700 15px Quicksand,sans-serif;cursor:pointer;background:var(--orb);color:var(--orbink)}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn.soft{background:var(--lilac);color:var(--ink)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.pink{background:var(--pink);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:wait}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+#list{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:36px minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.row:hover{background:color-mix(in srgb,var(--lilac) 40%,transparent)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font:700 13px Quicksand,sans-serif}
+.nm b{font-weight:700}
+.nm small{display:block;color:var(--dim);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc{display:inline-block;font:700 12.5px Quicksand,sans-serif;border:1px solid var(--line);border-radius:7px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.sc.hi{background:var(--butter);border-color:transparent}
+.ab{font-size:14.5px;color:var(--dim);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.st{font:700 12.5px Quicksand,sans-serif;border-radius:99px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
+.st.approved{background:var(--butter);border-color:transparent}
+.st.sent,.st.replied{background:var(--lilac);border-color:transparent}
+.st.booked,.st.posted{background:var(--ink);color:var(--bg);border-color:transparent}
+.empty{text-align:center;padding:34px 10px}
+.empty b{display:block;font:700 19px Quicksand,sans-serif;margin-bottom:6px}
+.empty p{color:var(--dim);margin:0 auto 14px;max-width:46ch}
+dialog{border:0;border-radius:22px;padding:0;background:var(--paper);color:var(--ink);width:min(640px,calc(100vw - 20px));max-height:calc(100vh - 24px);box-shadow:0 20px 60px rgba(40,20,40,.3)}
+dialog::backdrop{background:rgba(60,40,55,.35)}
+.dl{padding:18px;display:flex;flex-direction:column;gap:10px}
+.dl h2{margin:0;font-size:22px}
+.meta{font-size:14px;color:var(--dim)}
+.meta a{color:var(--plum)}
+.why{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.why li{font-size:13.5px;background:var(--bg);border-radius:99px;padding:3px 10px}
+.why li.no{opacity:.55;text-decoration:line-through}
+label{font:600 13.5px Quicksand,sans-serif;color:var(--dim);display:block;margin-bottom:3px}
+input,textarea,select{width:100%;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:190px;resize:vertical;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.flow{display:flex;gap:4px;flex-wrap:wrap}
+.flow button{border:1px solid var(--line);background:transparent;border-radius:99px;min-height:36px;padding:0 12px;font:600 13.5px Quicksand,sans-serif;cursor:pointer}
+.flow button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#src a{color:var(--plum);word-break:break-all}
+.dragbar{display:none}
+body.app .dragbar{display:block;position:fixed;top:0;left:0;right:0;height:36px;app-region:drag;-webkit-app-region:drag;z-index:40}
+body.app .wrap{padding-top:44px}
+body.app button,body.app input,body.app textarea,body.app select,body.app a{app-region:no-drag;-webkit-app-region:no-drag}
+#appbtn[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:none;gap:12px;align-items:center;z-index:50;max-width:calc(100vw - 24px);font-weight:600}
+#toast.on{display:flex}
+#toast button{background:var(--orb);color:var(--orbink);border:0;border-radius:10px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}
+#toast a{color:var(--orb)}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}.tally{flex-direction:row;flex-wrap:wrap;gap:16px}}
+@media(max-width:620px){
+ .steps,.lanes{grid-template-columns:minmax(0,1fr)}
+ .row{grid-template-columns:36px minmax(0,1fr) auto}.row .ab{grid-column:2/4}
+ .two{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="dragbar" aria-hidden="true"></div>
+<div class="wrap">
+ <div class="top">
+  <div class="hero">
+   <small>alaina bramble · brands · agencies · podcasts</small>
+   <h1>pitch desk</h1>
+   <div class="steps">
+    <div><b>1</b>claude finds brands, agencies and podcasts that fit you and scores each out of 10</div>
+    <div><b>2</b>you read the pitch it drafted, tweak it and approve the ones you like</div>
+    <div><b>3</b>send with one tap: copy and open their page, or drop it in your gmail drafts</div>
+   </div>
+  </div>
+  <div class="tally">
+   <div><b id="t-new">0</b><span>leads to review</span></div>
+   <div><b id="t-app">0</b><span>approved, waiting to send</span></div>
+   <div><b id="t-sent">0</b><span>sent, waiting on a reply</span></div>
+   <div><b id="t-book">0</b><span>booked</span></div>
+  </div>
+ </div>
+
+ <div class="lanes" id="lanes"></div>
+
+ <div class="desk">
+  <div class="crumb" id="crumb">you're in → brands</div>
+  <div class="pills" id="stages"></div>
+  <p class="note" id="stagenote"></p>
+  <div class="acts">
+   <button class="btn dark" id="find">find new leads</button>
+   <button class="btn" id="draftall">draft pitches</button>
+   <button class="btn ghost" id="addlead">+ add a lead yourself</button>
+   <button class="btn ghost" id="appbtn" hidden></button>
+   <span class="note" id="busy" style="margin:0;align-self:center"></span>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div id="list"></div>
+ </div>
+ <p class="note">Claude can be wrong about a brand. Check their page before you send, and the fit score is a guide, not a promise. Leads come from public pages, each with its source.</p>
+</div>
+
+<dialog id="dd"><form class="dl" id="df" method="dialog">
+ <div class="row2"><h2 id="d-name" class="sp">lead</h2><span class="st" id="d-st"></span></div>
+ <div class="meta" id="d-meta"></div>
+ <ul class="why" id="d-why"></ul>
+ <div class="two">
+  <div><label for="d-n">name</label><input id="d-n" autocomplete="off" required></div>
+  <div><label for="d-h">handle</label><input id="d-h" autocomplete="off" placeholder="@brand"></div>
+  <div><label for="d-u">link (instagram, tiktok or website)</label><input id="d-u" type="url" autocomplete="off" placeholder="https://"></div>
+  <div><label for="d-e">email (only if they list one publicly)</label><input id="d-e" type="email" autocomplete="off"></div>
+ </div>
+ <div class="two">
+  <div><label for="d-lane">lane</label><select id="d-lane"><option value="brand">brand</option><option value="agency">ugc agency or platform</option><option value="podcast">podcast</option></select></div>
+  <div><label for="d-c">send by</label><select id="d-c"><option value="dm">instagram or tiktok dm</option><option value="email">email</option></select></div>
+ </div>
+ <div><label for="d-a">what they do</label><input id="d-a" autocomplete="off"></div>
+ <div id="subjwrap"><label for="d-s">email subject</label><input id="d-s" autocomplete="off"></div>
+ <div><label for="d-d">pitch</label><textarea id="d-d"></textarea></div>
+ <div class="row2"><button type="button" class="btn soft" id="d-ai">claude, draft it</button><span class="note sp" id="d-len" style="margin:0"></span></div>
+ <div><label>where it's at</label><div class="flow" id="d-flow"></div></div>
+ <div><label for="d-x">notes</label><input id="d-x" autocomplete="off" placeholder="rate quoted, who replied, code, posting date"></div>
+ <div class="meta" id="src"></div>
+ <div class="row2">
+  <button type="button" class="btn" id="d-send">copy + open</button>
+  <button type="button" class="btn soft" id="d-gmail" hidden>save to gmail drafts</button>
+  <span class="sp"></span>
+  <button type="button" class="btn pink" id="d-del">delete</button>
+ </div>
+ <div class="row2"><span class="sp"></span><button type="button" class="btn ghost" id="d-x2">close</button><button class="btn dark" id="d-ok">save</button></div>
+</form></dialog>
+
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tundo" hidden>undo</button></div>
+
+<script>
+{
+const ME={
+ name:'Alaina Bramble',
+ facts:`Alaina Bramble is a UGC creator living off-grid in Hawai'i (an off-grid homesteader). Niches: lifestyle, travel and tech. She makes authentic, relatable videos (real-life storytelling, tutorials, product demos, talking-head) for TikTok, Instagram and Facebook. Background: journalism and public speaking, a degree in marketing psychology and a career in corporate sales. Results: her low-edit talking-head videos average a 45% hook rate; scripts she has written have been used in viral videos with millions of views and tens of thousands of dollars in downloads and sales. Audience fit: she is a mom over 40; Gen X women buy from ads that don't feel like ads, made by someone who looks like them. Testimonial from a past brand: "Wow your effort was incredible, we really love the clips... you were fabulous to work with." Portfolio: alainabramble.com`,
+ rules:`Use only those facts. Never invent anything about her (kids, pets, past clients, follower counts, gear, places). Warm and confident, no hashtags, no emojis, no hype words.`
+};
+const CHECKS=['sells in her niches (lifestyle, travel, tech, home, outdoor, off-grid)','audience includes women 35+','already works with UGC creators or influencers','works with small or micro creators','ran ads or creator posts in the last 90 days','product she can use on camera at home','ships to Hawaii, or is digital','everyday price point','values fit: honest, practical, outdoor or sustainable','has a clear way to reach them'];
+const LANES={brand:['brands','pitch a UGC video'],agency:['agencies & platforms','get on their creator roster'],podcast:['podcasts','be a guest']};
+const STAGES=[['discovery','discovery',['new','approved']],['pitched','pitched',['sent','replied']],['booked','booked',['booked']],['posted','posted & paid',['posted']],['skipped','skipped',['skip']]];
+const NOTE={discovery:'new leads claude found for you. the number next to each name is its fit score out of 10: one point for each check it passes. approve the ones you like, then send.',pitched:'pitches you sent. mark replied when they answer.',booked:'deals in motion. add the rate and dates in notes.',posted:'done and delivered. these make great case studies.',skipped:'leads you passed on. claude won\u2019t suggest them again.'};
+const FLOW=[['new','to review'],['approved','approved'],['sent','sent'],['replied','replied'],['booked','booked'],['posted','posted'],['skip','skip']];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(String(u||''))?String(u):'';
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const initials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+
+let leads={}, db=null, sample=null, mcp=null, webOK=false;
+let ui={lane:'brand',stage:'discovery',show:'all',score:0}, cur=null, flowSel='new', undo=null;
+try{Object.assign(ui,JSON.parse(localStorage.getItem('pitchDesk.ui')||'{}'))}catch(e){}
+const saveUI=()=>{try{localStorage.setItem('pitchDesk.ui',JSON.stringify(ui))}catch(e){}};
+
+async function put(id,v){leads[id]=v;render();if(db){try{await db.doc('leads/'+id).set(v)}catch(e){toast('could not save that change.')}}else saveLocal()}
+async function drop(id){delete leads[id];render();if(db){try{await db.doc('leads/'+id).delete()}catch(e){toast('could not delete that lead.')}}else saveLocal()}
+function saveLocal(){try{localStorage.setItem('pitchDesk.leads',JSON.stringify(leads))}catch(e){}}
+
+const inLane=l=>Object.entries(leads).filter(([,v])=>(v.lane||'brand')===l);
+function rowsNow(){
+  const st=STAGES.find(s=>s[0]===ui.stage)||STAGES[0];
+  let r=inLane(ui.lane).filter(([,v])=>st[2].includes(v.status||'new'));
+  if(ui.stage==='discovery'&&ui.show!=='all')r=r.filter(([,v])=>(v.status||'new')===ui.show);
+  if(ui.score)r=r.filter(([,v])=>(+v.score||0)>=ui.score);
+  return r.sort((a,b)=>(+b[1].score||0)-(+a[1].score||0)||(b[1].ord||0)-(a[1].ord||0));
+}
+function render(){
+  const all=Object.values(leads), c=s=>all.filter(v=>(v.status||'new')===s).length;
+  $('#t-new').textContent=c('new');$('#t-app').textContent=c('approved');$('#t-sent').textContent=c('sent');$('#t-book').textContent=c('booked');
+  $('#lanes').innerHTML=Object.entries(LANES).map(([k,[n,sub]])=>{const live=inLane(k).filter(([,v])=>v.status!=='skip').length;
+    return `<button class="lane${ui.lane===k?' on':''}" data-l="${k}"><i>${live}</i><div><b>${n}</b><span>${sub}</span></div></button>`}).join('');
+  $('#crumb').textContent=`you're in → ${LANES[ui.lane][0]}`;
+  $('#stages').innerHTML=STAGES.map(([k,n,ss])=>`<button class="pill${ui.stage===k?' on':''}" data-stage="${k}">${n}<em>${inLane(ui.lane).filter(([,v])=>ss.includes(v.status||'new')).length}</em></button>`).join('');
+  $('#stagenote').textContent=NOTE[ui.stage];
+  const showF=ui.stage==='discovery'?`<span class="lab">show</span>${[['all','all leads'],['new','to review'],['approved','approved']].map(([k,n])=>`<button class="pill${ui.show===k?' on':''}" data-show="${k}">${n}</button>`).join('')}`:'';
+  $('#filters').innerHTML=showF+`<span class="lab">fit score</span>${[[8,'8 to 10'],[6,'6 to 10'],[0,'any score']].map(([k,n])=>`<button class="pill${ui.score===k?' on':''}" data-score="${k}">${n}</button>`).join('')}`;
+  const nd=inLane(ui.lane).filter(([,v])=>(v.status||'new')==='new'&&!v.draft).length;
+  $('#draftall').textContent=nd?`draft ${nd} pitch${nd>1?'es':''}`:'draft pitches';
+  $('#draftall').disabled=!sample||!nd;$('#find').disabled=!sample;
+  appSync(c('new'));
+  const rows=rowsNow();
+  $('#list').innerHTML=rows.length?rows.map(([id,v])=>{const s=v.status||'new',sc=+v.score||0;
+    return `<button class="row" data-id="${esc(id)}"><span class="av">${esc(initials(v.name))}</span><span class="nm"><b>${esc(v.name||'untitled')}</b>${sc?`<span class="sc${sc>=8?' hi':''}">${sc}/10</span>`:''}<small>${esc(v.handle||v.url||'')}</small></span><span class="ab">${esc(v.about||'')}</span><span class="st ${esc(s)}">${esc((FLOW.find(f=>f[0]===s)||['',s])[1])}${s==='sent'&&v.sentAt?' '+esc(v.sentAt.slice(5).replace('-','/')):''}</span></button>`}).join('')
+    :`<div class="empty"><b>${Object.keys(leads).length?'nothing here yet':'your desk is ready'}</b><p>${ui.stage==='discovery'?`tap find new leads and claude will look for ${LANES[ui.lane][0]} that fit you, score them and draft your pitches. a weekly run also adds new ones on its own.`:'leads show up here as you move them along.'}</p>${ui.stage==='discovery'&&sample?'<button class="btn dark" data-act="find">find new leads</button>':''}</div>`;
+}
+
+/* ---------- toast ---------- */
+let tt;
+function toast(msg,u,link){const m=$('#tmsg');m.textContent=msg;if(link){const a=document.createElement('a');a.href=link;a.textContent=' open';a.target='_blank';a.rel='noopener';m.append(a)}
+  $('#tundo').hidden=!u;undo=u||null;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),u||link?7000:3200)}
+$('#tundo').addEventListener('click',()=>{if(undo){undo();undo=null}$('#toast').classList.remove('on')});
+
+/* ---------- detail ---------- */
+$('#d-flow').innerHTML=FLOW.map(([k,n])=>`<button type="button" data-f="${k}">${n}</button>`).join('');
+function setFlow(s){flowSel=s;document.querySelectorAll('#d-flow button').forEach(b=>b.classList.toggle('on',b.dataset.f===s))}
+function syncChannel(){$('#subjwrap').hidden=$('#d-c').value!=='email';$('#d-gmail').hidden=!(mcp&&$('#d-c').value==='email');$('#d-send').textContent=$('#d-c').value==='email'?'copy pitch':'copy + open'}
+function count(){const w=$('#d-d').value.trim().split(/\s+/).filter(Boolean).length;$('#d-len').textContent=w?`${w} words`:''}
+function openLead(id){
+  cur=id||null;
+  const v=id?leads[id]:{lane:ui.lane,status:'new',channel:ui.lane==='brand'?'dm':'email'};
+  $('#d-name').textContent=v.name||'new lead';
+  const s=v.status||'new';$('#d-st').textContent=(FLOW.find(f=>f[0]===s)||['',s])[1];$('#d-st').className='st '+s;
+  const u=safeUrl(v.url);
+  $('#d-meta').innerHTML=[v.score?`fit score <b>${esc(v.score)}/10</b>`:'',u?`<a href="${esc(u)}" target="_blank" rel="noopener">open their page</a>`:'',v.found?`found ${esc(v.found)}`:''].filter(Boolean).join(' · ');
+  const pass=Array.isArray(v.checks)?v.checks:[];
+  $('#d-why').innerHTML=v.score?CHECKS.map((c,i)=>`<li class="${pass.includes(i+1)?'':'no'}">${esc(c)}</li>`).join(''):'';
+  $('#d-n').value=v.name||'';$('#d-h').value=v.handle||'';$('#d-u').value=v.url||'';$('#d-e').value=v.email||'';
+  $('#d-lane').value=v.lane||'brand';$('#d-c').value=v.channel||'dm';$('#d-a').value=v.about||'';$('#d-s').value=v.subject||'';
+  $('#d-d').value=v.draft||'';$('#d-x').value=v.notes||'';
+  const srcs=(Array.isArray(v.sources)?v.sources:[]).map(safeUrl).filter(Boolean);
+  $('#src').innerHTML=srcs.length?'sources: '+srcs.map(x=>`<a href="${esc(x)}" target="_blank" rel="noopener">${esc(x.replace(/^https:\/\/(www\.)?/,'').slice(0,60))}</a>`).join(' · '):'';
+  $('#d-del').hidden=!id;$('#d-ai').hidden=!sample;
+  setFlow(s);syncChannel();count();$('#dd').showModal();
+}
+function formLead(){
+  const old=cur?leads[cur]:{};
+  return {...old,name:$('#d-n').value.trim(),handle:$('#d-h').value.trim(),url:$('#d-u').value.trim(),email:$('#d-e').value.trim(),lane:$('#d-lane').value,channel:$('#d-c').value,
+    about:$('#d-a').value.trim(),subject:$('#d-s').value,draft:$('#d-d').value,notes:$('#d-x').value,status:flowSel,ord:old.ord||Date.now(),
+    sentAt:flowSel==='sent'&&!old.sentAt?today():(old.sentAt||'')};
+}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+$('#d-flow').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFlow(b.dataset.f)});
+$('#d-c').addEventListener('change',syncChannel);$('#d-d').addEventListener('input',count);
+$('#df').addEventListener('submit',e=>{e.preventDefault();const v=formLead();if(!v.name){$('#d-n').focus();return}const was=cur?{...leads[cur]}:null,id=cur||uid();put(id,v);$('#dd').close();if(was&&was.status!==v.status)toast(`moved to ${(FLOW.find(f=>f[0]===v.status)||['',v.status])[1]}`,()=>put(id,was))});
+$('#d-x2').addEventListener('click',()=>$('#dd').close());
+$('#d-del').addEventListener('click',()=>{const id=cur,v=leads[id];$('#dd').close();drop(id);toast('lead deleted',()=>put(id,v))});
+$('#d-send').addEventListener('click',async()=>{
+  const text=$('#d-d').value; if(!text.trim()){toast('write or draft the pitch first');return}
+  try{await navigator.clipboard.writeText(text)}catch(e){$('#d-d').select();toast('select the pitch and copy it');return}
+  const v=formLead(); const u=safeUrl(v.url);
+  const id=cur||uid(); put(id,{...v,status:v.status==='new'||v.status==='approved'?'sent':v.status,sentAt:v.sentAt||today()});
+  $('#dd').close(); toast(v.channel==='email'?'pitch copied and marked sent':'pitch copied and marked sent. paste it in their DMs.',null,v.channel==='email'?'':u);
+});
+$('#d-gmail').addEventListener('click',async()=>{
+  const v=formLead(); if(!v.email){$('#d-e').focus();toast('add their email first');return}
+  const b=$('#d-gmail'); b.disabled=true; b.textContent='saving…';
+  try{
+    const r=await mcp.callTool('Gmail','create_draft',{to:[v.email],subject:v.subject||`UGC for ${v.name}`,body:v.draft});
+    const p=r&&r.payload||{}; const link=safeUrl(p.viewUrl);
+    const id=cur||uid(); put(id,{...v,status:v.status==='new'?'approved':v.status,notes:(v.notes?v.notes+' · ':'')+'in gmail drafts'});
+    $('#dd').close(); toast('saved to your gmail drafts',null,link||'https://mail.google.com/mail/#drafts');
+  }catch(e){toast(e&&e.code==='not_granted'?'gmail isn\u2019t connected for this page.':'could not save the draft. try again.')}
+  b.disabled=false; b.textContent='save to gmail drafts';
+});
+$('#d-ai').addEventListener('click',async()=>{
+  const v=formLead(); if(!v.name){$('#d-n').focus();return}
+  const b=$('#d-ai'); b.disabled=true; b.textContent='drafting…';
+  try{const out=await sample.json(pitchPrompt([{id:'x',...v}]),{modelTier:'default'});const p=Array.isArray(out)?out[0]:null;
+    if(p){$('#d-d').value=String(p.draft||'');if(p.subject)$('#d-s').value=String(p.subject);count()}}
+  catch(e){toast(e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':'claude could not draft that one.')}
+  b.disabled=false; b.textContent='claude, draft it';
+});
+
+/* ---------- claude ---------- */
+function pitchPrompt(list){
+  return `${ME.facts}\n${ME.rules}\n\nWrite one outreach message from Alaina for each lead. Lane meanings: brand = pitch a UGC video for their product; agency = ask to join their UGC creator roster; podcast = pitch herself as a guest (topics: starting UGC after 40, building a business off-grid, selling without feeling salesy).\nFor channel "dm": 50 to 90 words, starts "Hi [name]!". For channel "email": 90 to 150 words, plus a short subject line.\nShape: one line on who she is; one or two specific sentences on a concept that fits THIS lead (what she'd film, the setting: her off-grid kitchen, home, island life or travel, and the aha moment); one line of proof from her facts; portfolio alainabramble.com; sign off "Alaina". If a needed fact is missing, write ___.\nLeads: ${JSON.stringify(list.map(v=>({id:v.id,name:v.name,lane:v.lane,channel:v.channel,about:v.about,url:v.url})))}\nReturn JSON: [{"id":"same id","subject":"email subject or empty","draft":"the message"}]`;
+}
+function busy(msg){$('#busy').textContent=msg||'';$('#find').disabled=!!msg||!sample;$('#draftall').disabled=!!msg||!sample}
+async function findLeads(){
+  const lane=ui.lane, have=Object.values(leads).map(v=>v.name).filter(Boolean);
+  busy(`looking for ${LANES[lane][0]} that fit you…`);
+  try{
+    const ask=`${ME.facts}\n\nFind 6 real ${lane==='brand'?'brands that pay UGC creators or work with micro creators, that sell products in her niches (lifestyle, travel, tech, home, outdoor, off-grid living) to women 35+':lane==='agency'?'UGC agencies, creator marketplaces or platforms that accept new UGC creators':'podcasts that interview women business owners, creators over 40, or off-grid and homestead guests'}. Skip these, she already has them: ${JSON.stringify(have)}.\nOnly include ones you can confirm exist from a real page, with that page's https URL. Never guess handles or emails: give an email only if it is shown publicly on the source page, else "".\nScore each with these 10 checks (1 point each): ${CHECKS.map((c,i)=>`${i+1}. ${c}`).join('; ')}.\nReturn JSON: [{"name":"","handle":"@handle or empty","url":"https://their page","email":"","about":"one line on what they do and why they fit","score":0-10,"checks":[numbers of the checks it passes],"sources":["https://..."]}]`;
+    let list;
+    if(webOK){const r=await sample(ask+'\nReply with only the JSON array.',{webSearch:true,modelTier:'default'});const m=/\[[\s\S]*\]/.exec(r.text||'');list=m?JSON.parse(m[0]):[];
+      const extra=(r.sources||[]).map(s=>s&&s.url).filter(u=>safeUrl(u));if(Array.isArray(list))list.forEach(x=>{if(!Array.isArray(x.sources)||!x.sources.length)x.sources=extra.slice(0,3)})}
+    else list=await sample.json(ask,{modelTier:'default'});
+    let n=0;const seen=new Set(have.map(x=>x.toLowerCase()));
+    for(const x of (Array.isArray(list)?list:[])){
+      if(!x||!x.name||seen.has(String(x.name).toLowerCase()))continue;seen.add(String(x.name).toLowerCase());
+      const email=String(x.email||'');
+      await put(uid(),{name:String(x.name),handle:String(x.handle||''),url:safeUrl(x.url),email,about:String(x.about||''),score:Math.max(0,Math.min(10,+x.score||0)),
+        checks:Array.isArray(x.checks)?x.checks.map(Number).filter(k=>k>=1&&k<=10):[],sources:(Array.isArray(x.sources)?x.sources:[]).map(safeUrl).filter(Boolean).slice(0,4),
+        lane,channel:email?'email':(lane==='brand'?'dm':'email'),status:'new',draft:'',subject:'',notes:'',found:webOK?'by web search':'from claude\u2019s memory, double-check it',ord:Date.now()+n});n++}
+    busy('');toast(n?`${n} new leads. tap draft pitches next.`:'no new leads this time. try again later.');
+  }catch(e){busy('');toast(e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':'could not find leads right now.')}
+}
+async function draftAll(){
+  const list=inLane(ui.lane).filter(([,v])=>(v.status||'new')==='new'&&!v.draft).slice(0,8).map(([id,v])=>({id,...v}));
+  if(!list.length)return; busy(`drafting ${list.length} pitches…`);
+  try{const out=await sample.json(pitchPrompt(list),{modelTier:'default'});let n=0;
+    for(const p of (Array.isArray(out)?out:[])){const v=leads[p&&p.id];if(!v||v.draft)continue;await put(p.id,{...v,draft:String(p.draft||''),subject:String(p.subject||'')});n++}
+    busy('');toast(`${n} pitches drafted. open a lead to read and approve.`)}
+  catch(e){busy('');toast(e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':'could not draft right now.')}
+}
+
+
+/* ---------- desktop app ---------- */
+let dk=null, appLast=-1, alertsOn=false, trayOn=false;
+const seenKey='pitchDesk.seen';
+function drawIcon(px){
+  const z=px||256, cv=document.createElement('canvas');cv.width=cv.height=z;const g=cv.getContext('2d'),k=z/256;
+  g.scale(k,k);
+  g.beginPath();g.roundRect(16,16,224,224,52);g.fillStyle='#e8d8f0';g.fill();
+  const r=g.createRadialGradient(128,132,10,128,132,92);r.addColorStop(0,'#fff7b0');r.addColorStop(.55,'#f6e46a');r.addColorStop(1,'rgba(246,228,106,0)');
+  g.fillStyle=r;g.beginPath();g.arc(128,132,92,0,Math.PI*2);g.fill();
+  g.fillStyle='#f6e46a';g.beginPath();g.arc(128,132,58,0,Math.PI*2);g.fill();
+  g.fillStyle='#82609c';g.beginPath();g.moveTo(84,130);g.lineTo(176,92);g.lineTo(150,176);g.lineTo(128,146);g.closePath();g.fill();
+  g.fillStyle='#5b3f73';g.beginPath();g.moveTo(128,146);g.lineTo(176,92);g.lineTo(122,168);g.closePath();g.fill();
+  return cv.toDataURL('image/png');
+}
+function drawTray(){
+  const cv=document.createElement('canvas');cv.width=cv.height=36;const g=cv.getContext('2d');
+  g.fillStyle='#000';g.beginPath();g.moveTo(3,17);g.lineTo(33,4);g.lineTo(24,32);g.lineTo(17,22);g.closePath();g.fill();
+  g.globalCompositeOperation='destination-out';g.lineWidth=2.5;g.beginPath();g.moveTo(17,22);g.lineTo(31,6);g.stroke();
+  return cv.toDataURL('image/png');
+}
+function appSync(n){
+  if(!dk||!dk.window||n===appLast)return; appLast=n;
+  dk.app.dock.setBadge(n?String(n):'').catch(()=>{});
+  if(trayOn)setTray(n);
+}
+function setTray(n){
+  dk.tray.set({icon:drawTray(),title:n?`${n} new`:'',toolTip:n?`${n} lead${n>1?'s':''} to review`:'no new leads',
+    menu:[{label:n?`review ${n} new lead${n>1?'s':''}`:'open pitch desk',click:()=>{ui.stage='discovery';ui.show='new';saveUI();render();dk.window.show().catch(()=>{})}},
+      {label:'find new leads',click:()=>{dk.window.show().catch(()=>{});findLeads()}},
+      {type:'separator'},{label:'open in the browser',href:'https://claude.ai/artifact/DsS4S93HCbDb3AYjyUcLY1'}]}).catch(()=>{trayOn=false});
+}
+function noticeNew(){
+  if(!dk||!dk.window)return;
+  let seen=null;try{seen=JSON.parse(localStorage.getItem(seenKey)||'null')}catch(e){}
+  const ids=Object.keys(leads);
+  if(!Array.isArray(seen)){try{localStorage.setItem(seenKey,JSON.stringify(ids))}catch(e){}return}
+  const fresh=ids.filter(id=>!seen.includes(id)&&(leads[id].status||'new')==='new');
+  try{localStorage.setItem(seenKey,JSON.stringify(ids))}catch(e){}
+  if(!fresh.length||!alertsOn)return;
+  const names=fresh.map(id=>leads[id].name).slice(0,3).join(', ');
+  dk.notification.show({body:`claude found ${fresh.length} new lead${fresh.length>1?'s':''} for you: ${names}${fresh.length>3?' and more':''}. tap the menu bar to review.`.slice(0,300)}).catch(()=>{});
+}
+async function permsSync(){
+  const b=$('#appbtn');let st={};
+  try{st=await dk.permissions.state()}catch(e){b.hidden=true;return}
+  alertsOn=st.notifications==='granted';
+  const wasTray=trayOn;trayOn=st['menu-bar']==='granted';
+  if(trayOn&&!wasTray){appLast=-1;render()}
+  const ask=['notifications','menu-bar'].filter(k=>st[k]==='prompt');
+  const denied=['notifications','menu-bar'].some(k=>st[k]==='denied');
+  if(ask.length){b.hidden=false;b.textContent='turn on menu bar + alerts';b.onclick=async()=>{try{await dk.permissions.request(ask)}catch(e){toast('could not ask right now. try again in a moment.')}permsSync()}}
+  else if(denied){b.hidden=false;b.textContent='menu bar + alerts are off: change';b.onclick=async()=>{try{await dk.permissions.manage()}catch(e){}permsSync()}}
+  else b.hidden=true;
+}
+async function setupDesktop(d){
+  dk=d||null; if(!dk)return;
+  const b=$('#appbtn');
+  if(!dk.window){
+    let st='unavailable';try{st=await dk.install.state()}catch(e){}
+    const offer=s=>{
+      if(s==='opened'||s==='cancelled')return;
+      const open=s==='installed'&&dk.install.open;
+      if(open||s==='available'){b.hidden=false;b.textContent=open?'open the desktop app':'install as a desktop app';
+        b.onclick=()=>dk.install[open?'open':'request']().then(offer,()=>{})}
+      else b.hidden=true;
+    };
+    offer(st);return;
+  }
+  document.body.classList.add('app');
+  dk.app.dock.setIcon(drawIcon(256)).catch(()=>{});
+  dk.window.setOptions({titleBarStyle:'hiddenInset',dragHeight:36,width:1120,height:800,minWidth:400,minHeight:520}).catch(()=>{});
+  const go=l=>{ui.lane=l;ui.stage='discovery';saveUI();render()};
+  dk.Menu.setApplicationMenu([
+    {label:'Leads',submenu:[
+      {label:'Find new leads',accelerator:'CmdOrCtrl+Shift+F',click:()=>findLeads()},
+      {label:'Draft pitches',accelerator:'CmdOrCtrl+Shift+D',click:()=>draftAll()},
+      {label:'Add a lead yourself',accelerator:'CmdOrCtrl+N',click:()=>openLead(null)},
+      {type:'separator'},
+      {label:'Brands',accelerator:'CmdOrCtrl+1',click:()=>go('brand')},
+      {label:'Agencies & platforms',accelerator:'CmdOrCtrl+2',click:()=>go('agency')},
+      {label:'Podcasts',accelerator:'CmdOrCtrl+3',click:()=>go('podcast')}]},
+    {role:'editMenu'}
+  ]).catch(()=>{});
+  appLast=-1;render();
+  permsSync();
+  addEventListener('focus',()=>permsSync());
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-l],[data-stage],[data-show],[data-score],.row,[data-act]'); if(!t)return;
+  if(t.dataset.l){ui.lane=t.dataset.l;ui.stage='discovery'}
+  else if(t.dataset.stage)ui.stage=t.dataset.stage;
+  else if(t.dataset.show)ui.show=t.dataset.show;
+  else if(t.dataset.score!=null)ui.score=+t.dataset.score;
+  else if(t.dataset.act==='find'){findLeads();return}
+  else if(t.classList.contains('row')){openLead(t.dataset.id);return}
+  saveUI();render();
+});
+$('#find').addEventListener('click',findLeads);$('#draftall').addEventListener('click',draftAll);$('#addlead').addEventListener('click',()=>openLead(null));
+addEventListener('claude:export',e=>e.detail.setRows('#list',Object.values(leads).map(v=>({'lane':v.lane,'name':v.name,'handle':v.handle||'','link':v.url||'','email':v.email||'','fit score':v.score||'','status':v.status||'new','sent':v.sentAt||'','what they do':v.about||'','pitch':v.draft||'','notes':v.notes||''}))));
+
+/* ---------- boot ---------- */
+render();
+const timer=setTimeout(()=>{if(!db)local()},10000);
+function local(){try{const s=JSON.parse(localStorage.getItem('pitchDesk.leads')||'{}');if(s&&typeof s==='object')leads=s}catch(e){}render()}
+(async()=>{
+  const c=window.claude; if(!c||!c.use){clearTimeout(timer);local();return}
+  c.use('sample').then(async s=>{sample=s||null;if(s){try{webOK=!!(await s.limits()).webSearch}catch(e){}}render()}).catch(()=>{});
+  c.use('mcp').then(m=>{mcp=m||null}).catch(()=>{});
+  c.use('desktop').then(setupDesktop).catch(()=>{});
+  let d=null;try{d=await c.use('db')}catch(e){}
+  if(!d){clearTimeout(timer);local();return}
+  db=d;
+  db.collection('leads').onSnapshot(snap=>{clearTimeout(timer);const n={};snap.docs.forEach(s=>{const v=s.data();if(v&&v.name)n[s.id]={...v}});leads=n;render();noticeNew()},
+    ()=>{clearTimeout(timer);toast('could not load your leads. refresh to try again.')});
+})();
+}
+</script>
+</body>
+</html>
