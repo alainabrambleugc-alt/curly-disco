@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["notifications", "menu-bar"]}</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf8ec,#1d1a1f);--ink:light-dark(#4b3442,#f4ece6);--dim:light-dark(#8a7581,#b9a9b2);
@@ -27,7 +28,7 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.05;font-weight:700;margin:0}
 header .me{font:600 15px Quicksand,sans-serif;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #sync{font-size:13px}
 main{position:relative;max-width:1400px;margin:0 auto;padding:12px max(3vw,16px) 40px;display:grid;gap:16px;
- grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"inspo cal scripts" "inspo cal ideas" "broll hub ideas" "broll hub ready"}
+ grid-template-columns:minmax(0,1fr) minmax(0,2.2fr) minmax(0,1fr);grid-template-areas:"inspo cal scripts" "inspo cal ideas" "broll hub ideas" "broll hub ready"}
 #wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 #wires path{fill:none;stroke:var(--wire);stroke-width:1.5}
 section{position:relative;z-index:1;border-radius:18px;padding:12px 12px 10px;display:flex;flex-direction:column;min-height:180px}
@@ -56,12 +57,12 @@ h2{font-size:16px;font-weight:700;margin:0;flex:1}
 /* calendar */
 .wk{display:flex;gap:4px;align-items:center}
 .wk button{border:1px solid var(--line);background:var(--paper);border-radius:10px;height:34px;min-width:34px;cursor:pointer;font-weight:700}
-.days{display:grid;grid-template-columns:repeat(7,minmax(78px,1fr));gap:6px;overflow-x:auto;flex:1;padding-bottom:4px;scroll-snap-type:x proximity}
+.days{display:grid;grid-template-columns:repeat(7,minmax(62px,1fr));gap:6px;overflow-x:auto;flex:1;padding-bottom:4px;scroll-snap-type:x proximity}
 .day{background:var(--slot);border-radius:12px;padding:5px;display:flex;flex-direction:column;gap:6px;min-height:300px;scroll-snap-align:start}
 .day.today{box-shadow:0 0 0 2px var(--badgeline) inset}
 .day.drop{background:color-mix(in srgb,var(--orb) 30%,var(--slot))}
 .day h3{margin:0;text-align:center;font:600 13px Quicksand,sans-serif;color:var(--dim)}
-.day .card{padding:6px 7px}.day .card b{font-size:13px}
+.day .card{padding:6px 7px}.day .card b{font-size:13px;overflow-wrap:anywhere;hyphens:auto}
 /* hub */
 .hub{grid-area:hub;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:170px}
 #orb{width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#fff7b8,var(--orb) 60%,#e8cf3c);color:var(--orbink);
@@ -94,6 +95,11 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
 .team button b{display:block;font:700 15px Quicksand,sans-serif}
 .team button span{font-size:13.5px;color:var(--dim)}
 #out{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;font-size:15px;max-height:280px;overflow:auto}
+.dragbar{display:none}
+body.app .dragbar{display:block;position:fixed;top:0;left:0;right:0;height:36px;app-region:drag;-webkit-app-region:drag;z-index:40}
+body.app header{padding-top:46px}
+body.app button,body.app input,body.app textarea,body.app select,body.app a{app-region:no-drag;-webkit-app-region:no-drag}
+#appbtn{min-height:36px;padding:0 12px;font-size:14px}#appbtn[hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:none;gap:12px;align-items:center;z-index:50;max-width:calc(100vw - 24px);font-weight:600}
 #toast.on{display:flex}
 #toast button{background:var(--orb);color:var(--orbink);border:0;border-radius:10px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}
@@ -110,9 +116,10 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
 </style>
 </head>
 <body>
+<div class="dragbar" aria-hidden="true"></div>
 <header>
  <h1>my claude content team, on the homestead.</h1>
- <div class="me"><span>alaina</span><span id="sync">loading your board…</span></div>
+ <div class="me"><span>alaina</span><span id="sync">loading your board…</span><button class="btn ghost" id="appbtn" hidden></button></div>
 </header>
 
 <main id="board">
@@ -208,6 +215,7 @@ function render(){
   const unsched=cal.length-inWeek;
   $('#wklabel').textContent=week===0?'content calendar':`week of ${days[0].toLocaleDateString(undefined,{month:'short',day:'numeric'}).toLowerCase()}`;
   $('#n-posted').textContent=sorted('posted').length;
+  appSync();
   wires();
 }
 
@@ -330,11 +338,14 @@ const JOBS={
     return `${n} clips tagged.`;
   }
 };
-document.querySelectorAll('#hubd .t').forEach(b=>b.addEventListener('click',async()=>{
+async function runJob(job){
+  if(!sample){toast('claude is not available right now.');return}
+  if($('#orb').classList.contains('busy'))return;
   busy(true,'your team is on it…');
-  let msg;try{msg=await JOBS[b.dataset.job]()}catch(e){msg=e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':e&&e.code==='not_granted'?'claude is not available in this view.':'that did not work. try again.'}
+  let msg;try{msg=await JOBS[job]()}catch(e){msg=e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':e&&e.code==='not_granted'?'claude is not available in this view.':'that did not work. try again.'}
   busy(false,msg); toast(msg);
-}));
+}
+document.querySelectorAll('#hubd .t').forEach(b=>b.addEventListener('click',()=>runJob(b.dataset.job)));
 $('#askgo').addEventListener('click',async()=>{
   const q=$('#ask').value.trim(); if(!q){$('#ask').focus();return}
   const out=$('#out'); out.hidden=false; out.textContent='';
@@ -344,6 +355,106 @@ $('#askgo').addEventListener('click',async()=>{
   try{const r=await sample(`${ME}\n\nHer content board right now: ${JSON.stringify(board)}\n\nHer question: ${q}\n\nAnswer in her voice-friendly plain text, short and practical.`,{modelTier:'default',cache:false,onText:({text})=>{out.textContent=text}});out.textContent=r.text;busy(false,'')}
   catch(e){busy(false,e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':'claude could not answer that one.')}
 });
+
+
+/* ---------- desktop app ---------- */
+let dk=null, appKey='', alertsOn=false, trayOn=false, shift=null;
+const SHIFTKEY='claudeContentBoard.lastShift';
+function drawIcon(){
+  const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');
+  g.beginPath();g.roundRect(16,16,224,224,52);g.fillStyle='#fbf8ec';g.fill();
+  const tiles=[[40,40,'#e8d8f0'],[150,40,'#f5cfd7'],[40,150,'#cfe6d8'],[150,150,'#efe88c']];
+  g.strokeStyle='#c9b98a';g.lineWidth=4;
+  for(const [x,y] of tiles){g.beginPath();g.moveTo(128,128);g.lineTo(x+33,y+33);g.stroke()}
+  for(const [x,y,c] of tiles){g.beginPath();g.roundRect(x,y,66,66,16);g.fillStyle=c;g.fill()}
+  const r=g.createRadialGradient(128,128,8,128,128,64);r.addColorStop(0,'#fff7b0');r.addColorStop(.6,'#f6e46a');r.addColorStop(1,'rgba(246,228,106,0)');
+  g.fillStyle=r;g.beginPath();g.arc(128,128,64,0,Math.PI*2);g.fill();
+  g.fillStyle='#f6e46a';g.beginPath();g.arc(128,128,38,0,Math.PI*2);g.fill();
+  g.fillStyle='#5a4a1a';g.font='700 19px Quicksand, Nunito, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('claude',128,129);
+  return cv.toDataURL('image/png');
+}
+function drawTray(){
+  const cv=document.createElement('canvas');cv.width=cv.height=36;const g=cv.getContext('2d');g.fillStyle='#000';
+  for(const [x,y] of [[2,2],[22,2],[2,22],[22,22]]){g.beginPath();g.roundRect(x,y,12,12,3);g.fill()}
+  g.beginPath();g.arc(18,18,7,0,Math.PI*2);g.fill();
+  return cv.toDataURL('image/png');
+}
+const todayPosts=()=>sorted('cal').filter(([,c])=>c.day===ymd(new Date()));
+function appSync(){
+  if(!dk||!dk.window)return;
+  const tp=todayPosts(), ready=sorted('ready').length;
+  const key=JSON.stringify([tp.map(([id,c])=>id+c.t),ready,trayOn]); if(key===appKey)return; appKey=key;
+  dk.app.dock.setBadge(tp.length?String(tp.length):'').catch(()=>{});
+  if(!trayOn)return;
+  const cut=t=>t.length>34?t.slice(0,33)+'…':t;
+  dk.tray.set({icon:drawTray(),title:tp.length?`${tp.length} today`:'',
+    toolTip:tp.length?`today: ${tp[0][1].t}`.slice(0,100):'nothing on the calendar today',
+    menu:[
+      ...(tp.length?tp.map(([id,c])=>({label:'today: '+cut(c.t),click:()=>{dk.window.show().catch(()=>{});week=0;render();openEd(id)}})):[{label:'nothing planned for today',enabled:false}]),
+      {label:`ready to post (${ready})`,click:()=>{dk.window.show().catch(()=>{});document.querySelector('[data-c=ready]').scrollIntoView({behavior:'smooth'})}},
+      {type:'separator'},
+      {label:'open your claude team',click:()=>{dk.window.show().catch(()=>{});$('#orb').click()}},
+      {label:'open in the browser',href:'https://claude.ai/artifact/BYyFo7YmxYsxwsZWdyxZng'}]}).catch(()=>{trayOn=false});
+}
+function shiftDone(v){
+  shift=v; if(!dk||!dk.window||!v||!v.at)return;
+  let last=null;try{last=localStorage.getItem(SHIFTKEY)}catch(e){}
+  try{localStorage.setItem(SHIFTKEY,v.at)}catch(e){}
+  if(!last||last===v.at||!alertsOn)return;
+  dk.notification.show({body:`your night shift is done. ${String(v.summary||'')}`.slice(0,300)}).catch(()=>{});
+}
+async function permsSync(){
+  const b=$('#appbtn');let st={};
+  try{st=await dk.permissions.state()}catch(e){b.hidden=true;return}
+  alertsOn=st.notifications==='granted';
+  const was=trayOn;trayOn=st['menu-bar']==='granted';if(trayOn!==was){appKey='';appSync()}
+  const ask=['notifications','menu-bar'].filter(k=>st[k]==='prompt');
+  const denied=['notifications','menu-bar'].some(k=>st[k]==='denied');
+  if(ask.length){b.hidden=false;b.textContent='turn on menu bar + alerts';b.onclick=async()=>{try{await dk.permissions.request(ask)}catch(e){toast('could not ask right now. try again in a moment.')}permsSync()}}
+  else if(denied){b.hidden=false;b.textContent='menu bar + alerts are off: change';b.onclick=async()=>{try{await dk.permissions.manage()}catch(e){}permsSync()}}
+  else b.hidden=true;
+}
+async function setupDesktop(d){
+  dk=d||null; if(!dk)return;
+  const b=$('#appbtn');
+  if(!dk.window){
+    let st='unavailable';try{st=await dk.install.state()}catch(e){}
+    const offer=s=>{
+      if(s==='opened'||s==='cancelled')return;
+      const open=s==='installed'&&dk.install.open;
+      if(open||s==='available'){b.hidden=false;b.textContent=open?'open the desktop app':'install as a desktop app';
+        b.onclick=()=>dk.install[open?'open':'request']().then(offer,()=>{})}
+      else b.hidden=true;
+    };
+    offer(st);return;
+  }
+  document.body.classList.add('app');
+  dk.app.dock.setIcon(drawIcon()).catch(()=>{});
+  dk.window.setOptions({titleBarStyle:'hiddenInset',dragHeight:36,width:1320,height:880,minWidth:400,minHeight:560}).catch(()=>{});
+  const wk=n=>{week=n===0?0:week+n;render()};
+  dk.Menu.setApplicationMenu([
+    {label:'Board',submenu:[
+      {label:'New idea',accelerator:'CmdOrCtrl+N',click:()=>openEd(null,'ideas')},
+      {label:'New inspo',accelerator:'CmdOrCtrl+Shift+N',click:()=>openEd(null,'inspo')},
+      {type:'separator'},
+      {label:'This week',accelerator:'CmdOrCtrl+T',click:()=>wk(0)},
+      {label:'Previous week',accelerator:'CmdOrCtrl+[',click:()=>wk(-1)},
+      {label:'Next week',accelerator:'CmdOrCtrl+]',click:()=>wk(1)}]},
+    {label:'Team',submenu:[
+      {label:'Open your Claude team',accelerator:'CmdOrCtrl+K',click:()=>$('#orb').click()},
+      {type:'separator'},
+      {label:'Pull inspo',accelerator:'CmdOrCtrl+Shift+I',click:()=>runJob('brainstorm')},
+      {label:'Write my scripts',accelerator:'CmdOrCtrl+Shift+S',click:()=>runJob('script')},
+      {label:'Plan my week',accelerator:'CmdOrCtrl+Shift+P',click:()=>runJob('plan')},
+      {label:'Caption what\u2019s ready',accelerator:'CmdOrCtrl+Shift+C',click:()=>runJob('caption')},
+      {label:'Sort my b-roll',accelerator:'CmdOrCtrl+Shift+B',click:()=>runJob('sort')}]},
+    {role:'editMenu'}
+  ]).catch(()=>{});
+  appKey='';render();
+  await permsSync();
+  if(shift)shiftDone(shift);
+  addEventListener('focus',()=>{permsSync();appKey='';appSync()});
+}
 
 /* ---------- export ---------- */
 addEventListener('claude:export',e=>e.detail.setRows('#board',Object.values(cards).map(c=>({'where':(COLS.find(x=>x[0]===c.col)||['',''])[1],'day':c.day||'','title':c.t,'tag':c.tag||'','notes':c.n||''}))));
@@ -360,6 +471,7 @@ function useLocal(msg){
   const c=window.claude;
   if(!c||!c.use){clearTimeout(timer);useLocal('saving on this device only');return}
   c.use('sample').then(s=>{sample=s||null}).catch(()=>{});
+  c.use('desktop').then(setupDesktop).catch(()=>{});
   let d=null;try{d=await c.use('db')}catch(e){}
   if(!d){clearTimeout(timer);useLocal('saving on this device only');return}
   db=d;
@@ -371,6 +483,7 @@ function useLocal(msg){
   db.collection('team').onSnapshot(snap=>{
     const d=snap.docs.find(x=>x.id==='log'); const v=d&&d.data(); const el=$('#shift');
     if(!v||!v.at){el.hidden=true;return}
+    shiftDone(v);
     const t=new Date(v.at); el.hidden=false;
     el.textContent=`last shift: ${isNaN(t)?'':t.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}).toLowerCase()+' · '}${String(v.summary||'')}`;
   },()=>{});
