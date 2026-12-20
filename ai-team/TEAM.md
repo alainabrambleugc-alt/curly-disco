@@ -9,7 +9,7 @@ Modeled on the "AI employees" setup in the reel (Content Studio, Distribution, C
 | 01 | **Hazel** | Chief of Staff | Reads everyone's work, spots what quietly stopped, picks your top 3 moves | Weekdays 5:47 AM | The morning brief (Doc plus a Gmail draft to yourself) |
 | 02 | **Juno** | Content Studio | Weekly content plan, hooks, scripts, captions, Canva carousels, batch-filming list | Weekdays 1:13 AM | Scripts and Canva drafts |
 | 03 | **Pia** | Distribution | One post turned into IG/TikTok/FB versions, Planoly drafts, repurposing old winners, the Friday email | Weekdays 1:37 AM | Unscheduled Planoly drafts |
-| 04 | **Rae** | Brand Deals | Finds 5 brands a day already paying for UGC, writes the pitch, follows up | Weekdays 2:07 AM | Gmail pitch drafts and the Brand Pipeline sheet |
+| 04 | **Rae** | Brand Deals | Finds 5 brands a day already paying for UGC, writes the pitch, follows up | Weekdays 2:07 AM | New leads, pitches and follow-ups on the pitch desk |
 | 05 | **Wren** | Client Success | Inbox sweep, reply drafts, deadlines, revisions, contract red flags, testimonials | Weekdays 2:23 AM | Gmail reply drafts and the Client Projects sheet |
 | 06 | **Dot** | Numbers | Weekly scoreboard: applications, deals, client work, PayPal, content | Mondays 3:17 AM | The scoreboard Doc and late-invoice reminder drafts |
 
@@ -33,11 +33,22 @@ You open one thing: **Hazel's brief**. It gives you 3 moves with links, what's a
 
 - Google Drive folder **AI Team**, with a subfolder per employee. Every file is dated.
 - Google Sheet **AI Team Log**: one row per employee per run. This is how Hazel knows who showed up.
-- Google Sheet **Brand Pipeline** (Rae), **Client Projects** with a **Wins** tab (Wren).
+- The **pitch desk** app (see below): Rae's leads, pitches and follow-ups, Wren's reply flags, Juno's video briefs, Pia's case studies and Hazel's 3 moves.
+- Google Sheet **Client Projects** with a **Wins** tab (Wren).
 - Gmail **Drafts**: every pitch, reply, follow-up and reminder. Nothing is sent until you send it.
 - Planoly: posts staged as **drafts**, never scheduled.
 
 The employees make these folders and sheets themselves on their first run.
+
+## The pitch desk app
+
+The team works your pitch desk: https://claude.ai/artifact/DsS4S93HCbDb3AYjyUcLY1
+
+- **Your team** band at the top: a card per employee with its last report, its next cloud shift, and buttons that run it right now (Hazel: brief me · Rae: find leads, draft pitches, follow-ups · Wren: check replies · Juno: video briefs · Pia: case studies). "Run in the cloud" starts that employee's full scheduled shift early.
+- **Hazel's next 3 moves** sit above the cards, each linked to its lead.
+- **Dot's numbers**: found → pitched → replied → booked → posted, plus your reply rate.
+- Open a lead to see the team's work on it: a possible reply Wren found (open it in Gmail, then mark replied or not a reply), Rae's follow-up (copy + mark followed up), Juno's video brief, Pia's case study.
+- **Desktop app:** open the desk in the Claude desktop app and choose "install as a desktop app". It gets its own window, a **Team** menu (⌘⇧B Hazel, ⌘⇧U Rae's follow-ups, ⌘⇧R Wren), a menu bar item, and an alert when Hazel's morning moves are ready.
 
 ## Rules every employee follows
 
