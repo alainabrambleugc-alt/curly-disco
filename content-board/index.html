@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude content board</title>
-<meta name="claude:search" content="A pastel content production board for a short-form video creator: inspo board, b-roll library, ideas vault, script bank, a seven-day content calendar and a ready-to-post column, all wired to a glowing yellow Claude button in the middle. Cards move along the pipeline from idea to posted, and the Claude button brainstorms ideas, writes scripts, plans the week and drafts captions. Like a Trello or Notion content calendar in soft lilac, pink and butter yellow.">
+<meta name="claude:search" content="A pastel content production board for a short-form video creator: inspo board, b-roll library, ideas vault, script bank, a seven-day content calendar and a ready-to-post column, all wired to a glowing yellow Claude button in the middle. Cards move along the pipeline from idea to posted; the Claude button brainstorms ideas, writes scripts, plans the week and drafts captions, and a note shows what the team did on its last automatic shift. Like a Trello or Notion content calendar in soft lilac, pink and butter yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -69,6 +69,7 @@ h2{font-size:16px;font-weight:700;margin:0;flex:1}
 #orb.busy{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 16px color-mix(in srgb,var(--orb) 25%,transparent),0 0 60px 22px color-mix(in srgb,var(--orb) 55%,transparent)}}
 @media (prefers-reduced-motion:reduce){#orb.busy{animation:none}}
+#shift{font-size:14px;background:var(--butter);border-radius:12px;padding:8px 12px;color:var(--ink)!important;max-width:44ch}
 .hub p{margin:0;font-size:14px;color:var(--dim);text-align:center;max-width:34ch}
 .stat{font:600 14px Quicksand,sans-serif;color:var(--dim)}
 .stat b{color:var(--ink)}
@@ -122,7 +123,7 @@ textarea{min-height:150px;resize:vertical;line-height:1.45}
  <section data-c="ideas"><div class="hd"><h2>ideas vault</h2><span class="bd" id="n-ideas">0</span><button class="add" data-add="ideas" aria-label="Add to ideas vault">+</button></div><div class="list" id="l-ideas"></div></section>
  <section data-c="broll"><div class="hd"><h2>b-roll library</h2><span class="bd" id="n-broll">0</span><button class="add" data-add="broll" aria-label="Add to b-roll library">+</button></div><div class="list" id="l-broll"></div>
   <p class="more"><a href="https://claude.ai/artifact/9dFoUkHrWokpjEAarjUi9z">open the full b-roll library 2026</a></p></section>
- <div class="hub"><button id="orb" aria-label="Open your Claude team">claude</button><p>tap claude to brainstorm, write scripts, plan the week or caption what's ready.</p><div class="stat">posted so far: <b id="n-posted">0</b></div></div>
+ <div class="hub"><button id="orb" aria-label="Open your Claude team">claude</button><p>tap claude any time. your team also works on its own every night.</p><div class="stat">posted so far: <b id="n-posted">0</b></div><p id="shift" hidden></p></div>
  <section data-c="ready"><div class="hd"><h2>ready to post</h2><span class="bd" id="n-ready">0</span><button class="add" data-add="ready" aria-label="Add to ready to post">+</button></div><div class="list" id="l-ready"></div></section>
 </main>
 
@@ -367,6 +368,12 @@ function useLocal(msg){
     const next={};snap.docs.forEach(s=>{const v=s.data();if(v&&v.col)next[s.id]={...v}});
     cards=next; $('#sync').textContent='saved'; render();
   },()=>{clearTimeout(timer);$('#sync').textContent='could not load your board. refresh to try again.'});
+  db.collection('team').onSnapshot(snap=>{
+    const d=snap.docs.find(x=>x.id==='log'); const v=d&&d.data(); const el=$('#shift');
+    if(!v||!v.at){el.hidden=true;return}
+    const t=new Date(v.at); el.hidden=false;
+    el.textContent=`last shift: ${isNaN(t)?'':t.toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}).toLowerCase()+' · '}${String(v.summary||'')}`;
+  },()=>{});
 })();
 }
 </script>
