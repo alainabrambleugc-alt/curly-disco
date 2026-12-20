@@ -79,7 +79,7 @@ Rotate the person, not the hook. One product, six people, six different videos.
 
 When Alaina asks for a better hook, don't brainstorm. Pull the 100 to 200 most-viewed videos and ads in that niche (DarkUGC top_hooks and search, Meta Ad Library through Adspo or Motion, Blueprint outliers, Sandcastles watchlist, Apify TikTok scraping when it connects). Group their openings into shared patterns (the template under the words), with view counts and links. Then rewrite the strongest 2 to 3 patterns for this one person, in Alaina's words, with delivery marks. Say which videos each pattern came from.
 
-Her own proven pattern (Chef Preserve, first Trybe sale: 27.2% hook rate, 3.5% click rate): **"If you think [mistaken belief about the problem], I thought so too."** Rotate the person; keep the pattern.
+Her own proven pattern (Chef Preserve, her first sale from a video ad on Trybe: 27.2% hook rate, 3.5% click rate): **"If you think [mistaken belief about the problem], I thought so too."** Rotate the person; keep the pattern.
 
 ## Gate 5: the script structure (timed)
 
@@ -95,7 +95,7 @@ For each section write: the line(s) to say, **FILM:** the exact shot, **ON SCREE
 
 ### Gate 5b: delivery marks (Alaina's voice)
 
-Measured on her first sale: the hook starts high and drops about 10 semitones into a quiet admission; the longest pause (0.7s) sits right before the relief payoff; features are said about 4 semitones lower and calmer; the tagline is low and slow. Mark every script with:
+Measured on her Chef Preserve video (first sale from a video ad on Trybe): the hook starts high and drops about 10 semitones into a quiet admission; the longest pause (0.7s) sits right before the relief payoff; features are said about 4 semitones lower and calmer; the tagline is low and slow. Mark every script with:
 - **[UP]** disbelief or challenge ("If you think a regular bag...")
 - **[DOWN]** confiding drop ("...I thought so too.")
 - **[PAUSE]** before the payoff or relief line
@@ -104,7 +104,10 @@ Measured on her first sale: the hook starts high and drops about 10 semitones in
 
 ### Lessons from her own numbers
 
-First sale (Chef Preserve, top of funnel, 40s): hook 27.2%, hold 15.5%, 181 clicks, 3.5% click rate, 1 order, 6.5s average watch. Retention: 27% at 0:03, 7% at the selling point (0:12), 1% at the CTA (0:36).
+Her track record so far: a static ad the brand ran has earned about $120 in commission (around $2,000 in sales). The Chef Preserve video is her first sale from a video ad on Trybe. A Darwin Security video exists but isn't a commission partnership, so it has no stats.
+
+
+Chef Preserve video (first sale from a video ad on Trybe; top of funnel, 40s): hook 27.2%, hold 15.5%, 181 clicks, 3.5% click rate, 1 order, 6.5s average watch. Retention: 27% at 0:03, 7% at the selling point (0:12), 1% at the CTA (0:36).
 - Prove the hook's promise by second 3 to 5 (a demo beats setup lines).
 - Put the reason to click by 10 to 15 seconds; almost nobody hears a 0:36 CTA.
 - Aim for 20 to 30 seconds.
