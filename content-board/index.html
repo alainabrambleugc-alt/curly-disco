@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude content board</title>
+<meta name="claude:search" content="A pastel content production board for a short-form video creator: inspo board, b-roll library, ideas vault, script bank, a seven-day content calendar and a ready-to-post column, all wired to a glowing yellow Claude button in the middle. Cards move along the pipeline from idea to posted, and the Claude button brainstorms ideas, writes scripts, plans the week and drafts captions. Like a Trello or Notion content calendar in soft lilac, pink and butter yellow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8ec,#1d1a1f);--ink:light-dark(#4b3442,#f4ece6);--dim:light-dark(#8a7581,#b9a9b2);
+--paper:light-dark(#fffdf6,#28242b);--slot:light-dark(#f4f0e3,#221f25);--line:light-dark(#e6dfcc,#3a3540);
+--lilac:light-dark(#e8d8f0,#3a2f45);--pink:light-dark(#f5cfd7,#4a2c37);--butter:light-dark(#efe88c,#4a4521);
+--note:light-dark(#fffefb,#302b33);--badge:light-dark(#f6e58a,#6b5f1c);--badgeline:light-dark(#d8c357,#a8963a);
+--orb:#f6e46a;--orbink:#5a4a1a;--wire:light-dark(#d9c766,#8f8238)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #b78ad0;outline-offset:2px}
+h1,h2,.q{font-family:Quicksand,Nunito,system-ui,sans-serif}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px max(3vw,16px) 6px;max-width:1400px;margin:0 auto}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.05;font-weight:700;margin:0}
+header .me{font:600 15px Quicksand,sans-serif;color:var(--dim);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#sync{font-size:13px}
+main{position:relative;max-width:1400px;margin:0 auto;padding:12px max(3vw,16px) 40px;display:grid;gap:16px;
+ grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);grid-template-areas:"inspo cal scripts" "inspo cal ideas" "broll hub ideas" "broll hub ready"}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#wires path{fill:none;stroke:var(--wire);stroke-width:1.5}
+section{position:relative;z-index:1;border-radius:18px;padding:12px 12px 10px;display:flex;flex-direction:column;min-height:180px}
+section[data-c=inspo]{grid-area:inspo;background:var(--lilac)}
+section[data-c=broll]{grid-area:broll;background:var(--pink)}
+section[data-c=scripts]{grid-area:scripts;background:var(--butter)}
+section[data-c=ideas]{grid-area:ideas;background:var(--lilac)}
+section[data-c=ready]{grid-area:ready;background:var(--pink)}
+section.cal{grid-area:cal;background:var(--paper);border:1px solid var(--line)}
+section.drop{box-shadow:0 0 0 3px var(--badgeline) inset}
+.hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+h2{font-size:16px;font-weight:700;margin:0;flex:1}
+.bd{font:700 13px Quicksand,sans-serif;background:var(--badge);border:1px solid var(--badgeline);border-radius:99px;padding:0 9px;min-width:28px;text-align:center}
+.add{border:0;background:transparent;border-radius:10px;min-width:36px;height:36px;font-size:22px;line-height:1;cursor:pointer;color:var(--ink)}
+.add:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;max-height:290px;padding:2px;flex:1}
+.card{background:var(--note);border-radius:12px;padding:8px 10px;cursor:pointer;border:1px solid transparent;text-align:left;width:100%;display:block;box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent)}
+.card:hover{border-color:var(--badgeline)}
+.card b{display:block;font-weight:700;font-size:14.5px;line-height:1.3}
+.card span{display:block;font-size:13px;color:var(--dim);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card i{font-style:normal;font:700 12px Quicksand,sans-serif;background:color-mix(in srgb,var(--ink) 8%,transparent);border-radius:99px;padding:1px 8px;display:inline-block;margin-top:4px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:top}
+.card.dragging{opacity:.4}
+.empty{font-size:14px;color:var(--dim);padding:6px 4px}
+.more{font-size:13.5px;margin-top:6px;color:var(--dim)}
+.more a{color:inherit}
+/* calendar */
+.wk{display:flex;gap:4px;align-items:center}
+.wk button{border:1px solid var(--line);background:var(--paper);border-radius:10px;height:34px;min-width:34px;cursor:pointer;font-weight:700}
+.days{display:grid;grid-template-columns:repeat(7,minmax(78px,1fr));gap:6px;overflow-x:auto;flex:1;padding-bottom:4px;scroll-snap-type:x proximity}
+.day{background:var(--slot);border-radius:12px;padding:5px;display:flex;flex-direction:column;gap:6px;min-height:300px;scroll-snap-align:start}
+.day.today{box-shadow:0 0 0 2px var(--badgeline) inset}
+.day.drop{background:color-mix(in srgb,var(--orb) 30%,var(--slot))}
+.day h3{margin:0;text-align:center;font:600 13px Quicksand,sans-serif;color:var(--dim)}
+.day .card{padding:6px 7px}.day .card b{font-size:13px}
+/* hub */
+.hub{grid-area:hub;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:170px}
+#orb{width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 40% 35%,#fff7b8,var(--orb) 60%,#e8cf3c);color:var(--orbink);
+ font:700 17px Quicksand,sans-serif;box-shadow:0 0 0 10px color-mix(in srgb,var(--orb) 35%,transparent),0 0 40px 14px color-mix(in srgb,var(--orb) 45%,transparent)}
+#orb.busy{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 16px color-mix(in srgb,var(--orb) 25%,transparent),0 0 60px 22px color-mix(in srgb,var(--orb) 55%,transparent)}}
+@media (prefers-reduced-motion:reduce){#orb.busy{animation:none}}
+.hub p{margin:0;font-size:14px;color:var(--dim);text-align:center;max-width:34ch}
+.stat{font:600 14px Quicksand,sans-serif;color:var(--dim)}
+.stat b{color:var(--ink)}
+/* dialogs */
+dialog{border:0;border-radius:20px;padding:0;background:var(--paper);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 32px);box-shadow:0 20px 60px rgba(40,20,40,.3)}
+dialog::backdrop{background:rgba(60,40,55,.35)}
+.dl{padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.dl h2{font-size:20px}
+label{font:600 13.5px Quicksand,sans-serif;color:var(--dim);display:block;margin-bottom:3px}
+input,textarea,select{width:100%;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px}
+textarea{min-height:150px;resize:vertical;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;min-height:44px;padding:0 16px;font:700 15px Quicksand,sans-serif;cursor:pointer;background:var(--butter);color:var(--ink)}
+.btn.soft{background:var(--lilac)}
+.btn.pink{background:var(--pink)}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:wait}
+.sp{flex:1}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.team button{text-align:left;border:0;border-radius:14px;padding:12px;cursor:pointer;min-height:44px}
+.team button b{display:block;font:700 15px Quicksand,sans-serif}
+.team button span{font-size:13.5px;color:var(--dim)}
+#out{white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:12px;font-size:15px;max-height:280px;overflow:auto}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 12px 10px 16px;display:none;gap:12px;align-items:center;z-index:50;max-width:calc(100vw - 24px);font-weight:600}
+#toast.on{display:flex}
+#toast button{background:var(--orb);color:var(--orbink);border:0;border-radius:10px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}
+.note{font-size:13px;color:var(--dim)}
+@media(max-width:899px){
+ main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"cal cal" "hub hub" "inspo ideas" "scripts broll" "ready ready"}
+ #wires{display:none}
+ .list{max-height:240px}
+}
+@media(max-width:520px){
+ main{grid-template-columns:minmax(0,1fr);grid-template-areas:"cal" "hub" "scripts" "ideas" "inspo" "broll" "ready"}
+ .two{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>my claude content team, on the homestead.</h1>
+ <div class="me"><span>alaina</span><span id="sync">loading your board…</span></div>
+</header>
+
+<main id="board">
+ <svg id="wires" aria-hidden="true"></svg>
+ <section data-c="inspo"><div class="hd"><h2>inspo board</h2><span class="bd" id="n-inspo">0</span><button class="add" data-add="inspo" aria-label="Add to inspo board">+</button></div><div class="list" id="l-inspo"></div></section>
+ <section class="cal" data-c="cal"><div class="hd"><h2 id="wklabel">content calendar</h2><span class="bd" id="n-cal">0</span><div class="wk"><button id="prev" aria-label="Previous week">‹</button><button id="today">today</button><button id="next" aria-label="Next week">›</button></div></div><div class="days" id="days"></div></section>
+ <section data-c="scripts"><div class="hd"><h2>script bank</h2><span class="bd" id="n-scripts">0</span><button class="add" data-add="scripts" aria-label="Add to script bank">+</button></div><div class="list" id="l-scripts"></div></section>
+ <section data-c="ideas"><div class="hd"><h2>ideas vault</h2><span class="bd" id="n-ideas">0</span><button class="add" data-add="ideas" aria-label="Add to ideas vault">+</button></div><div class="list" id="l-ideas"></div></section>
+ <section data-c="broll"><div class="hd"><h2>b-roll library</h2><span class="bd" id="n-broll">0</span><button class="add" data-add="broll" aria-label="Add to b-roll library">+</button></div><div class="list" id="l-broll"></div>
+  <p class="more"><a href="https://claude.ai/artifact/9dFoUkHrWokpjEAarjUi9z">open the full b-roll library 2026</a></p></section>
+ <div class="hub"><button id="orb" aria-label="Open your Claude team">claude</button><p>tap claude to brainstorm, write scripts, plan the week or caption what's ready.</p><div class="stat">posted so far: <b id="n-posted">0</b></div></div>
+ <section data-c="ready"><div class="hd"><h2>ready to post</h2><span class="bd" id="n-ready">0</span><button class="add" data-add="ready" aria-label="Add to ready to post">+</button></div><div class="list" id="l-ready"></div></section>
+</main>
+
+<dialog id="ed"><form class="dl" id="edf" method="dialog">
+ <h2 id="edh">card</h2>
+ <div><label for="e-t">title</label><input id="e-t" autocomplete="off" required></div>
+ <div><label for="e-n">notes, script or link</label><textarea id="e-n"></textarea></div>
+ <div class="two">
+  <div><label for="e-c">where it lives</label><select id="e-c"></select></div>
+  <div><label for="e-d">calendar day</label><input id="e-d" type="date"></div>
+ </div>
+ <div><label for="e-g">tag</label><input id="e-g" autocomplete="off" placeholder="e.g. vlogmas, brand deal, homestead"></div>
+ <div class="row"><button type="button" class="btn soft" id="e-ai">claude, script this</button><button type="button" class="btn ghost" id="e-copy">copy notes</button><span class="sp"></span><button type="button" class="btn pink" id="e-del">delete</button></div>
+ <div class="row"><span class="sp"></span><button type="button" class="btn ghost" id="e-x">cancel</button><button class="btn" id="e-ok">save</button></div>
+</form></dialog>
+
+<dialog id="hubd"><div class="dl">
+ <h2>your claude team</h2>
+ <div class="team">
+  <button class="t" data-job="brainstorm" style="background:var(--lilac)"><b>pull inspo</b><span>5 fresh ideas for the ideas vault, built from your inspo board</span></button>
+  <button class="t" data-job="script" style="background:var(--butter)"><b>write my scripts</b><span>turns your top 3 ideas into ready-to-film scripts</span></button>
+  <button class="t" data-job="plan" style="background:var(--slot)"><b>plan my week</b><span>drops script bank cards onto this week's open days</span></button>
+  <button class="t" data-job="caption" style="background:var(--pink)"><b>caption what's ready</b><span>writes captions for ready-to-post cards that don't have one</span></button>
+  <button class="t" data-job="sort" style="background:var(--pink)"><b>sort my b-roll</b><span>tags every b-roll clip by scene so you can find it fast</span></button>
+ </div>
+ <div><label for="ask">or ask your team anything</label><textarea id="ask" style="min-height:80px" placeholder="e.g. which of my ideas would work best as a talking-head for women over 40?"></textarea></div>
+ <div class="row"><span id="hubmsg" class="note sp"></span><button class="btn ghost" id="hubx">close</button><button class="btn" id="askgo">ask</button></div>
+ <div id="out" hidden></div>
+</div></dialog>
+
+<div id="toast" role="status" aria-live="polite"><span id="tmsg"></span><button id="tundo" hidden>undo</button></div>
+
+<script>
+{
+const COLS=[['inspo','inspo board'],['ideas','ideas vault'],['scripts','script bank'],['cal','content calendar'],['ready','ready to post'],['broll','b-roll library'],['posted','posted']];
+const NEXT={inspo:'ideas',ideas:'scripts',scripts:'cal',cal:'ready',ready:'posted'};
+const ME=`Alaina Bramble is a UGC creator living off-grid in Hawai'i (an off-grid homesteader). Niches: lifestyle, travel and tech. She makes authentic, relatable short-form videos (real-life storytelling, tutorials, product demos, talking-head) for TikTok, Instagram and Facebook. She is a mom over 40; her audience is Gen X women who buy from content that doesn't feel like an ad. Background in journalism, public speaking, marketing psychology and corporate sales. Voice: warm, honest, lowercase-friendly, a little funny, never hype. Never invent facts about her (kids, pets, clients, numbers, gear); if a fact is needed, leave a blank like ___.`;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+
+let cards={};          // id -> {t,n,col,day,tag,ord}
+let db=null, local=false, week=0, editing=null, undo=null, sample=null;
+
+/* ---------- storage ---------- */
+const LKEY='claudeContentBoard.v1';
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(cards))}catch(e){}}
+async function put(id,c){
+  cards[id]=c; render();
+  if(db){try{await db.doc('cards/'+id).set(c)}catch(e){toast('could not save that change. check your connection.')}}
+  else saveLocal();
+}
+async function drop(id){
+  delete cards[id]; render();
+  if(db){try{await db.doc('cards/'+id).delete()}catch(e){toast('could not delete that card.')}}
+  else saveLocal();
+}
+
+/* ---------- week ---------- */
+function monday(off){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);return d}
+function weekDays(off){const m=monday(off);return Array.from({length:7},(_,i)=>{const d=new Date(m);d.setDate(m.getDate()+i);return d})}
+
+/* ---------- render ---------- */
+const cardHTML=(id,c)=>`<button class="card" draggable="true" data-id="${esc(id)}"><b>${esc(c.t||'untitled')}</b>${c.n?`<span>${esc(c.n)}</span>`:''}${c.tag?`<i>${esc(c.tag)}</i>`:''}</button>`;
+const sorted=col=>Object.entries(cards).filter(([,c])=>c.col===col).sort((a,b)=>(b[1].ord||0)-(a[1].ord||0));
+const EMPTY={inspo:'save hooks, sounds and reels you love here.',ideas:'ideas land here. tap claude → pull inspo.',scripts:'scripts land here. tap claude → write my scripts.',broll:'log clips you have on hand.',ready:'filmed and edited? drop it here.'};
+function render(){
+  for(const col of ['inspo','ideas','scripts','broll','ready']){
+    const rows=sorted(col);
+    $('#l-'+col).innerHTML=rows.length?rows.map(([id,c])=>cardHTML(id,c)).join(''):`<div class="empty">${EMPTY[col]}</div>`;
+    $('#n-'+col).textContent=rows.length;
+  }
+  const days=weekDays(week), today=ymd(new Date());
+  const cal=sorted('cal');
+  $('#days').innerHTML=days.map(d=>{const k=ymd(d);const list=cal.filter(([,c])=>c.day===k);
+    return `<div class="day${k===today?' today':''}" data-day="${k}"><h3>${d.toLocaleDateString(undefined,{weekday:'short'}).toLowerCase()} ${d.getDate()}</h3>${list.map(([id,c])=>cardHTML(id,c)).join('')}</div>`}).join('');
+  const inWeek=cal.filter(([,c])=>days.some(d=>ymd(d)===c.day)).length;
+  $('#n-cal').textContent=inWeek;
+  const unsched=cal.length-inWeek;
+  $('#wklabel').textContent=week===0?'content calendar':`week of ${days[0].toLocaleDateString(undefined,{month:'short',day:'numeric'}).toLowerCase()}`;
+  $('#n-posted').textContent=sorted('posted').length;
+  wires();
+}
+
+/* ---------- wires from claude to each panel ---------- */
+function wires(){
+  const svg=$('#wires'), main=$('#board'), orb=$('#orb');
+  if(getComputedStyle(svg).display==='none'){svg.innerHTML='';return}
+  const mb=main.getBoundingClientRect(), ob=orb.getBoundingClientRect();
+  const ox=ob.left+ob.width/2-mb.left, oy=ob.top+ob.height/2-mb.top;
+  svg.setAttribute('viewBox',`0 0 ${mb.width} ${mb.height}`);
+  const d=[...main.querySelectorAll('section')].map(s=>{const r=s.getBoundingClientRect();
+    const cx=r.left+r.width/2-mb.left, cy=r.top+r.height/2-mb.top;
+    if(s.dataset.c==='cal'){const y=r.bottom-mb.top;return `M${ox} ${oy}V${y}`}
+    const ex=cx<ox?r.right-mb.left:r.left-mb.left;
+    return `M${ox} ${oy}H${(ox+ex)/2}V${cy}H${ex}`}).join(' ');
+  svg.innerHTML=`<path d="${d}"/>`;
+}
+const ro=new ResizeObserver(wires); ro.observe($('#board'));
+
+/* ---------- toast + undo ---------- */
+let tt;
+function toast(msg,u){$('#tmsg').textContent=msg;$('#tundo').hidden=!u;undo=u||null;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),u?6000:3200)}
+$('#tundo').addEventListener('click',()=>{if(undo){undo();undo=null}$('#toast').classList.remove('on')});
+
+/* ---------- editor ---------- */
+$('#e-c').innerHTML=COLS.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+function openEd(id,col){
+  editing=id||null;
+  const c=id?cards[id]:{t:'',n:'',col,day:col==='cal'?ymd(new Date()):'',tag:''};
+  $('#edh').textContent=id?'edit card':'new card';
+  $('#e-t').value=c.t||'';$('#e-n').value=c.n||'';$('#e-c').value=c.col;$('#e-d').value=c.day||'';$('#e-g').value=c.tag||'';
+  $('#e-del').hidden=!id;
+  $('#e-ai').hidden=!sample;
+  $('#ed').showModal();$('#e-t').focus();
+}
+$('#e-c').addEventListener('change',()=>{if($('#e-c').value==='cal'&&!$('#e-d').value)$('#e-d').value=ymd(new Date())});
+$('#e-d').addEventListener('change',()=>{if($('#e-d').value)$('#e-c').value='cal'});
+$('#edf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const t=$('#e-t').value.trim(); if(!t){$('#e-t').focus();return}
+  const col=$('#e-c').value, day=col==='cal'?($('#e-d').value||ymd(new Date())):($('#e-d').value||'');
+  const old=editing?cards[editing]:null;
+  const c={t,n:$('#e-n').value,col,day,tag:$('#e-g').value.trim(),ord:old&&old.col===col?old.ord:Date.now()};
+  put(editing||uid(),c);$('#ed').close();
+});
+$('#e-x').addEventListener('click',()=>$('#ed').close());
+$('#e-del').addEventListener('click',()=>{const id=editing,c=cards[id];$('#ed').close();drop(id);toast('card deleted',()=>put(id,c))});
+$('#e-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#e-n').value);toast('copied')}catch(e){$('#e-n').select();toast('select and copy the text')}});
+$('#e-ai').addEventListener('click',async()=>{
+  const b=$('#e-ai'); b.disabled=true; b.textContent='writing…';
+  try{
+    const r=await sample(`${ME}\n\nWrite a ready-to-film short-form video script for this idea.\nIdea: ${$('#e-t').value}\nNotes: ${$('#e-n').value||'(none)'}\n\nFormat as plain text:\nHOOK (on-screen text + first spoken line, under 12 words)\nBEATS (3 to 5 short spoken lines, each with what to film in brackets)\nCTA (one line)\nCAPTION (2 to 3 short lines, then 3 to 5 hashtags)\nKeep it 20 to 40 seconds spoken.`,{modelTier:'default',onText:({text})=>{$('#e-n').value=text}});
+    $('#e-n').value=r.text; if($('#e-c').value==='ideas'||$('#e-c').value==='inspo')$('#e-c').value='scripts';
+  }catch(e){toast(e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':'claude could not answer that one.')}
+  b.disabled=false; b.textContent='claude, script this';
+});
+
+/* ---------- clicks, drag and drop ---------- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]'); if(a){openEd(null,a.dataset.add);return}
+  const c=e.target.closest('.card'); if(c){openEd(c.dataset.id);return}
+});
+$('#prev').addEventListener('click',()=>{week--;render()});
+$('#next').addEventListener('click',()=>{week++;render()});
+$('#today').addEventListener('click',()=>{week=0;render()});
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragId=c.dataset.id;c.classList.add('dragging');e.dataTransfer.setData('text/plain',dragId);e.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.dragging,.drop').forEach(x=>x.classList.remove('dragging','drop'))});
+const target=e=>e.target.closest('.day')||e.target.closest('section');
+document.addEventListener('dragover',e=>{if(!dragId)return;const t=target(e);if(!t)return;e.preventDefault();document.querySelectorAll('.drop').forEach(x=>x!==t&&x.classList.remove('drop'));t.classList.add('drop')});
+document.addEventListener('drop',e=>{
+  if(!dragId)return;const t=target(e);if(!t)return;e.preventDefault();
+  const id=dragId, old={...cards[id]}; let c={...old,ord:Date.now()};
+  if(t.classList.contains('day')){c.col='cal';c.day=t.dataset.day}
+  else if(t.dataset.c==='cal'){c.col='cal';c.day=c.day||ymd(new Date())}
+  else {c.col=t.dataset.c}
+  if(c.col===old.col&&c.day===old.day)return;
+  put(id,c); toast(`moved to ${c.col==='cal'?'the calendar':COLS.find(x=>x[0]===c.col)[1]}`,()=>put(id,old));
+});
+
+/* ---------- claude team ---------- */
+$('#orb').addEventListener('click',()=>{
+  $('#hubmsg').textContent=sample?'':'claude is not available in this view.';
+  document.querySelectorAll('#hubd .t,#askgo').forEach(b=>b.disabled=!sample);
+  $('#hubd').showModal();
+});
+$('#hubx').addEventListener('click',()=>$('#hubd').close());
+const brief=col=>sorted(col).slice(0,25).map(([id,c])=>({id,title:c.t,notes:(c.n||'').slice(0,400),tag:c.tag||''}));
+function busy(on,msg){$('#orb').classList.toggle('busy',on);document.querySelectorAll('#hubd button.t,#askgo').forEach(b=>b.disabled=on);$('#hubmsg').textContent=msg||''}
+const JOBS={
+  async brainstorm(){
+    const list=await sample.json(`${ME}\n\nHer inspo board (things she saved): ${JSON.stringify(brief('inspo'))}\nIdeas she already has: ${JSON.stringify(brief('ideas').map(x=>x.title))}\n\nGive 5 NEW short-form video ideas she could film at home this week, in her niches and voice, that don't repeat her existing ideas. Return JSON: [{"title":"the hook, as she'd say it, under 14 words","notes":"one line on the format and what to film","tag":"one or two words"}]`,{modelTier:'default'});
+    let n=0;for(const x of (Array.isArray(list)?list:[]).slice(0,5)){if(!x||!x.title)continue;await put(uid(),{t:String(x.title),n:String(x.notes||''),col:'ideas',day:'',tag:String(x.tag||''),ord:Date.now()+n});n++}
+    return `${n} new ideas are in your ideas vault.`;
+  },
+  async script(){
+    const ideas=brief('ideas').slice(0,3); if(!ideas.length)return 'your ideas vault is empty. add an idea or tap pull inspo first.';
+    const out=await sample.json(`${ME}\n\nTurn each idea into a ready-to-film script (20 to 40 seconds spoken). Ideas: ${JSON.stringify(ideas)}\nReturn JSON: [{"id":"same id","title":"short title","script":"HOOK (on-screen text + first line)\\nBEATS (3 to 5 lines, each with what to film in brackets)\\nCTA\\nCAPTION (2 to 3 lines + 3 to 5 hashtags)"}]`,{modelTier:'default'});
+    let n=0;for(const x of (Array.isArray(out)?out:[])){const c=cards[x&&x.id];if(!c||c.col!=='ideas')continue;await put(x.id,{...c,t:String(x.title||c.t),n:String(x.script||c.n),col:'scripts',ord:Date.now()+n});n++}
+    return `${n} scripts moved into your script bank.`;
+  },
+  async plan(){
+    const days=weekDays(week).filter(d=>ymd(d)>=ymd(new Date())).map(ymd); if(!days.length)return 'this week is over. tap › to plan next week.';
+    const taken=sorted('cal').filter(([,c])=>days.includes(c.day)).map(([,c])=>({day:c.day,title:c.t}));
+    const scripts=brief('scripts'); if(!scripts.length)return 'your script bank is empty, so there is nothing to schedule yet.';
+    const out=await sample.json(`${ME}\n\nPlan her posting week. Open days: ${JSON.stringify(days)}. Already scheduled: ${JSON.stringify(taken)}. Scripts ready to schedule: ${JSON.stringify(scripts.map(s=>({id:s.id,title:s.title,tag:s.tag})))}.\nPut at most one new post on each open day without one, mixing topics so the same tag isn't two days running. Return JSON: [{"id":"script id","day":"YYYY-MM-DD"}]`,{modelTier:'default'});
+    let n=0;for(const x of (Array.isArray(out)?out:[])){const c=cards[x&&x.id];if(!c||c.col!=='scripts'||!days.includes(x.day))continue;await put(x.id,{...c,col:'cal',day:x.day,ord:Date.now()});n++}
+    return `${n} posts are on your calendar.`;
+  },
+  async caption(){
+    const need=brief('ready').filter(x=>!/caption/i.test(x.notes)); if(!need.length)return 'everything ready to post already has a caption.';
+    const out=await sample.json(`${ME}\n\nWrite an Instagram/TikTok caption for each post: a first line that hooks, 1 to 2 short lines, a soft call to comment or follow, then 3 to 5 hashtags. Posts: ${JSON.stringify(need)}\nReturn JSON: [{"id":"same id","caption":"..."}]`,{modelTier:'default'});
+    let n=0;for(const x of (Array.isArray(out)?out:[])){const c=cards[x&&x.id];if(!c)continue;await put(x.id,{...c,n:(c.n?c.n+'\n\n':'')+'CAPTION\n'+String(x.caption||'')});n++}
+    return `${n} captions written. open a card to copy it.`;
+  },
+  async sort(){
+    const clips=brief('broll'); if(!clips.length)return 'your b-roll library is empty.';
+    const out=await sample.json(`Tag each b-roll clip with ONE scene tag from: kitchen, garden, animals, ocean, road trip, tech setup, hands, morning, night, town, other. Clips: ${JSON.stringify(clips.map(c=>({id:c.id,title:c.title,notes:c.notes.slice(0,120)})))}\nReturn JSON: [{"id":"same id","tag":"..."}]`,{modelTier:'quick'});
+    let n=0;for(const x of (Array.isArray(out)?out:[])){const c=cards[x&&x.id];if(!c||c.tag===x.tag)continue;await put(x.id,{...c,tag:String(x.tag||'')});n++}
+    return `${n} clips tagged.`;
+  }
+};
+document.querySelectorAll('#hubd .t').forEach(b=>b.addEventListener('click',async()=>{
+  busy(true,'your team is on it…');
+  let msg;try{msg=await JOBS[b.dataset.job]()}catch(e){msg=e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':e&&e.code==='not_granted'?'claude is not available in this view.':'that did not work. try again.'}
+  busy(false,msg); toast(msg);
+}));
+$('#askgo').addEventListener('click',async()=>{
+  const q=$('#ask').value.trim(); if(!q){$('#ask').focus();return}
+  const out=$('#out'); out.hidden=false; out.textContent='';
+  busy(true,'thinking…');
+  const board=Object.fromEntries(['inspo','ideas','scripts','ready','broll'].map(k=>[k,brief(k).map(x=>x.title)]));
+  board.calendar=sorted('cal').map(([,c])=>c.day+': '+c.t);
+  try{const r=await sample(`${ME}\n\nHer content board right now: ${JSON.stringify(board)}\n\nHer question: ${q}\n\nAnswer in her voice-friendly plain text, short and practical.`,{modelTier:'default',cache:false,onText:({text})=>{out.textContent=text}});out.textContent=r.text;busy(false,'')}
+  catch(e){busy(false,e&&e.code==='rate_limited'?'claude needs a breather. try again in a minute.':'claude could not answer that one.')}
+});
+
+/* ---------- export ---------- */
+addEventListener('claude:export',e=>e.detail.setRows('#board',Object.values(cards).map(c=>({'where':(COLS.find(x=>x[0]===c.col)||['',''])[1],'day':c.day||'','title':c.t,'tag':c.tag||'','notes':c.n||''}))));
+
+/* ---------- boot ---------- */
+render();
+const timer=setTimeout(()=>{if(!db)useLocal('saving on this device only')},10000);
+function useLocal(msg){
+  local=true;
+  try{const s=JSON.parse(localStorage.getItem(LKEY)||'{}');if(s&&typeof s==='object')cards=s}catch(e){}
+  $('#sync').textContent=msg; render();
+}
+(async()=>{
+  const c=window.claude;
+  if(!c||!c.use){clearTimeout(timer);useLocal('saving on this device only');return}
+  c.use('sample').then(s=>{sample=s||null}).catch(()=>{});
+  let d=null;try{d=await c.use('db')}catch(e){}
+  if(!d){clearTimeout(timer);useLocal('saving on this device only');return}
+  db=d;
+  db.collection('cards').onSnapshot(snap=>{
+    clearTimeout(timer);
+    const next={};snap.docs.forEach(s=>{const v=s.data();if(v&&v.col)next[s.id]={...v}});
+    cards=next; $('#sync').textContent='saved'; render();
+  },()=>{clearTimeout(timer);$('#sync').textContent='could not load your board. refresh to try again.'});
+})();
+}
+</script>
+</body>
+</html>
