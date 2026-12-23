@@ -9,7 +9,8 @@ One app, two bibles, switched at the top. They share one engine and differ in pe
 | For | Trybe, TikTok Shop, Meta | Alaina's own page |
 | Win | A click today | She comes back |
 | Stages | Top, middle, bottom | Awareness, trust, consideration, investment |
-| Checklist | 18 points | 16 points |
+| The sequence | Specific person + their pain + their dream outcome | Which woman + her feeling + what she wants instead |
+| Checklist | 20 points | 17 points |
 | Tracker collection | `scripts` | `posts` |
 
 ## Files
@@ -23,14 +24,14 @@ Publish all four with `publish_files`. This repo is public: nothing personal goe
 
 ## The script writer
 
-Writes a draft, runs exact checks in code (length, long dashes, banned phrases, numbers that aren't in the brief, product named in a top-of-funnel hook), then the checklist and 10 reviewers in a separate call, then rewrites. Up to 3 rounds, keeps the strongest. Claude is grading Claude, so a pass means ready to test, not proven to sell.
+Won't start until all three parts of the sequence are filled in (the person needs three qualifiers or a full line, the pain needs to be a moment, the dream outcome needs to be said). Writes a draft, runs exact checks in code (length, long dashes, banned phrases, numbers that aren't in the brief, product named in a top-of-funnel hook), then the checklist and 10 reviewers in a separate call, which must also quote the three parts back from the script itself, then rewrites. Up to 3 rounds, keeps the strongest. Claude is grading Claude, so a pass means ready to test, not proven to sell.
 
 ## Database
 
-- `scripts`: `id, date, brand, platform, person, pain, hook, pattern, hookline, funnel, angle, concept, check (0-18), panel (lowest score), showdown, status, notes, script`. Results: `live, hookRate, holdRate, sellPct, ctaPct, avgWatch, clicks, ctr, spend, orders, sales, earned`.
-- `posts`: `id, date, brand (title), platform, person (her thought), funnel (stage), pillar, pattern, format, hookline, check (0-16), panel, showdown, status, notes, script`. Results: `live, views, hookRate, avgWatch, likes, comments, saves, shares, follows, dms`.
-- `briefs`: `id, product, noun, platform, secs, allow (top|any), offer, guar, feats, claims, dead, true`.
-- `people`: `id, brief, product, who, pains[], wish, dream, without, angle, real (me|know|idea)`.
+- `scripts`: `id, date, brand, platform, person, pain, dream, hook, pattern, hookline, funnel, angle, concept, check (0-20), panel (lowest score), showdown, status, notes, script`. Results: `live, hookRate, holdRate, sellPct, ctaPct, avgWatch, clicks, ctr, spend, orders, sales, earned`.
+- `posts`: `id, date, brand (title), platform, person (her feeling), dream (what she wants), funnel (stage), pillar, pattern, format, hookline, check (0-17), panel, showdown, status, notes, script`. Results: `live, views, hookRate, avgWatch, likes, comments, saves, shares, follows, dms`.
+- `briefs`: `id, product, noun, platform, secs, allow (top|any), offer, guar, feats, objs (buyer questions with answers), claims, dead, true`.
+- `people`: `id, brief, product, who, pains[], dream, without, wish, angle, real (me|know|idea)`. `who`, `pains` and `dream` are required: a person without all three is flagged.
 - `vault`: `sarah`, `pillars`, `voice`, `guard`, stories (`kind: "story"`), takes (`kind: "take"`).
 
 Statuses: Idea, Scripted, Panel passed, Ready to film, Filmed, Submitted, Approved, Winner, Rejected (posts use Posted instead of the last few). Rows with status Idea show in the Angle planner.

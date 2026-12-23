@@ -4,7 +4,19 @@ Source: the HiStrips Content Bible (histrips-content-bible.netlify.app), copied 
 
 ---
 
-## 1. One person, one pain
+## 1. Person, pain, dream outcome
+
+**The sequence. Every script needs all three, or the whole thing falls apart.**
+
+| Part | What it is | Example |
+|---|---|---|
+| 1. A specific person | One person, never a group. Stack qualifiers: the more specific the better | a new parent who finally got the baby down at 3am |
+| 2. Their pain | A moment you could film, not a mood | you're lying there dreading your own alarm, because one beep means another hour of rocking |
+| 3. Their dream outcome | What they are trying to get to, said out loud | to get up for work without waking the baby you spent two hours settling |
+
+The hook leads with the person plus the pain or the dream outcome. The script carries both. In the source, every person in the bank comes with all of them: who they are, filmable pains, "trying to [dream outcome]", "without [pain]", and the secret wish.
+
+Take one away: no specific person and nobody stops. No pain and there is nothing to recognise. No dream outcome and there is no reason to click.
 
 > "Focus on the customer, not the product. Obsess with the customer."
 
@@ -14,6 +26,8 @@ Source: the HiStrips Content Bible (histrips-content-bible.netlify.app), copied 
 **If you are [SPECIFIC PERSON] + [SPECIFIC PAIN POINT or DREAM OUTCOME]**
 
 Make the person specific with qualifiers: gender, age, job or role, lifestyle, their situation. Each one makes the right viewer think "that's me".
+
+**Don't say "if you're a parent". Say "if you're a new parent who finally got the baby down at 3am and you're lying there dreading your own alarm".**
 
 | Too broad | One person |
 |---|---|
@@ -192,4 +206,4 @@ Never fake scarcity: no invented "only 3 left", no fake countdowns. Keep it hedg
 
 New, not a copy · hook stops the scroll · 3 to 15s hold and are congruent · know the awareness level · doesn't look like an ad, product held back · believable from me · format varied · 2 to 3 benefits / FAQ answers · strong CTA with real urgency + guarantee · compliance language · good light and bright colour · clean sound · sharp image · tight edit, no dead air · labelled with ANGLE and CONCEPT.
 
-The expanded 18-point version Alaina uses is in `.claude/skills/ugc-script-bible/SKILL.md` (Gate 6).
+The expanded 20-point version Alaina uses is in `.claude/skills/ugc-script-bible/SKILL.md` (Gate 6).

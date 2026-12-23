@@ -1,6 +1,6 @@
 ---
 name: ugc-script-bible
-description: MANDATORY for every UGC, shoppable, TikTok Shop, Trybe, Meta ad or short-form sales script Alaina asks for. Runs the Content Bible pipeline (One Person One Pain, 7 hook formats, timed script, pre-upload checklist, 10-reviewer ad panel, ChatGPT showdown) before any script is shown to her. Use whenever she says script, hook, UGC, ad, video idea, concept, brief, or names a product to film.
+description: MANDATORY for every UGC, shoppable, TikTok Shop, Trybe, Meta ad or short-form sales script Alaina asks for. Runs the Content Bible pipeline (the three-part sequence: a specific person + their pain + their dream outcome, then 7 hook formats, timed script, pre-upload checklist, 10-reviewer ad panel, ChatGPT showdown) before any script is shown to her. Use whenever she says script, hook, UGC, ad, video idea, concept, brief, or names a product to film.
 ---
 
 # Alaina's Content Bible: the script pipeline
@@ -28,18 +28,27 @@ You need all of these. Pull them from the brief, the product page or the brand's
 3. The live offer and the guarantee (discount, free gift, money-back days). Real urgency only.
 4. Claims rules (supplements, skincare, devices: "supports / helps", never "cures / treats / fixes").
 5. What is already running for this brand (winners to NOT copy, dead hooks).
+6. The questions buyers silently ask, with the true answer ("Does it need an app? No."). These are the objection killers for the body.
 
-## Gate 1: one person, one pain
+## Gate 1: the sequence (person + pain + dream outcome)
 
-Answer all four before writing a word. Write the answers at the top of the script.
+Every script needs all three parts. If one is missing, stop: the whole thing falls apart. Write all three at the top of the script, then check them again in the finished script.
 
-1. **Who is this for?** One person. Not "moms", not "everyone who sleeps". Add qualifiers until the right viewer thinks "that's me": gender, age, job or role, lifestyle, their exact situation.
-   - Too broad: "If you're a parent." One person: "If you're a new parent who finally got the baby down at 3am and you're lying there dreading your own alarm."
+1. **A specific person.** One person, never a group. Not "moms", not "everyone who sleeps". Stack qualifiers until only the right viewer thinks "that's me": gender, age, job or role, lifestyle, their exact situation. At least three. The more specific the better.
+   - Too broad: "If you're a parent." One person: "If you're a new parent who finally got the baby down at 3am."
+2. **Their pain.** One pain, as a moment you could film, never a mood. "You're lying there dreading your own alarm, because one beep means another hour of rocking" is a shot. "Bad mornings" is not. List 3 to 5 filmable moments of the same pain; the first is the one the video is about. One pain per video (the pain point stack is the only exception).
+3. **Their dream outcome.** What they are trying to get to, said out loud: "get up for work without waking the baby you spent two hours settling". Write it as "trying to [dream outcome] without [the thing in the way]".
+
+What each missing part costs: no specific person and nobody stops; no pain and there is nothing to recognise; no dream outcome and there is no reason to click.
+
+Then go below the surface. Answer these before writing a word:
+
+1. **Who is this for?** (Part 1.)
 2. **What problem does the product solve?** (Still surface level.)
 3. **Why does that problem bother them?** (Better, still not enough.)
-4. **What do they secretly wish would happen?** The thing they would never say out loud, but think on their pillow at night.
+4. **What do they secretly wish would happen?** The thing they would never say out loud, but think on their pillow at night. This is the dream outcome one layer down, and it goes in the script too.
 
-Then list 3 to 5 **filmable pain moments** for that person. A pain is a shot, not a mood: "you turn your alarm off in half a second so it doesn't wake them" is a shot; "bad mornings" is not.
+In the script: the hook names the person and carries the pain or the dream outcome. By about second 10 all three have been said or shown. The close echoes the dream outcome.
 
 Also tag: **awareness level** (unaware, problem aware, solution aware, product aware, most aware), **funnel start** (top, middle, bottom; default top), **ANGLE** (the audience / problem / story world) and **CONCEPT** (the specific way it is filmed).
 
@@ -128,21 +137,23 @@ Every script also delivers:
 1. Genuinely NEW: not a copy of a winner, and different from her own last video.
 2. Hook stops the scroll: strong visual OR strong words.
 3. Seconds 3 to 15 hold them: interesting AND congruent with the hook's promise.
-4. Talking to ONE specific person with qualifiers, about ONE pain (the pain point stack is the only exception).
-5. Got below the surface: the secret wish is in the script.
-6. Level 100 throughout: no line could be said about any product to anyone.
-7. Every feature is attached to an outcome (feature + so + outcome). No naked specs.
-8. Awareness level and funnel stage known; message matches it.
-9. Doesn't look like an ad: product held back 10 to 15s where possible; feels like a friend's post.
-10. Believable coming from Alaina's real life.
-11. Format varied from her recent videos.
-12. 2 to 3 benefits / objection killers woven in.
-13. Strong CTA with real urgency and the guarantee. Never vague, never fake scarcity.
-14. Compliance: supports/helps, never cures/treats; facts match the brand exactly; disclosure where required.
-15. Filming plan: good light, one bright colour, clean audio, sharp image.
-16. Tight edit: every second from 3 to 30 earns its place, no dead air.
-17. Labelled: ANGLE and CONCEPT written for the submission.
-18. Not a dead hook, not a copy of anything already running.
+4. **1 of 3, a specific person:** one person, with at least 3 qualifiers (gender, age, job or role, lifestyle, their situation).
+5. **2 of 3, their pain:** one pain, as a moment you can film, said or shown in the first 10 seconds (the pain point stack is the only exception).
+6. **3 of 3, their dream outcome:** what they are trying to get to, said out loud, and echoed in the close.
+7. Got below the surface: the secret wish is in the script.
+8. Level 100 throughout: no line could be said about any product to anyone.
+9. Every feature is attached to this person's dream outcome or their pain gone (feature + so + outcome). No naked specs.
+10. Awareness level and funnel stage known; message matches it.
+11. Doesn't look like an ad: product held back 10 to 15s where possible; feels like a friend's post.
+12. Believable coming from Alaina's real life.
+13. Format varied from her recent videos.
+14. 2 to 3 benefits / objection killers woven in.
+15. Strong CTA: a reason to click, matched to the funnel stage, with the guarantee where there is one. Never vague, never fake scarcity.
+16. Compliance: supports/helps, never cures/treats; facts match the brand exactly; disclosure where required.
+17. Filming plan: good light, one bright colour, clean audio, sharp image.
+18. Tight edit: every second from 3 to 30 earns its place, no dead air.
+19. Labelled: ANGLE and CONCEPT written for the submission.
+20. Not a dead hook, not a copy of anything already running.
 
 Read your numbers afterwards: a 55% hook rate with 0.1% click-through means the wrong people are watching (rage bait). 28% hook rate with 1.5% click-through is the right people. Don't go viral for the wrong reason.
 
@@ -150,7 +161,7 @@ Read your numbers afterwards: a 55% hook rate with 0.1% click-through means the 
 
 Run the script past all ten, in character, one at a time. Each gives a score out of 10, the exact line that loses points, and the fix. Where a reviewer is named after a marketer, it applies that person's published framework; never write it as if the real person said it.
 
-1. **The one person** (Colin Reich's lens; the customer named in Gate 1): Do I feel seen in the first 3 seconds? Is this my actual life? One person, one pain, a real dream outcome?
+1. **The sequence judge** (Colin Reich's lens; read as the customer named in Gate 1): Find all three parts in the script and quote the exact words: the specific person (count the qualifiers), their pain (a moment you could film?), their dream outcome (said out loud?). A part only counts if a viewer who never saw the brief would hear or see it. If any part is missing, vague or only implied, this score cannot be above 6. Do I feel seen in the first 3 seconds? Is the secret wish in there?
 2. **Value equation** (lens built on Alex Hormozi's published value equation): Is the dream outcome big and vivid? Is the perceived likelihood proven on screen? Is the time delay short and the effort and sacrifice low? Does it hook, retain and reward?
 3. **Hook specialist**: Is the hook a proven pattern pulled from top-performing videos (Gate 4b), done in one of the 7 formats? Specific person + pain, front-loaded? Visual and on-screen text set? Not a dead hook?
 4. **Retention editor**: Seconds 3 to 12 are where viewers leave. Is the hook's promise proven by second 3 to 5? Pacing, cuts, no dead air? Names the exact second people would swipe.
@@ -161,7 +172,7 @@ Run the script past all ten, in character, one at a time. Each gives a score out
 9. **Voice and delivery coach**: Does it sound like Alaina? Delivery marks set (see Gate 5b), energy held from the hook into seconds 3 to 12?
 10. **Brand and compliance lead**: Claims safe, facts exact, brand name spelled right in captions and on screen, no fake scarcity, platform policy and disclosure covered?
 
-**Pass bar: every reviewer scores 9 or 10, and the checklist is 18/18.** If anyone scores 8 or below, rewrite the flagged lines and run the whole panel again. Up to 3 rounds; if it still fails, say which reviewer is unhappy and why when you hand it over.
+**Pass bar: all three parts of the sequence are quoted from the script, every reviewer scores 9 or 10, and the checklist is 20/20.** If anyone scores 8 or below, rewrite the flagged lines and run the whole panel again. Up to 3 rounds; if it still fails, say which reviewer is unhappy and why when you hand it over.
 
 ## Gate 8: the ChatGPT showdown
 
@@ -177,16 +188,17 @@ If Alaina says to skip the showdown for a script, skip it and say so on the scri
 ## What to hand over
 
 In this order, short and scannable:
-1. Gate 1 answers (person, pains, secret wish, awareness, funnel, ANGLE | CONCEPT).
+1. Gate 1 answers: the specific person, their pain, their dream outcome, the secret wish, then awareness, funnel, ANGLE | CONCEPT. Under the script, quote the words that carry each of the three parts.
 2. The timed script with FILM and ON SCREEN notes.
 3. The same person in all 7 hook formats.
 4. 2 to 3 alternative concepts from the same angle.
-5. Checklist result (18/18) and panel scores (all ten, with any fixes made).
+5. Checklist result (20/20) and panel scores (all ten, with any fixes made).
 6. The challenger prompt for ChatGPT, ready to copy (unless she skipped the showdown).
-7. A tracker row: date, brand, product, person, pain, hook format, ANGLE | CONCEPT, funnel, checklist, panel lowest score, showdown result, status "Ready to film". If the claude-artifacts db tools are available, write it with `db_write` to artifact `d8f2736a-194a-4c86-b8a0-4859e1f282e1`, collection `scripts` (fields in `content-bible/README.md`), so it shows in the Tracker tab of the app.
+7. A tracker row: date, brand, product, person, pain, dream outcome, hook format, ANGLE | CONCEPT, funnel, checklist, panel lowest score, showdown result, status "Ready to film". If the claude-artifacts db tools are available, write it with `db_write` to artifact `d8f2736a-194a-4c86-b8a0-4859e1f282e1`, collection `scripts` (fields in `content-bible/README.md`), so it shows in the Tracker tab of the app.
 
 ## Never
 
+- Write, or hand over, a script that is missing one of the three: a specific person, their pain, their dream outcome.
 - Copy a winner, or someone else's video with her face on it.
 - "Different" videos that are the same video with a few words changed.
 - Open with the product and the discount (unless it is a deliberate bottom-of-funnel video).

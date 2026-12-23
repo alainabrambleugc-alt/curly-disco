@@ -214,6 +214,31 @@ body.brand{--pink:#2FD6C3}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--dim);font-size:15px;text-align:center}
 textarea.tall{min-height:150px}
 #runShopOut:not(:empty),#runBrandOut:not(:empty){margin-bottom:16px;scroll-margin-top:180px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.tags span{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:6px 11px;font:700 14px var(--cond);letter-spacing:.05em}
+.bq{font:800 23px/1.14 var(--cond);border-left:4px solid var(--pink);padding:2px 0 2px 14px;margin:16px 0}
+.part{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:11px;padding:12px 14px;margin:8px 0}
+.part b{display:block;font:800 21px/1.05 var(--cond);text-transform:uppercase}
+.part .lab{color:var(--pink)}
+.part p{margin:6px 0 0;font-size:14.8px}
+.part q{display:block;margin-top:7px;font-style:italic;font-size:14.8px;quotes:none;color:#c9f5d9}
+.meter3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+.meter3 div{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:var(--bg);font:700 13.5px/1.15 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.meter3 small{display:block;font:500 12.5px/1.3 var(--sans);letter-spacing:0;text-transform:none;margin-top:3px}
+.meter3 .ok{border-color:rgba(74,222,128,.5);color:var(--ok)}
+.meter3 .mid{border-color:rgba(255,176,84,.5);color:var(--warn)}
+.meter3 .no{border-color:rgba(255,92,92,.45);color:var(--red)}
+.pcard .lab,.hook .lab+.lab{color:var(--pink)}
+.pcard .lab{margin-top:9px}
+.pcard .lab:first-child{margin-top:0}
+.hook .lab:not(:first-child){margin-top:9px}
+.miss{color:var(--red);font-size:14px;margin:0}
+.myth{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0;font-size:15px}
+.myth .acts{display:flex;gap:8px;margin-top:9px}
+.myth p{margin:9px 0 0;font-size:14.5px}
+.phone{position:relative;width:170px;aspect-ratio:9/16;border:2px solid var(--line);border-radius:22px;margin:6px auto 14px;background:var(--bg);overflow:hidden}
+.phone i{position:absolute;background:color-mix(in srgb,var(--pink) 30%,transparent);font:700 10.5px/1.2 var(--cond);font-style:normal;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px}
+.phone b{position:absolute;inset:17% 20% 26% 6%;border:1.5px dashed var(--ok);border-radius:8px;color:var(--ok);font:700 12px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -227,11 +252,22 @@ textarea.tall{min-height:150px}
 <section class="view" id="view-home">
  <div class="kick">Start here</div>
  <h1>Make the scripts <i>only you</i> can make.</h1>
- <p class="lead">The new standard for every shoppable and UGC script. One person, one pain, level 100, every time. Nothing ships until it passes the checklist, the 10-reviewer panel and the ChatGPT showdown.</p>
+ <p class="lead">The standard for every shoppable and UGC script. A specific person, their pain and their dream outcome, at level 100, every time. Nothing ships until it passes the checklist, the 10-reviewer panel and the ChatGPT showdown.</p>
 
  <div class="row" style="margin:0 0 16px"><button class="btn" data-go="writer">Write a script</button><button class="btn ghost" data-go="hooklab">Find a proven hook</button></div>
 
  <div class="big"><small>The whole idea</small><b>Talk to one specific person about what they secretly want.</b><q>“Focus on the customer, not the product. Obsess with the customer.”</q></div>
+
+ <div class="warn"><span class="lab">A toolkit, not a script</span>Nothing in here is meant to be read word for word. Take the idea, then say it your way, in your life. The more it sounds like you, the better it sells.</div>
+
+ <div class="panel">
+  <h2>Every video, three steps</h2>
+  <ol class="steps">
+   <li><div><b>Know who you're talking to.</b> <span class="small">A specific person, their pain, their dream outcome. All three, before a word is written.</span><div style="margin-top:6px"><button class="mini" data-go="person">Person + pain + dream</button></div></div></li>
+   <li><div><b>Build the video.</b> <span class="small">Pick the person and the hook. Get a full script, second by second.</span><div style="margin-top:6px"><button class="mini" data-go="writer">Script writer</button></div></div></li>
+   <li><div><b>Check it and upload.</b> <span class="small">The checklist and the panel before it goes anywhere. Then film the next one.</span><div style="margin-top:6px"><button class="mini" data-go="checklist">Checklist</button></div></div></li>
+  </ol>
+ </div>
 
  <div class="panel">
   <h2>The 10 gates</h2>
@@ -256,6 +292,8 @@ textarea.tall{min-height:150px}
    <li>Don't look like an ad. Hold the product back 10–15 seconds where you can.</li>
    <li>Front-load the month. Ads need about 7 days to get through learning.</li>
    <li>Every video different from your own last one: setting, format, story or person.</li>
+   <li>Film what's believable for YOU. The camera can tell when it's not your real life.</li>
+   <li>In doubt? Run it past the panel, or ask the brand, before it counts.</li>
   </ol>
  </div>
 
@@ -265,68 +303,97 @@ textarea.tall{min-height:150px}
 
 <section class="view" id="view-person">
  <div class="kick">Start</div>
- <h1>One person, <i>one pain.</i></h1>
- <p class="lead">What makes a video work, in the words of Colin Reich: over $340,000 on Trybe and videos in the Trybe Top 100.</p>
+ <h1>Person, pain, <i>dream.</i></h1>
+ <p class="lead">What makes a video work, in the words of Colin Reich: over $340,000 on Trybe and videos in the Trybe Top 100. Everything else in this Bible sits on this page.</p>
+ <div class="big"><small>The whole idea</small><b>Talk to one specific person about what they secretly want.</b><q>“Focus on the customer, not the product. Obsess with the customer.”</q></div>
+ <div class="row" style="margin:0 0 16px"><button class="btn" data-go="writer">Open the script writer</button></div>
 
  <div class="panel">
   <h2><span class="n">01</span>The best hook on Trybe</h2>
   <blockquote>“The best Trybe hook on the planet is: if you are a specific avatar plus a specific pain point or a dream outcome. It is that simple. It is not gimmicky, and it will work forever.”<cite>Colin Reich</cite></blockquote>
   <div class="eq"><span>If you are</span><b>Specific person</b><span>+</span><b>Specific pain point</b><span>or</span><b>Dream outcome</b></div>
-  <p>Make the person specific with qualifiers. Each one makes the right viewer think “that's me”: <b>gender, age, job or role, lifestyle, their situation.</b></p>
+  <p>You make the person specific by adding <b>qualifiers</b>. Each one you add makes the right viewer think “that's me”.</p>
+  <div class="tags"><span>Gender</span><span>Age</span><span>Job or role</span><span>Lifestyle</span><span>Their situation</span></div>
+  <div class="bq">Don't say “if you're a parent”. Say “if you're a new parent who finally got the baby down at 3am and you're lying there dreading your own alarm”.</div>
   <div class="vs"><div class="bad"><span class="lab">Too broad</span>“If you hate your alarm...”<br>“If you want better skin...”<br>“If you need more energy...”</div><div class="good"><span class="lab">One person</span>“If you're the one who gets up at 5am while your partner sleeps till 7...”<br>“If you're a woman in your late 30s who's started zooming in on your own photos...”<br>“If you sit at a desk all day and hit a wall at 3pm...”</div></div>
   <blockquote>“If you hit someone hard enough with a specific call out and a specific pain point, they won't even care about the product.”</blockquote>
   <div class="do"><span class="lab">Why it works: Meta listens</span>The words you say out loud tell Meta who to show the video to. Say “new parent” and it finds new parents. A specific call-out is free targeting.</div>
  </div>
 
  <div class="panel">
-  <h2><span class="n">02</span>Rotate the person, not the hook</h2>
-  <blockquote>“Rotate the avatar that you're targeting. Don't just switch the hooks. There's no scammy, weird hooks that you have to use.”</blockquote>
-  <p>One product, six different people, six different videos. That's how you make 20 videos a month that are all genuinely different.</p>
+  <h2><span class="n">02</span>All three, every script</h2>
+  <p>The hook can lead with the pain or the dream outcome. The script needs both, for one specific person. Every person in the original Bible comes with all three. Leave one out and the whole thing falls apart.</p>
+  <div class="eq"><b>Specific person</b><span>+</span><b>Their pain</b><span>+</span><b>Their dream outcome</b></div>
+  <div id="seqTeach"></div>
+  <h3>Put together</h3>
+  <div class="hook"><span class="lab">1 · Specific person</span>If you're a new parent who finally got the baby down at 3am<span class="lab">2 · Their pain</span>and you're lying there dreading your own alarm, because one beep means another hour of rocking<span class="lab">3 · Their dream outcome</span>and you're trying to get up for work without waking the baby you spent two hours settling<span class="lab">Below the surface · the secret wish</span>You want one morning where the only person awake is you, with a hot coffee.</div>
+  <h3>Take one away and it breaks</h3>
+  <div id="seqBreak"></div>
+  <div class="warn"><span class="lab">The gate</span>The script writer won't start without all three. The panel then has to find all three in the finished script and quote them back to you.</div>
  </div>
 
  <div class="panel">
-  <h2><span class="n">03</span>Get below the surface</h2>
-  <p>Nobody cares that their alarm is loud. They care what it does to their morning, their partner and their mood. Ask these four before every script:</p>
+  <h2><span class="n">03</span>Rotate the person, not the hook</h2>
+  <blockquote>“Rotate the avatar that you're targeting. Don't just switch the hooks. There's no scammy, weird hooks that you have to use.”</blockquote>
+  <p>One product, six different people, six different videos. That is how you make 20 videos a month that are all genuinely different.</p>
+  <div class="row"><button class="btn ghost" data-go="people">Open the people bank</button></div>
+ </div>
+
+ <div class="panel">
+  <h2><span class="n">04</span>Get below the surface</h2>
+  <div class="bq">Nobody cares that their alarm is loud. They care about what it does to their morning, their partner and their mood.</div>
+  <p>Surface level is what the product does. Below the surface is what the problem does to their day, their relationship and how they feel about themselves. Ask these before every script:</p>
   <ol class="steps">
-   <li><b>Who is this for?</b> One person. Not “everyone who sleeps”.</li>
-   <li><b>What problem does the product solve?</b> Still surface level.</li>
-   <li><b>Why does that problem bother them?</b> Better, but not good enough.</li>
-   <li><b>What do they secretly wish would happen?</b> “They're not gonna say it out loud, but in their head, on their pillow at the end of the day, this is what they want.”</li>
+   <li><div><b>Who is this for?</b> One person. Not “everyone who sleeps”.</div></li>
+   <li><div><b>What problem does the product solve?</b> This is still surface level.</div></li>
+   <li><div><b>Why does that problem bother them?</b> Better, but still not good enough.</div></li>
+   <li><div><b>What do they secretly wish would happen?</b> “They're not gonna say it out loud, but in their head, on their pillow at the end of the day, this is what they want.”</div></li>
   </ol>
+  <div class="do"><span class="lab">Worked example: a silent alarm</span><b>Solves:</b> a loud alarm. <b>Bothers them because:</b> it wakes their partner every morning. <b>Secretly:</b> they want to leave the bed without anyone knowing they were gone. No sigh, no guilt, no argument at 5am.</div>
   <div id="surface"></div>
  </div>
 
  <div class="panel">
-  <h2><span class="n">04</span>Level 1 vs level 100</h2>
+  <h2><span class="n">05</span>Level 1 vs level 100</h2>
   <blockquote>“People might click the link before you even announce what the product is if you set them up right with relatable stories and real pain points.”</blockquote>
   <div id="levels"></div>
  </div>
 
  <div class="panel">
-  <h2><span class="n">05</span>Never say a feature on its own</h2>
-  <p>No one cares that it has 90 LEDs or 500mg of sodium. They care what that does for them.</p>
+  <h2><span class="n">06</span>Never say a feature on its own</h2>
+  <p>No one cares that it has 90 LEDs, three alarms or 500mg of sodium. They care what that does for them.</p>
   <div class="eq"><b>Feature</b><span>+ so +</span><b>Dream outcome or pain gone</b></div>
   <blockquote>“Paint the picture for them and attach features of the product to a dream outcome.”</blockquote>
-  <div class="hook">It wakes you with a vibration on your wrist, <b>so</b> your partner sleeps straight through your 5am alarm.</div>
-  <div class="hook">It's the size of an iPhone, <b>so</b> it lives in your gym bag and your suitcase.</div>
-  <div class="hook">It tastes like Sicilian lemon, <b>so</b> you actually finish your water bottle for once.</div>
-  <div class="hook">You take two when you brush your teeth, <b>so</b> no more lying there doing sleep maths at 2am.</div>
+  <div id="feats"></div>
  </div>
 
  <div class="panel">
-  <h2><span class="n">06</span>The body: raise the value</h2>
+  <h2><span class="n">07</span>The 7 hook formats</h2>
+  <p>Every format is the same idea: one specific person and what they feel.</p>
+  <div class="row"><button class="btn ghost" data-go="hooks">See all 7 with examples</button></div>
+ </div>
+
+ <div class="panel">
+  <h2><span class="n">08</span>The body: raise the value</h2>
   <blockquote>“A good body does one thing. It just increases the perceived value of what you're talking about.”</blockquote>
   <ol class="steps">
-   <li><b>Feature + dream outcome.</b> “It only vibrates on your wrist, so your partner sleeps straight through your 5am alarm.”</li>
-   <li><b>Feature + pain gone.</b> “There's zero melatonin, so no more needing two coffees before you can speak.”</li>
-   <li><b>Price anchoring.</b> “It costs about what two clinic sessions do, and then it's yours forever.”</li>
-   <li><b>Show proof.</b> Reviews on screen, your own results, it working in your real life. “The more the merrier.”</li>
-   <li><b>Be authentic.</b> “Look, it won't turn you into a morning person. You still have to get up. It just means you're the only one who does.”</li>
+   <li><div><b>Feature + dream outcome.</b> “It only vibrates on your wrist, so your partner sleeps straight through your 5am alarm.”</div></li>
+   <li><div><b>Feature + pain gone.</b> “There's zero melatonin, so no more needing two coffees before you can speak.”</div></li>
+   <li><div><b>Price anchoring.</b> “It costs about what two clinic sessions do, and then it's yours forever.”</div></li>
+   <li><div><b>Show proof.</b> Reviews on screen, your own results, it working in your real life. “The more the merrier.”</div></li>
+   <li><div><b>Be authentic.</b> “Look, it won't turn you into a morning person. You still have to get up. It just means you're the only one who does.”</div></li>
   </ol>
  </div>
 
  <div class="panel">
-  <h2><span class="n">07</span>Read your numbers</h2>
+  <h2><span class="n">09</span>Get the click</h2>
+  <blockquote>“If you increase your click-through rate on Trybe, you will make so much money.”</blockquote>
+  <div id="click"></div>
+  <div class="row"><button class="btn ghost" data-go="funnel">CTAs for each funnel stage</button></div>
+ </div>
+
+ <div class="panel">
+  <h2><span class="n">10</span>Read your numbers</h2>
   <blockquote>“If you have a 55% hook rate and a 0.1% click-through rate, someone probably just used a car crash hook. You're not attracting the right audience. You're essentially just rage baiting.”</blockquote>
   <div class="bars">
    <div><span>Wrong people · hook</span><i style="width:55%"></i>55%</div>
@@ -334,30 +401,42 @@ textarea.tall{min-height:150px}
    <div><span>Right people · hook</span><i class="g" style="width:28%"></i>28%</div>
    <div><span>Right people · CTR</span><i class="g" style="width:15%"></i>1.5%</div>
   </div>
-  <p class="small">CTR bars drawn at 10× scale. A specific call-out loses viewers on purpose and keeps the ones who buy. Don't go viral for the wrong reason.</p>
+  <p class="small">CTR bars drawn at 10× scale. A big hook rate with no clicks means the wrong people are watching. A specific call-out loses viewers on purpose and keeps the ones who buy. “Don't go viral for the wrong reason.”</p>
  </div>
 
  <div class="panel">
-  <h2><span class="n">08</span>Talk to someone who loves them</h2>
+  <h2><span class="n">11</span>Talk to someone who loves them</h2>
   <blockquote>“You don't have to target the ICP in every single video, especially this time of the year. This is really good for gifting.”</blockquote>
-  <div class="hook">“If your husband's 5am alarm wakes you every single day and he sleeps straight through it, this is his Christmas present.”</div>
-  <div class="hook">“If your wife lies awake next to you every night while you're out in two minutes, get her these.”</div>
+  <p>Switch from the person with the problem to the person who lives with them. The three parts still apply: who they are, what they watch their person go through, and what they want for them.</p>
+  <div id="love"></div>
  </div>
 
  <div class="panel">
-  <h2><span class="n">09</span>Script with AI</h2>
-  <p>Dictate these to ChatGPT or Claude, don't type them. Add the product and the person, and talk.</p>
+  <h2><span class="n">12</span>Using a pain point</h2>
+  <p>A pain point is something that actually happens to them, that you can film.</p>
+  <ol class="steps" id="painRules"></ol>
+ </div>
+
+ <div class="panel">
+  <h2><span class="n">13</span>Script with AI</h2>
+  <p>Dictate these out loud to ChatGPT or Claude, don't type them. Add the product and the person, and talk.</p>
   <div class="hook">“Attach a feature of my product to a dream outcome of my ideal customer.”</div>
   <div class="hook">“Get below the surface level with dream outcomes and deep pain points for my ideal customer.”</div>
   <div class="hook">“Attach features of my product to deep pain points that my ideal customer is struggling with.”</div>
-  <p class="small">Editing: film on your phone, cut the dead space with an app, add overlays and sound effects after. Spend your time on the hook.</p>
+  <p class="small">Editing: film on your phone, cut the dead space with an app, add overlays and sound effects after. Keep it simple and spend your time on the hook.</p>
+ </div>
+
+ <div class="panel">
+  <h2><span class="n">14</span>Watch the videos</h2>
+  <p class="small">The videos these rules come from. Each opens on Instagram. Follow him: @ugcclubceo.</p>
+  <div id="lessons"></div>
  </div>
 </section>
 
 <section class="view" id="view-writer">
  <div class="kick">Make a video</div>
  <h1>Script <i>writer.</i></h1>
- <p class="lead">Paste the brief, pick one person, press one button. It writes the script, runs the 18-point checklist and all 10 reviewers, and rewrites until it passes or three rounds are up.</p>
+ <p class="lead">Paste the brief, then give it a specific person, their pain and their dream outcome. It writes the script, runs the 20-point checklist and all 10 reviewers, and rewrites until it passes or three rounds are up.</p>
 
  <div class="panel">
   <h2>1 · The brief</h2>
@@ -372,18 +451,38 @@ textarea.tall{min-height:150px}
   </div>
   <div><label class="f" for="w_guar">Guarantee</label><input class="t" id="w_guar" ></div>
   <div><label class="f" for="w_feats">Features, one per line, as “feature, so outcome”</label><textarea id="w_feats" class="tall"></textarea></div>
+  <div><label class="f" for="w_objs">Questions buyers silently ask, with the true answer (one per line)</label><textarea id="w_objs" ></textarea></div>
+  <p class="hint">“Does it need an app? No.” Answering two or three on camera tips watchers into buyers.</p>
   <div class="grid2"><div><label class="f" for="w_claims">Claims rules, words to avoid</label><textarea id="w_claims" ></textarea></div><div><label class="f" for="w_dead">Hooks already running (don’t use)</label><textarea id="w_dead" ></textarea></div></div>
  </div>
 
  <div class="panel">
-  <h2>2 · Your one person</h2>
-  <p class="small">One person, one pain. A second point is a second video.</p>
+  <h2>2 · Person + pain + dream</h2>
+  <p class="small">All three, or the script won't start. The more specific the person, the better. A second point is a second video.</p>
+  <div class="meter3" id="seqMeter" role="status"></div>
   <div class="row" style="margin:0 0 6px"><button class="btn ghost" data-go="people">Pick from the people bank</button><button class="btn ghost" id="ppFind">Find 6 people for this product</button></div>
   <div class="status" id="ppStatus" role="status"></div><div id="ppOut"></div>
-  <div><label class="f" for="w_person">If you’re... (with qualifiers)</label><input class="t" id="w_person" ></div>
-  <div><label class="f" for="w_pains">Filmable pain moments, one per line (“you ...”)</label><textarea id="w_pains" ></textarea></div>
-  <div class="grid2"><div><label class="f" for="w_dream">Trying to... (dream outcome)</label><input class="t" id="w_dream" ></div><div><label class="f" for="w_without">Without... (the pain)</label><input class="t" id="w_without" ></div></div>
-  <div><label class="f" for="w_wish">Secretly, they want...</label><input class="t" id="w_wish" ></div>
+
+  <h3>1 · The specific person</h3>
+  <div><label class="f" for="w_person">If you’re... (the full line you’d say)</label><input class="t" id="w_person" ></div>
+  <p class="hint" id="personHint"></p>
+  <details class="acc" id="qualBox"><summary>Qualifiers: stack them until it can only be one person</summary><div>
+   <p class="small">Fill in what applies. Each one makes the right viewer think “that's me”.</p>
+   <div class="grid2" id="qualFields"></div>
+   <div class="row"><button class="btn ghost" id="ppSharpen">Make this person more specific</button></div>
+   <div class="status" id="shStatus" role="status"></div></div></details>
+
+  <h3>2 · Their pain</h3>
+  <div><label class="f" for="w_pains">Moments you could film, one per line, starting with “you”</label><textarea id="w_pains" ></textarea></div>
+  <p class="hint">The first line is the pain this video is about. “You turn your alarm off in half a second so it doesn't wake them” is a shot. “Bad mornings” is not.</p>
+
+  <h3>3 · Their dream outcome</h3>
+  <div class="grid2"><div><label class="f" for="w_dream">Trying to... (what they want to get to)</label><input class="t" id="w_dream" ></div><div><label class="f" for="w_without">Without... (the thing in the way)</label><input class="t" id="w_without" ></div></div>
+  <div><label class="f" for="w_wish">Below the surface: secretly, they want...</label><input class="t" id="w_wish" ></div>
+
+  <h3>How it reads</h3>
+  <div class="hook" id="seqLine"></div>
+
   <div><label class="f" for="w_true">What’s true for you (you own it, how you use it, what happened)</label><textarea id="w_true" ></textarea></div>
   <p class="hint">Only what's really true. If this is empty, the script won't claim you've used it.</p>
  </div>
@@ -436,10 +535,10 @@ textarea.tall{min-height:150px}
   </ol>
  </div>
  <div class="panel">
-  <h2>More formulas</h2>
-  <div class="hook"><span class="lab">Direct callout</span>If you [trait], stop scrolling. “Light sleeper married to a heavy sleeper? Watch this.”</div>
-  <div class="hook"><span class="lab">POV</span>POV: [the painful moment]. “POV: your alarm wakes everyone in the house except you.”</div>
-  <div class="hook"><span class="lab">Contrarian</span>[What everyone believes] is wrong. “Snooze isn't rest. It's a trap.”</div>
+  <h2>Write your own: the formulas</h2>
+  <p class="small">Whichever you use, it still has to name the specific person and their pain or dream outcome.</p>
+  <div id="hookFormulas"></div>
+  <div class="do"><span class="lab">Remember</span>A strong visual OR strong words can both stop the scroll. You don't need a stunt. But whatever your hook promises, seconds 3–15 must deliver on it.</div>
  </div>
  <div class="dont"><span class="lab">Dead on arrival</span><div>✕ “Hey guys” / “You guys have to try this”</div><div>✕ Opening on the product and the discount</div><div>✕ Any hook already all over the brand's ads</div><div>✕ A stunt with a weak middle</div></div>
 </section>
@@ -515,6 +614,33 @@ textarea.tall{min-height:150px}
   <h3>Label every video</h3>
   <div class="hook">ANGLE: Baby | CONCEPT: Dad tiptoeing around at 6am, silent-movie style</div>
  </div>
+ <div class="panel">
+  <h2><span class="n">08</span>How Meta tests your video</h2>
+  <div class="tl" id="msteps"></div>
+  <div class="do"><span class="lab">If your great video got no spend</span>Sometimes the account was overloaded, or there was nobody at that funnel stage that week. It happens to every brand. A video that didn't spend isn't bad. If you think one deserved better, ask the brand for a re-test, then make the next concept.</div>
+ </div>
+
+ <div class="panel">
+  <h2><span class="n">09</span>The whole video has to be right</h2>
+  <p>The hook is only the door. Watch time is what unlocks spend. Every second between 3 and 30 needs a reason to keep watching.</p>
+  <ol class="steps" id="whole"></ol>
+  <div class="warn"><span class="lab">One weak element kills the whole video</span>Perfect hook with bad lighting: dead. Great story with muffled audio: dead. This matters most on top-of-funnel videos, where no brand familiarity is carrying you.</div>
+ </div>
+
+ <div class="panel">
+  <h2><span class="n">10</span>Variations: only when asked</h2>
+  <p>Your job is genuinely different concepts. Variations are for videos that are already proven winners, and only ever of your own video. Making your version of someone else's winner isn't a variation. Meta already has that creative.</p>
+  <h3>When a brand asks: how to vary a winner</h3>
+  <div id="vary"></div>
+  <p class="small">Meta clusters near-identical creatives as one ad. Real variety changes the structure: format, setting, person, pacing.</p>
+ </div>
+
+ <div class="panel">
+  <h2>Myth or fact?</h2>
+  <p class="small">Tap your answer.</p>
+  <div id="myths"></div>
+ </div>
+
  <div class="big"><small>The whole game</small><b>The creators earning the most aren't making the most videos. They're the ones coming up with new concepts.</b></div>
 </section>
 
@@ -524,6 +650,10 @@ textarea.tall{min-height:150px}
  <p class="lead">If everyone films a talking head, every talking head competes with every other one. Changing format is the fastest way to be genuinely different.</p>
  <div class="big"><small>The golden rule</small><b>A really good ad doesn't look like an ad.</b><q>The best say nothing about the product for the first 10–15 seconds.</q></div>
  <div id="formatList"></div>
+ <div class="panel"><h2>Colour maxing</h2>
+  <p>Before anyone reads your caption or hears your first word, they see a colour. Most of the feed is beige, grey and neutral. One strong pop of colour interrupts that before they've decided anything. It's the cheapest way to lift your hook rate.</p>
+  <ol class="steps" id="colour"></ol>
+  <div class="dont"><span class="lab">Don't overdo it</span>One strong colour in the frame. Not five. A bright hoodie in your bedroom looks natural. A coloured studio backdrop looks like an ad. Colour stops the scroll. It doesn't hold anyone: you still need the hook and the story.</div></div>
  <div class="panel"><h2>Play to your strength</h2><p>Great on camera? Yapping. Funny? Skits. Comfortable with strangers? Street interviews are wide open. Just don't do the same one ten times.</p></div>
 </section>
 
@@ -537,7 +667,7 @@ textarea.tall{min-height:150px}
 <section class="view" id="view-bwriter">
  <div class="kick">Make a video</div>
  <h1>Script <i>writer.</i></h1>
- <p class="lead">Start from something true. It writes to one woman about one feeling, runs the 16-point checklist and all 10 reviewers, and rewrites until it passes or three rounds are up.</p>
+ <p class="lead">Start from something true. It writes to one woman about one feeling and what she wants instead, runs the 17-point checklist and all 10 reviewers, and rewrites until it passes or three rounds are up.</p>
  <div class="panel">
   <h2>1 · The spark</h2>
   <div><label class="f" for="b_spark">What happened, what you think, or what you learned. Talk it out.</label><textarea id="b_spark" class="tall"></textarea></div>
@@ -545,9 +675,12 @@ textarea.tall{min-height:150px}
   <p class="hint" id="b_storyText"></p>
  </div>
  <div class="panel">
-  <h2>2 · Her one feeling</h2>
-  <div><label class="f" for="b_moment">The thought she’s having, in her words</label><input class="t" id="b_moment" ></div>
+  <h2>2 · Her, her feeling, what she wants</h2>
+  <p class="small">All three, or it won't start. The woman is your one woman. Give it her feeling and her dream outcome.</p>
+  <div><label class="f" for="b_moment">Her feeling: the thought she’s having, in her words</label><input class="t" id="b_moment" ></div>
   <div class="chips" id="thoughtChips" style="margin-top:10px"></div>
+  <div><label class="f" for="b_want">Her dream outcome: what she wants instead</label><input class="t" id="b_want" ></div>
+  <div class="chips" id="wantChips" style="margin-top:10px"></div>
   <div class="grid2"><div><label class="f" for="b_from">What she believes now</label><input class="t" id="b_from" ></div><div><label class="f" for="b_to">What you want her to see</label><input class="t" id="b_to" ></div></div>
  </div>
  <div class="panel">
@@ -576,9 +709,9 @@ textarea.tall{min-height:150px}
  <p class="lead" id="hlLead"></p>
  <div class="stats" id="hlStats" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
  <div class="panel" id="hlRewriteBox"><h2>Make one yours</h2>
-  <p class="small">Pick a pattern below, then get five versions for one person, with your delivery marks.</p>
+  <p class="small">Pick a pattern below, then get five versions for one specific person, their pain and their dream outcome, with your delivery marks.</p>
   <div class="grid2"><div><label class="f" for="hl_pat">Pattern</label><select id="hl_pat" ></select></div><div><label class="f" for="hl_who">Who it’s for</label><input class="t" id="hl_who" ></div></div>
-  <div><label class="f" for="hl_pain">Their one pain or feeling</label><input class="t" id="hl_pain" ></div>
+  <div class="grid2"><div><label class="f" for="hl_pain">Their pain or feeling</label><input class="t" id="hl_pain" ></div><div><label class="f" for="hl_dream">Their dream outcome</label><input class="t" id="hl_dream" ></div></div>
   <div class="row"><button class="btn" id="hlGo">Rewrite it for this person</button></div>
   <div class="status" id="hlStatus" role="status"></div><div id="hlOut"></div></div>
  <h2 style="margin-top:22px">What the top videos have in common</h2>
@@ -603,6 +736,8 @@ textarea.tall{min-height:150px}
  <div id="fnShopOnly">
   <div class="big"><small>The bottom-of-funnel close</small><b>Real urgency + risk reversal + benefit echo.</b><q>The sale is genuinely live · the guarantee · one line on what they get.</q></div>
   <div class="dont"><span class="lab">Never fake scarcity</span>No invented “only 3 left”, no fake countdowns. Real urgency converts and keeps ad accounts safe.</div>
+  <div class="panel"><h2>When there's an offer</h2><ol class="steps" id="offerRules"></ol>
+   <h3>Hedged and honest</h3><p class="small">Ways to add urgency without lying. Swap in the brand's real guarantee and offer.</p><div id="honestCtas"></div></div>
  </div>
  <div class="panel"><h2>Delivery</h2><p>Match the CTA's energy to the video. A calm video gets a warm close. A mismatched CTA kills the click the video built.</p><p>On your own numbers, only 1% of viewers were still there for a CTA at 0:36. Put the reason to click by 10 to 15 seconds, then say it once more at the end.</p></div>
 </section>
@@ -610,12 +745,17 @@ textarea.tall{min-height:150px}
 <section class="view" id="view-people">
  <div class="kick">Ideas</div>
  <h1>People <i>bank.</i></h1>
- <p class="lead">One product, six people, six videos. Every person here has pains you can film and something they secretly want.</p>
+ <p class="lead">One product, six people, six videos. Every person here needs all three parts: who they are, a pain you can film, and the dream outcome they're trying to reach.</p>
+ <div class="panel"><h2>Using a pain point</h2><ol class="steps" id="painRules2"></ol></div>
  <details class="acc" id="ppAddBox"><summary>Add a person</summary><div><form id="ppForm">
-  <div><label class="f" for="pp_who">If you’re...</label><input class="t" id="pp_who" required></div>
+  <h3>1 · The specific person</h3>
+  <div><label class="f" for="pp_who">If you’re... (stack the qualifiers)</label><input class="t" id="pp_who" required></div>
   <div class="grid2"><div><label class="f" for="pp_product">Product or niche</label><input class="t" id="pp_product" ></div><div><label class="f" for="pp_real">Is this person real to you?</label><select id="pp_real" ></select></div></div>
-  <div><label class="f" for="pp_pains">Filmable pains, one per line</label><textarea id="pp_pains" ></textarea></div>
-  <div class="grid2"><div><label class="f" for="pp_wish">Secretly wants</label><input class="t" id="pp_wish" ></div><div><label class="f" for="pp_dream">Trying to...</label><input class="t" id="pp_dream" ></div></div>
+  <h3>2 · Their pain</h3>
+  <div><label class="f" for="pp_pains">Moments you could film, one per line</label><textarea id="pp_pains" required></textarea></div>
+  <h3>3 · Their dream outcome</h3>
+  <div class="grid2"><div><label class="f" for="pp_dream">Trying to...</label><input class="t" id="pp_dream" required></div><div><label class="f" for="pp_without">Without...</label><input class="t" id="pp_without" ></div></div>
+  <div><label class="f" for="pp_wish">Secretly wants</label><input class="t" id="pp_wish" ></div>
   <div class="row"><button class="btn" type="submit">Save person</button></div></form></div></details>
  <input class="t" id="ppSearch" aria-label="Search people" placeholder="Search people and pains" style="margin:4px 0 12px">
  <div id="ppList"></div>
@@ -624,17 +764,20 @@ textarea.tall{min-height:150px}
 <section class="view" id="view-planner">
  <div class="kick">Make a video</div>
  <h1>Angle <i>planner.</i></h1>
- <p class="lead">Work angle by angle, not video by video. One angle, filmed eight different ways, then the next angle.</p>
- <div class="panel"><div class="grid2"><div><label class="f" for="pl_angle">Angle or theme</label><input class="t" id="pl_angle" ></div><div><label class="f" for="pl_product">Product, or your pillar</label><input class="t" id="pl_product" ></div></div>
-  <div><label class="f" for="pl_who">The one person</label><input class="t" id="pl_who" ></div>
+ <p class="lead">Stop hunting for 40 separate ideas. Work through a handful of angles, one at a time.</p>
+ <div class="stats" id="plStats" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+ <div class="panel"><h2>The pen and paper method</h2><ol class="steps" id="planSteps"></ol></div>
+ <div class="panel"><h2>Build an angle</h2><div class="grid2"><div><label class="f" for="pl_angle">Angle or theme</label><input class="t" id="pl_angle" ></div><div><label class="f" for="pl_product">Product, or your pillar</label><input class="t" id="pl_product" ></div></div>
+  <div><label class="f" for="pl_who">The specific person</label><input class="t" id="pl_who" ></div>
   <div class="row"><button class="btn" id="plGo">Get 8 different concepts</button></div><div class="status" id="plStatus" role="status"></div><div id="plOut"></div></div>
  <h2>Ideas waiting to be written</h2><div id="plIdeas"></div>
+ <h2 style="margin-top:22px">The questions everyone asks</h2><div id="planFaq"></div>
 </section>
 
 <section class="view" id="view-bhome">
  <div class="kick">Start here</div>
  <h1>Make one woman feel <i>less alone.</i></h1>
- <p class="lead">The same theory as your ads: one person, one pain, below the surface. Here the win is that she comes back.</p>
+ <p class="lead">The same theory as your ads: a specific person, her pain, her dream outcome, below the surface. Here the win is that she comes back.</p>
  <div class="row" style="margin:0 0 16px"><button class="btn" data-go="bwriter">Write a video</button><button class="btn ghost" data-go="b-hooklab">Find a proven hook</button></div>
  <div class="big"><small>Point every piece back to this</small><b id="bhBelief"></b></div>
  <div class="panel"><h2>The 10 gates</h2><ol class="steps" id="bgates"></ol></div>
@@ -694,6 +837,19 @@ textarea.tall{min-height:150px}
  <div class="panel"><h2><span class="n">1</span>Copy the challenger prompt</h2><p class="small">Built from what's in the script writer right now.</p><div class="pre" id="chPrompt"></div><div class="row"><button class="btn" id="chCopy">Copy for ChatGPT</button></div></div>
  <div class="panel"><h2><span class="n">2</span>Paste both scripts</h2><div><label class="f" for="s_claude">Claude’s script</label><textarea id="s_claude" class="tall"></textarea></div><div><label class="f" for="s_gpt">ChatGPT’s script</label><textarea id="s_gpt" class="tall"></textarea></div>
   <div class="row"><button class="btn" id="sRun">Judge them blind</button></div><div class="status" id="sStatus" role="status"></div><div id="sOut"></div></div>
+</section>
+
+<section class="view" id="view-ask">
+ <div class="kick">Help</div>
+ <h1>Ask the <i>Bible.</i></h1>
+ <p class="lead">Ask anything about hooks, the funnel, filming or the rules. The answer comes from this Bible, with the chapter it lives in.</p>
+ <div class="panel"><div><label class="f" for="ak_q">Your question</label><textarea id="ak_q" ></textarea></div>
+  <div class="chips" id="akSugg" style="margin-top:10px"></div>
+  <div class="row"><button class="btn" id="akGo">Ask</button></div><div class="status" id="akStatus" role="status"></div><div id="akOut"></div></div>
+ <div class="panel"><h2>Is your text hidden by the app?</h2>
+  <p class="small">The app lays its buttons over your video. Anything in the pink areas gets covered.</p>
+  <div class="phone" aria-hidden="true"><i style="top:0;left:0;right:0;height:13%">Tabs</i><i style="top:38%;right:0;width:17%;height:40%">Like share</i><i style="bottom:0;left:0;right:0;height:22%">Name + caption</i><b>Text goes here</b></div>
+  <ol class="steps" id="safe"></ol></div>
 </section>
 
 <section class="view" id="view-tracker">
