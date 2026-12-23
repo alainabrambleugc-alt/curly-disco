@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Content Bible</title>
-<meta name="claude:search" content="A dark, hot-pink mobile playbook for writing UGC and shoppable video scripts using the one person, one pain method. It has tabs for the method, a script writer, seven hook formats, a pre-upload checklist, a ten-reviewer ad panel, an AI-vs-AI script showdown and a script tracker. Like a creator content bible or a swipe file with a checklist app.">
+<meta name="claude:search" content="A dark mobile playbook and script-writing tool for UGC creators, with a switch between two sides: hot pink for shoppable ads, teal for personal brand. It has a one-button script writer that runs a checklist and ten AI reviewers, a hook lab of real high-view videos, a people bank, a story bank, funnel and CTA lessons, an AI-vs-AI showdown and a results tracker. Like a creator content bible, swipe file and script generator in one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,8 +12,8 @@
 :root{color-scheme:dark;--bg:#0F1115;--panel:#161920;--panel2:#1C1F27;--line:#2A2E38;--text:#FAFAFA;--dim:#9a9aa2;--pink:#FF3492;--warn:#ffb054;--ok:#4ade80;--red:#ff5c5c;
 --cond:'Barlow Condensed','Arial Narrow',sans-serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{scroll-padding-top:120px}
-body{margin:0;background:radial-gradient(circle at 85% -5%,rgba(255,52,146,.07),transparent 45%),var(--bg);color:var(--text);font:16px/1.55 var(--sans);min-height:100vh;padding-bottom:90px;overflow-x:clip}
+html{scroll-padding-top:180px}
+body{margin:0;background:radial-gradient(circle at 85% -5%,color-mix(in srgb,var(--pink) 7%,transparent),transparent 45%),var(--bg);color:var(--text);font:16px/1.55 var(--sans);min-height:100vh;padding-bottom:90px;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px}
 .top{position:sticky;top:0;z-index:30;background:rgba(15,17,21,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -26,14 +26,14 @@ button,input,textarea,select{font:inherit;color:inherit}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:11px 15px 12px;scrollbar-width:none;max-width:680px;margin:0 auto}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap;min-height:40px}
-.tab.key{border-color:rgba(255,52,146,.5);color:var(--pink)}
+.tab.key{border-color:color-mix(in srgb,var(--pink) 50%,transparent);color:var(--pink)}
 .tab.on{background:var(--pink);border-color:var(--pink);color:#0F1115;font-weight:700}
 .wrap{max-width:680px;margin:0 auto;padding:22px 15px 40px}
 .view{display:none}.view.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}}
 .kick{display:flex;gap:8px;align-items:center;font:600 14px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
-.kick span{background:rgba(255,52,146,.16);color:var(--pink);padding:2px 7px;border-radius:5px}
+.kick span{background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pink);padding:2px 7px;border-radius:5px}
 h1{font:800 46px/1 var(--cond);text-transform:uppercase;margin:4px 0 10px;letter-spacing:.005em}
 h1 i{color:var(--pink);font-style:normal}
 .lead{color:var(--dim);font-size:16px;margin:0 0 20px}
@@ -46,7 +46,7 @@ p{margin:0 0 10px}
 .big small{display:block;font:700 13px var(--cond);letter-spacing:.12em;opacity:.7;margin-bottom:6px}
 .big b{font:800 26px/1.08 var(--cond);text-transform:uppercase;display:block}
 .big q{display:block;margin-top:10px;font-size:15px;font-weight:600;quotes:none}
-blockquote{margin:12px 0;padding:12px 14px;border-left:3px solid var(--pink);background:rgba(255,52,146,.07);border-radius:0 10px 10px 0;font-size:15.5px;font-style:italic}
+blockquote{margin:12px 0;padding:12px 14px;border-left:3px solid var(--pink);background:color-mix(in srgb,var(--pink) 7%,transparent);border-radius:0 10px 10px 0;font-size:15.5px;font-style:italic}
 blockquote cite{display:block;font:600 12.5px var(--cond);letter-spacing:.1em;color:var(--dim);font-style:normal;margin-top:5px;text-transform:uppercase}
 .eq{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:12px 0}
 .eq b{background:var(--panel2);border:1px solid var(--pink);color:var(--pink);border-radius:9px;padding:9px 12px;font:700 15px var(--cond);letter-spacing:.06em;text-transform:uppercase}
@@ -59,7 +59,7 @@ blockquote cite{display:block;font:600 12.5px var(--cond);letter-spacing:.1em;co
 .steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
 .steps li{counter-increment:s;display:flex;gap:11px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
 .steps li:first-child{border-top:0}
-.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:7px;background:rgba(255,52,146,.15);color:var(--pink);font:700 15px var(--cond);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:7px;background:color-mix(in srgb,var(--pink) 15%,transparent);color:var(--pink);font:700 15px var(--cond);display:flex;align-items:center;justify-content:center;margin-top:1px}
 .hook{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--pink);border-radius:9px;padding:11px 13px;margin-bottom:8px;font-size:15px}
 .hook .lab{color:var(--pink)}
 .fmt{font:600 14.5px var(--cond);letter-spacing:.04em;color:var(--dim);margin:0 0 6px}
@@ -88,7 +88,7 @@ input.t:focus,textarea:focus,select:focus{border-color:var(--pink)}
 .do div,.dont div{padding:2px 0}
 .funnel div{border-radius:10px;padding:11px 13px;margin-bottom:7px;border:1px solid var(--line);font-size:14.5px}
 .funnel b{display:block;font-weight:700}
-.funnel div:nth-child(1){background:linear-gradient(90deg,rgba(255,52,146,.18),rgba(255,52,146,.05));border-color:rgba(255,52,146,.45)}
+.funnel div:nth-child(1){background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 18%,transparent),color-mix(in srgb,var(--pink) 5%,transparent));border-color:color-mix(in srgb,var(--pink) 45%,transparent)}
 .funnel div:nth-child(1) b{color:var(--pink)}
 .funnel div:nth-child(2){width:90%;margin-left:5%;background:rgba(255,255,255,.03)}
 .funnel div:nth-child(3){width:80%;margin-left:10%;background:rgba(255,255,255,.02)}
@@ -110,7 +110,7 @@ input.t:focus,textarea:focus,select:focus{border-color:var(--pink)}
 .sec .film b,.sec .os b{font:700 12.5px var(--cond);letter-spacing:.1em;color:var(--text);margin-right:5px}
 .sec .os b{color:var(--pink)}
 .out{border:1px solid var(--pink);border-radius:16px;overflow:hidden;margin-top:16px}
-.outh{background:linear-gradient(120deg,var(--pink),#ff5aa8);color:#0F1115;padding:14px 18px}
+.outh{background:linear-gradient(120deg,var(--pink),color-mix(in srgb,var(--pink) 72%,#fff));color:#0F1115;padding:14px 18px}
 .outh small{font:700 13px var(--cond);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
 .outh b{display:block;font-size:19px;line-height:1.2;margin-top:2px}
 .outb{background:var(--panel);padding:4px 18px 14px}
@@ -171,24 +171,65 @@ details.acc>div{padding:0 15px 14px;font-size:14.8px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--pink);color:#0F1115;font-weight:700;padding:9px 16px;border-radius:99px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
 @media(max-width:420px){h1{font-size:40px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.vs{grid-template-columns:minmax(0,1fr)}}
+
+body.brand{--pink:#2FD6C3}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:680px;margin:10px auto 0;padding:0 15px}
+.mode button{background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:10px;min-height:44px;font:700 17px var(--cond);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.mode button.on{background:var(--pink);border-color:var(--pink);color:#0F1115}
+.tab{min-height:44px}.mini{min-height:36px}
+.kick span:empty{display:none}
+.hint{font-size:14px;color:var(--dim);margin:6px 0 0}
+.steprow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.steprow:first-child{border-top:0}
+.steprow i{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--line)}
+.steprow.now{color:var(--text)}.steprow.now i{border-color:var(--pink);background:var(--pink);animation:pulse 1.1s ease-in-out infinite}
+.steprow.done{color:var(--text)}.steprow.done i{border-color:var(--ok);background:var(--ok)}
+@keyframes pulse{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.steprow.now i{animation:none}}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.seg button{background:var(--panel2);border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:8px 14px;min-height:42px;cursor:pointer;font-size:14.5px}
+.seg button.on{color:var(--pink);border-color:var(--pink)}
+.mk{display:inline-block;font:700 12.5px var(--cond);letter-spacing:.06em;padding:1px 6px;border-radius:5px;background:color-mix(in srgb,var(--pink) 18%,transparent);color:var(--pink);margin-right:3px;vertical-align:1px}
+.ask{background:rgba(255,176,84,.16);color:#ffd9a8;border-radius:5px;padding:1px 5px}
+.big2{font:800 34px/1 var(--cond);color:var(--pink)}
+.pat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.pat h2{margin-bottom:4px}
+.pat .nums{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0;font-size:14px;color:var(--dim)}
+.pat .nums b{display:block;font:800 24px/1 var(--cond);color:var(--pink)}
+.src{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.src a{color:var(--pink);flex:none;font-size:14px;align-self:center;padding:8px 0}
+.src small{display:block;color:var(--dim);font-size:13.5px}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.pcard ul{margin:6px 0;padding-left:18px;font-size:15px}
+.pcard li{margin:3px 0}
+.pcard .wish{font-size:14.5px;color:var(--dim)}
+.acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.stg{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;background:var(--panel)}
+.stg dl{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:7px 10px;margin:8px 0 0;font-size:15px}
+.stg dt{font:700 14px/1.6 var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+.stg dd{margin:0}
+.meterrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:14.5px;border-top:1px solid var(--line)}
+.meterrow:first-of-type{border-top:0}
+.meterrow i{display:block;height:12px;border-radius:99px;background:var(--pink);min-width:3px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:18px;color:var(--dim);font-size:15px;text-align:center}
+textarea.tall{min-height:150px}
+#runShopOut:not(:empty),#runBrandOut:not(:empty){margin-bottom:16px;scroll-margin-top:180px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top">
- <div class="topin">
-  <div class="logo">Content Bible<i>.</i><small>Shoppable + UGC scripts</small></div>
-  <div class="prog"><b id="hdrCount">0</b> scripts<br>in tracker</div>
- </div>
+ <div class="topin"><div class="logo">Content Bible<i>.</i><small id="logoSub">Shoppable + UGC scripts</small></div><div class="prog"><b id="hdrCount">0</b> <span id="hdrWord">scripts</span><br>in tracker</div></div>
+ <div class="mode" role="group" aria-label="Which bible"><button id="mShop" data-mode="shop">Shoppable</button><button id="mBrand" data-mode="brand">Personal brand</button></div>
  <nav class="tabs" id="tabs" aria-label="Chapters"></nav>
 </header>
-
 <main class="wrap">
-
-<!-- ================= HOME ================= -->
 <section class="view" id="view-home">
- <div class="kick"><span>01</span>Start here</div>
+ <div class="kick">Start here</div>
  <h1>Make the scripts <i>only you</i> can make.</h1>
  <p class="lead">The new standard for every shoppable and UGC script. One person, one pain, level 100, every time. Nothing ships until it passes the checklist, the 10-reviewer panel and the ChatGPT showdown.</p>
+
+ <div class="row" style="margin:0 0 16px"><button class="btn" data-go="writer">Write a script</button><button class="btn ghost" data-go="hooklab">Find a proven hook</button></div>
 
  <div class="big"><small>The whole idea</small><b>Talk to one specific person about what they secretly want.</b><q>“Focus on the customer, not the product. Obsess with the customer.”</q></div>
 
@@ -222,9 +263,8 @@ details.acc>div{padding:0 15px 14px;font-size:14.8px}
  <p class="small">Method: Colin Reich (UGC Club, @ugcclubceo), as taught in the HiStrips Content Bible, plus that team's rules on how Meta spends money. Generalised here for every brand.</p>
 </section>
 
-<!-- ================= ONE PERSON ================= -->
 <section class="view" id="view-person">
- <div class="kick"><span>02</span>Start</div>
+ <div class="kick">Start</div>
  <h1>One person, <i>one pain.</i></h1>
  <p class="lead">What makes a video work, in the words of Colin Reich: over $340,000 on Trybe and videos in the Trybe Top 100.</p>
 
@@ -314,77 +354,98 @@ details.acc>div{padding:0 15px 14px;font-size:14.8px}
  </div>
 </section>
 
-<!-- ================= WRITER ================= -->
 <section class="view" id="view-writer">
- <div class="kick"><span>03</span>Make a video</div>
+ <div class="kick">Make a video</div>
  <h1>Script <i>writer.</i></h1>
- <p class="lead">Fill the brief once. You get the timed script, the same person in all 7 hook formats, and a Claude-written version you can send straight to the panel.</p>
- <p class="small">Filled with a sample brief from the HiStrips bible. Replace it with yours.</p>
+ <p class="lead">Paste the brief, pick one person, press one button. It writes the script, runs the 18-point checklist and all 10 reviewers, and rewrites until it passes or three rounds are up.</p>
 
  <div class="panel">
   <h2>1 · The brief</h2>
+  <div class="grid2"><div><label class="f" for="w_saved">Saved briefs</label><select id="w_saved" ></select></div><div class="row" style="align-items:end"><button class="btn ghost" id="bfSave">Save this brief</button><button class="btn ghost" id="bfNew">Start blank</button></div></div>
+  <details class="acc" style="margin-top:14px"><summary>Paste the brand's brief and let Claude fill this in</summary><div>
+   <label class="f" for="w_raw">The brief, product page text, or your notes</label><textarea id="w_raw" class="tall"></textarea>
+   <div class="row"><button class="btn" id="bfRead">Read the brief</button></div><div class="status" id="bfStatus" role="status"></div></div></details>
   <div class="grid2">
-   <div><label class="f" for="w_product">Brand + product</label><input class="t" id="w_product"></div>
-   <div><label class="f" for="w_noun">Say it as (“this alarm”)</label><input class="t" id="w_noun"></div>
-   <div><label class="f" for="w_platform">Platform + length</label><input class="t" id="w_platform"></div>
-   <div><label class="f" for="w_offer">Live offer (real only)</label><input class="t" id="w_offer"></div>
+   <div><label class="f" for="w_product">Brand + product</label><input class="t" id="w_product" ></div><div><label class="f" for="w_noun">Say it as (“this alarm”)</label><input class="t" id="w_noun" ></div>
+   <div><label class="f" for="w_platform">Platform</label><input class="t" id="w_platform" ></div><div><label class="f" for="w_secs">Length</label><select id="w_secs" ></select></div>
+   <div><label class="f" for="w_allow">What the brief allows</label><select id="w_allow" ></select></div><div><label class="f" for="w_offer">Live offer (real only)</label><input class="t" id="w_offer" ></div>
   </div>
-  <label class="f" for="w_guar">Guarantee line</label><input class="t" id="w_guar">
-  <label class="f" for="w_feats">Features, one per line, as “feature, so outcome”</label><textarea id="w_feats" style="min-height:110px"></textarea>
+  <div><label class="f" for="w_guar">Guarantee</label><input class="t" id="w_guar" ></div>
+  <div><label class="f" for="w_feats">Features, one per line, as “feature, so outcome”</label><textarea id="w_feats" class="tall"></textarea></div>
+  <div class="grid2"><div><label class="f" for="w_claims">Claims rules, words to avoid</label><textarea id="w_claims" ></textarea></div><div><label class="f" for="w_dead">Hooks already running (don’t use)</label><textarea id="w_dead" ></textarea></div></div>
  </div>
 
  <div class="panel">
   <h2>2 · Your one person</h2>
-  <label class="f" for="w_person">If you're... (with qualifiers)</label><input class="t" id="w_person">
-  <label class="f" for="w_pains">Filmable pain moments, one per line (“you ...”)</label><textarea id="w_pains"></textarea>
-  <div class="grid2">
-   <div><label class="f" for="w_dream">Trying to... (dream outcome)</label><input class="t" id="w_dream"></div>
-   <div><label class="f" for="w_without">Without... (the pain)</label><input class="t" id="w_without"></div>
-  </div>
-  <label class="f" for="w_wish">Secretly, they want...</label><input class="t" id="w_wish">
-  <div class="grid2">
-   <div><label class="f" for="w_anti">Anti hook: if you love...</label><input class="t" id="w_anti"></div>
-   <div><label class="f" for="w_twist">Stay away twist: but because...</label><input class="t" id="w_twist"></div>
-  </div>
-  <label class="f" for="w_love">Someone who loves them (full line)</label><input class="t" id="w_love">
-  <div class="grid2">
-   <div><label class="f" for="w_anchor">Anchor / comparison line</label><input class="t" id="w_anchor"></div>
-   <div><label class="f" for="w_curious">Curiosity line</label><input class="t" id="w_curious"></div>
-  </div>
-  <label class="f" for="w_honest">One honest line</label><input class="t" id="w_honest">
-  <div class="grid2">
-   <div><label class="f" for="w_aware">Awareness</label><select id="w_aware"><option>Unaware</option><option selected>Problem aware</option><option>Solution aware</option><option>Product aware</option><option>Most aware</option></select></div>
-   <div><label class="f" for="w_funnel">Funnel start</label><select id="w_funnel"><option selected>Top</option><option>Middle</option><option>Bottom</option></select></div>
-   <div><label class="f" for="w_angle">Angle</label><input class="t" id="w_angle"></div>
-   <div><label class="f" for="w_concept">Concept (what you film)</label><input class="t" id="w_concept"></div>
-  </div>
+  <p class="small">One person, one pain. A second point is a second video.</p>
+  <div class="row" style="margin:0 0 6px"><button class="btn ghost" data-go="people">Pick from the people bank</button><button class="btn ghost" id="ppFind">Find 6 people for this product</button></div>
+  <div class="status" id="ppStatus" role="status"></div><div id="ppOut"></div>
+  <div><label class="f" for="w_person">If you’re... (with qualifiers)</label><input class="t" id="w_person" ></div>
+  <div><label class="f" for="w_pains">Filmable pain moments, one per line (“you ...”)</label><textarea id="w_pains" ></textarea></div>
+  <div class="grid2"><div><label class="f" for="w_dream">Trying to... (dream outcome)</label><input class="t" id="w_dream" ></div><div><label class="f" for="w_without">Without... (the pain)</label><input class="t" id="w_without" ></div></div>
+  <div><label class="f" for="w_wish">Secretly, they want...</label><input class="t" id="w_wish" ></div>
+  <div><label class="f" for="w_true">What’s true for you (you own it, how you use it, what happened)</label><textarea id="w_true" ></textarea></div>
+  <p class="hint">Only what's really true. If this is empty, the script won't claim you've used it.</p>
  </div>
 
  <div class="panel">
-  <h2>3 · Hook format</h2>
-  <div class="chips" id="fmtChips"></div>
+  <h2>3 · Hook, funnel, close</h2>
+  <label class="f">Hook format</label><div class="chips" id="fmtChips"></div>
+  <div class="grid2">
+   <div><label class="f" for="w_pattern">Proven pattern from the Hook Lab</label><select id="w_pattern" ></select></div><div><label class="f" for="w_trigger">CTA trigger</label><select id="w_trigger" ></select></div>
+   <div><label class="f" for="w_funnel">Funnel stage</label><select id="w_funnel" ></select></div><div><label class="f" for="w_aware">Awareness</label><select id="w_aware" ></select></div>
+   <div><label class="f" for="w_angle">Angle</label><input class="t" id="w_angle" ></div><div><label class="f" for="w_concept">Concept (what you film)</label><input class="t" id="w_concept" ></div>
+  </div>
+  <details class="acc" style="margin-top:14px"><summary>Extra lines (optional)</summary><div>
+   <div class="grid2"><div><label class="f" for="w_anti">Anti hook: if you love...</label><input class="t" id="w_anti" ></div><div><label class="f" for="w_twist">Stay away twist: but because...</label><input class="t" id="w_twist" ></div></div>
+   <div><label class="f" for="w_love">Someone who loves them (full line)</label><input class="t" id="w_love" ></div>
+   <div class="grid2"><div><label class="f" for="w_anchor">Anchor / comparison line</label><input class="t" id="w_anchor" ></div><div><label class="f" for="w_curious">Curiosity line</label><input class="t" id="w_curious" ></div></div>
+   <div><label class="f" for="w_honest">One honest line</label><input class="t" id="w_honest" ></div></div></details>
  </div>
 
- <div class="out" id="scriptOut"></div>
-
- <div class="panel" style="margin-top:14px">
-  <h2>Same person, every hook format</h2>
-  <div id="allHooks"></div>
+ <div class="panel" id="runBox">
+  <h2>4 · Write it</h2>
+  <div class="row" style="margin-top:0"><button class="btn" id="runShop">Write it and run every gate</button><button class="btn ghost" id="stopShop" hidden>Stop</button></div>
+  <p class="hint">This can take a few minutes. Claude asks your permission the first time.</p>
+  <div class="status" id="runShopStatus" role="status"></div>
+  <div id="runShopSteps"></div>
  </div>
+ <div id="runShopOut"></div>
 
- <div class="panel" id="aiWriteBox">
-  <h2>Write the full script with Claude</h2>
-  <p class="small">Writes a level 100 script from this brief using every rule in the Bible, then you can send it to the panel. Asks your permission the first time.</p>
-  <div class="row"><button class="btn" id="aiWrite">Write it with Claude</button><button class="btn ghost" id="toPanel">Send template to panel</button></div>
-  <div class="status" id="aiWriteStatus"></div>
-  <div class="pre" id="aiWriteOut" hidden></div>
-  <div class="row" id="aiWriteBtns" hidden><button class="btn" id="aiToPanel">Send to panel</button><button class="btn ghost" id="aiCopy">Copy</button></div>
- </div>
+ <details class="acc" id="quickBox"><summary>Quick draft without AI</summary><div>
+  <p class="small">Fills the timed structure straight from your answers. Good for seeing the shape. It hasn't been through any gate.</p>
+  <div class="out" id="scriptOut"></div>
+  <h3>Same person, every hook format</h3><div id="allHooks"></div></div></details>
 </section>
 
-<!-- ================= FORMULA ================= -->
+<section class="view" id="view-hooks">
+ <div class="kick">Ideas</div>
+ <h1>The 7 <i>hooks.</i></h1>
+ <p class="lead">Every format is the same idea: one specific person and what they feel. The first 3 seconds are what they SEE as well as what you say.</p>
+ <div id="hookFormats"></div>
+ <div class="panel">
+  <h2>The 7 hook principles</h2>
+  <ol class="steps">
+   <li><b>Front-load</b> the strongest thing you have. Don't build up to it.</li>
+   <li><b>Strong visual OR strong words.</b> Both stop the scroll.</li>
+   <li><b>Pay it off.</b> Whatever the hook promises, seconds 3–15 deliver. Congruency is not optional.</li>
+   <li><b>Don't open with the product or the offer</b> on a top-of-funnel video.</li>
+   <li><b>Speak like a person,</b> not an advert. “Twice this week someone asked if I was okay” beats “Introducing...”.</li>
+   <li><b>Make it specific.</b> Specific details feel true. Vague claims feel like marketing.</li>
+   <li><b>If it's already everywhere, don't use it.</b> Invent your own: that's where the money is.</li>
+  </ol>
+ </div>
+ <div class="panel">
+  <h2>More formulas</h2>
+  <div class="hook"><span class="lab">Direct callout</span>If you [trait], stop scrolling. “Light sleeper married to a heavy sleeper? Watch this.”</div>
+  <div class="hook"><span class="lab">POV</span>POV: [the painful moment]. “POV: your alarm wakes everyone in the house except you.”</div>
+  <div class="hook"><span class="lab">Contrarian</span>[What everyone believes] is wrong. “Snooze isn't rest. It's a trap.”</div>
+ </div>
+ <div class="dont"><span class="lab">Dead on arrival</span><div>✕ “Hey guys” / “You guys have to try this”</div><div>✕ Opening on the product and the discount</div><div>✕ Any hook already all over the brand's ads</div><div>✕ A stunt with a weak middle</div></div>
+</section>
+
 <section class="view" id="view-formula">
- <div class="kick"><span>04</span>Start</div>
+ <div class="kick">Start</div>
  <h1>The <i>formula.</i></h1>
  <p class="lead">How Meta decides whether a video is worth money or worth nothing.</p>
 
@@ -457,36 +518,8 @@ details.acc>div{padding:0 15px 14px;font-size:14.8px}
  <div class="big"><small>The whole game</small><b>The creators earning the most aren't making the most videos. They're the ones coming up with new concepts.</b></div>
 </section>
 
-<!-- ================= HOOKS ================= -->
-<section class="view" id="view-hooks">
- <div class="kick"><span>05</span>Ideas</div>
- <h1>The 7 <i>hooks.</i></h1>
- <p class="lead">Every format is the same idea: one specific person and what they feel. The first 3 seconds are what they SEE as well as what you say.</p>
- <div id="hookFormats"></div>
- <div class="panel">
-  <h2>The 7 hook principles</h2>
-  <ol class="steps">
-   <li><b>Front-load</b> the strongest thing you have. Don't build up to it.</li>
-   <li><b>Strong visual OR strong words.</b> Both stop the scroll.</li>
-   <li><b>Pay it off.</b> Whatever the hook promises, seconds 3–15 deliver. Congruency is not optional.</li>
-   <li><b>Don't open with the product or the offer</b> on a top-of-funnel video.</li>
-   <li><b>Speak like a person,</b> not an advert. “Twice this week someone asked if I was okay” beats “Introducing...”.</li>
-   <li><b>Make it specific.</b> Specific details feel true. Vague claims feel like marketing.</li>
-   <li><b>If it's already everywhere, don't use it.</b> Invent your own: that's where the money is.</li>
-  </ol>
- </div>
- <div class="panel">
-  <h2>More formulas</h2>
-  <div class="hook"><span class="lab">Direct callout</span>If you [trait], stop scrolling. “Light sleeper married to a heavy sleeper? Watch this.”</div>
-  <div class="hook"><span class="lab">POV</span>POV: [the painful moment]. “POV: your alarm wakes everyone in the house except you.”</div>
-  <div class="hook"><span class="lab">Contrarian</span>[What everyone believes] is wrong. “Snooze isn't rest. It's a trap.”</div>
- </div>
- <div class="dont"><span class="lab">Dead on arrival</span><div>✕ “Hey guys” / “You guys have to try this”</div><div>✕ Opening on the product and the discount</div><div>✕ Any hook already all over the brand's ads</div><div>✕ A stunt with a weak middle</div></div>
-</section>
-
-<!-- ================= FORMATS ================= -->
 <section class="view" id="view-formats">
- <div class="kick"><span>06</span>Ideas</div>
+ <div class="kick">Ideas</div>
  <h1><i>Formats.</i></h1>
  <p class="lead">If everyone films a talking head, every talking head competes with every other one. Changing format is the fastest way to be genuinely different.</p>
  <div class="big"><small>The golden rule</small><b>A really good ad doesn't look like an ad.</b><q>The best say nothing about the product for the first 10–15 seconds.</q></div>
@@ -494,403 +527,193 @@ details.acc>div{padding:0 15px 14px;font-size:14.8px}
  <div class="panel"><h2>Play to your strength</h2><p>Great on camera? Yapping. Funny? Skits. Comfortable with strangers? Street interviews are wide open. Just don't do the same one ten times.</p></div>
 </section>
 
-<!-- ================= CTAS ================= -->
-<section class="view" id="view-ctas">
- <div class="kick"><span>07</span>The close</div>
- <h1>Get the <i>click.</i></h1>
- <p class="lead">“If you increase your click-through rate on Trybe, you will make so much money.” A great video with no close doesn't sell, and a vague “click below” doesn't either.</p>
- <div id="clickWays"></div>
- <div class="big"><small>The CTA formula</small><b>Real urgency + risk reversal + benefit echo.</b><q>The sale is genuinely live · the guarantee · one line on what they get.</q></div>
- <div class="dont"><span class="lab">Never fake scarcity</span>No invented “only 3 left”, no fake countdowns. Keep it hedged and honest: “if the link's still below...”, “check if it's still available”. Real urgency converts and keeps ad accounts safe.</div>
- <div class="panel"><h2>Delivery</h2><p>Match the CTA's energy to the video. A calm wind-down gets a warm close; a money-saving angle can push harder. A mismatched CTA kills the conversion the video built.</p></div>
-</section>
-
-<!-- ================= CHECKLIST ================= -->
-<section class="view" id="view-checklist">
- <div class="kick"><span>08</span>Before you send it</div>
- <h1>Pre-upload <i>checklist.</i></h1>
- <p class="lead">Every script runs through all 18 before it's filmed, and again before it's uploaded. 18 of 18, or it goes back.</p>
- <div class="panel">
-  <h2>Checklist <span class="n" id="ckCount">0/18</span></h2>
-  <div class="meter"><i id="ckBar" style="width:0"></i></div>
-  <div id="ckList"></div>
-  <div class="allgood" id="ckGood" hidden>18 of 18. Now run it past the panel.</div>
-  <div class="row"><button class="btn ghost" id="ckReset">Clear for next script</button><button class="btn" data-go="panel">Next: the panel</button></div>
- </div>
-</section>
-
-<!-- ================= PANEL ================= -->
-<section class="view" id="view-panel">
- <div class="kick"><span>09</span>Before you send it</div>
- <h1>The ad <i>panel.</i></h1>
- <p class="lead">Ten expert reviewers tear every script apart. Every one must score 9 or 10, or the flagged lines get rewritten and the whole panel runs again.</p>
- <div class="panel">
-  <h2>The ten</h2>
-  <div id="reviewers"></div>
-  <p class="small">Expert lenses. Where a lens names a marketer, it applies their published framework; it is not them speaking.</p>
- </div>
- <div class="panel" id="panelRun">
-  <h2>Run the panel</h2>
-  <label class="f" for="p_brief">Brief: product, person, offer, facts</label><textarea id="p_brief"></textarea>
-  <label class="f" for="p_script">The script</label><textarea id="p_script" style="min-height:180px"></textarea>
-  <div class="row"><button class="btn" id="pRun">Run all 10 reviewers</button></div>
-  <div class="status" id="pStatus"></div>
-  <div id="pOut"></div>
- </div>
-</section>
-
-<!-- ================= SHOWDOWN ================= -->
-<section class="view" id="view-showdown">
- <div class="kick"><span>10</span>Before you send it</div>
- <h1>Claude vs <i>ChatGPT.</i></h1>
- <p class="lead">Every script has to beat a challenger. Paste the prompt into ChatGPT, bring its script back, and both get judged blind on the same panel.</p>
- <div class="panel">
-  <h2><span class="n">1</span>Copy the challenger prompt</h2>
-  <p class="small">Built from the brief in the Script Writer.</p>
-  <div class="pre" id="chPrompt"></div>
-  <div class="row"><button class="btn" id="chCopy">Copy for ChatGPT</button></div>
- </div>
- <div class="panel">
-  <h2><span class="n">2</span>Paste both scripts</h2>
-  <label class="f" for="s_claude">Claude's script</label><textarea id="s_claude" style="min-height:140px"></textarea>
-  <label class="f" for="s_gpt">ChatGPT's script</label><textarea id="s_gpt" style="min-height:140px"></textarea>
-  <div class="row"><button class="btn" id="sRun">Judge them blind</button></div>
-  <div class="status" id="sStatus"></div>
-  <div id="sOut"></div>
- </div>
-</section>
-
-<!-- ================= AVOID ================= -->
 <section class="view" id="view-avoid">
- <div class="kick"><span>11</span>Before you send it</div>
+ <div class="kick">Before you send it</div>
  <h1>Avoid <i>these.</i></h1>
  <p class="lead">The mistakes that get videos rejected, kill conversions, or mean a video never gets spend. Every one is fixable.</p>
  <div id="mistakes"></div>
 </section>
 
-<!-- ================= TRACKER ================= -->
-<section class="view" id="view-tracker">
- <div class="kick"><span>12</span>Track</div>
- <h1>Script <i>tracker.</i></h1>
- <p class="lead">Every script, its one person, its gates, and what it actually did on Trybe and Meta. Saved to your account, so Claude can read it and find the patterns that sell.</p>
- <div class="stats" id="tStats"></div>
- <details class="acc" id="tAddBox" open>
-  <summary>Add a script</summary>
-  <div>
-   <form id="tForm">
-    <div class="grid2">
-     <div><label class="f" for="t_brand">Brand + product</label><input class="t" id="t_brand" required></div>
-     <div><label class="f" for="t_platform">Platform</label><input class="t" id="t_platform" placeholder="TikTok Shop, Trybe, Meta..."></div>
-     <div><label class="f" for="t_person">One person</label><input class="t" id="t_person"></div>
-     <div><label class="f" for="t_pain">One pain</label><input class="t" id="t_pain"></div>
-     <div><label class="f" for="t_hook">Hook format</label><select id="t_hook"></select></div>
-     <div><label class="f" for="t_funnel">Funnel start</label><select id="t_funnel"><option>Top</option><option>Middle</option><option>Bottom</option></select></div>
-     <div><label class="f" for="t_angle">Angle</label><input class="t" id="t_angle"></div>
-     <div><label class="f" for="t_concept">Concept</label><input class="t" id="t_concept"></div>
-     <div><label class="f" for="t_check">Checklist (of 18)</label><input class="t" id="t_check" type="number" min="0" max="18"></div>
-     <div><label class="f" for="t_panel">Panel lowest score</label><input class="t" id="t_panel" type="number" min="0" max="10" step="0.5"></div>
-     <div><label class="f" for="t_show">Showdown</label><select id="t_show"><option>Not run</option><option>Claude won</option><option>ChatGPT won</option><option>Merged</option><option>Skipped</option></select></div>
-     <div><label class="f" for="t_status">Status</label><select id="t_status"></select></div>
-    </div>
-    <label class="f" for="t_hookline">Hook line</label><input class="t" id="t_hookline">
-    <label class="f" for="t_notes">Notes, link, what you learned</label><textarea id="t_notes"></textarea>
-    <h3>Results (copy from Trybe / Meta)</h3>
-    <div class="grid2" id="tPerf"></div>
-    <div class="row"><button class="btn" type="submit" id="tSave">Save script</button><button class="btn ghost" type="button" id="tCancel" hidden>Cancel edit</button></div>
-   </form>
+<section class="view" id="view-bwriter">
+ <div class="kick">Make a video</div>
+ <h1>Script <i>writer.</i></h1>
+ <p class="lead">Start from something true. It writes to one woman about one feeling, runs the 16-point checklist and all 10 reviewers, and rewrites until it passes or three rounds are up.</p>
+ <div class="panel">
+  <h2>1 · The spark</h2>
+  <div><label class="f" for="b_spark">What happened, what you think, or what you learned. Talk it out.</label><textarea id="b_spark" class="tall"></textarea></div>
+  <div><label class="f" for="b_story">A receipt from your story bank</label><select id="b_story" ></select></div>
+  <p class="hint" id="b_storyText"></p>
+ </div>
+ <div class="panel">
+  <h2>2 · Her one feeling</h2>
+  <div><label class="f" for="b_moment">The thought she’s having, in her words</label><input class="t" id="b_moment" ></div>
+  <div class="chips" id="thoughtChips" style="margin-top:10px"></div>
+  <div class="grid2"><div><label class="f" for="b_from">What she believes now</label><input class="t" id="b_from" ></div><div><label class="f" for="b_to">What you want her to see</label><input class="t" id="b_to" ></div></div>
+ </div>
+ <div class="panel">
+  <h2>3 · Stage, pillar, format</h2>
+  <label class="f">Stage</label><div class="chips" id="stageChips"></div><p class="hint" id="stageHint"></p>
+  <div class="grid2">
+   <div><label class="f" for="b_pillar">Pillar</label><select id="b_pillar" ></select></div><div><label class="f" for="b_format">Format</label><select id="b_format" ></select></div>
+   <div><label class="f" for="b_pattern">Proven pattern from the Hook Lab</label><select id="b_pattern" ></select></div><div><label class="f" for="b_trigger">CTA trigger</label><select id="b_trigger" ></select></div>
+   <div><label class="f" for="b_platform">Platform</label><input class="t" id="b_platform" ></div>
   </div>
- </details>
- <div class="row" style="margin:4px 0 12px"><input class="t" id="tSearch" placeholder="Search scripts" style="flex:2 1 200px"><select id="tFilter" style="flex:1 1 140px"></select><button class="btn ghost" id="tCsv" style="flex:0 1 auto">Copy as CSV</button></div>
- <div class="status" id="tStatusMsg"></div>
- <div id="tList"></div>
+ </div>
+ <div class="panel">
+  <h2>4 · Write it</h2>
+  <div class="row" style="margin-top:0"><button class="btn" id="runBrand">Write it and run every gate</button><button class="btn ghost" id="stopBrand" hidden>Stop</button></div>
+  <p class="hint">This can take a few minutes. Claude asks your permission the first time.</p>
+  <div class="status" id="runBrandStatus" role="status"></div>
+  <div id="runBrandSteps"></div>
+ </div>
+ <div id="runBrandOut"></div>
+</section>
+
+
+<section class="view" id="view-hooklab">
+ <div class="kick">Research</div>
+ <h1>Hook <i>lab.</i></h1>
+ <p class="lead" id="hlLead"></p>
+ <div class="stats" id="hlStats" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+ <div class="panel" id="hlRewriteBox"><h2>Make one yours</h2>
+  <p class="small">Pick a pattern below, then get five versions for one person, with your delivery marks.</p>
+  <div class="grid2"><div><label class="f" for="hl_pat">Pattern</label><select id="hl_pat" ></select></div><div><label class="f" for="hl_who">Who it’s for</label><input class="t" id="hl_who" ></div></div>
+  <div><label class="f" for="hl_pain">Their one pain or feeling</label><input class="t" id="hl_pain" ></div>
+  <div class="row"><button class="btn" id="hlGo">Rewrite it for this person</button></div>
+  <div class="status" id="hlStatus" role="status"></div><div id="hlOut"></div></div>
+ <h2 style="margin-top:22px">What the top videos have in common</h2>
+ <div id="hlPats"></div>
+ <h2 style="margin-top:22px">Every hook we pulled</h2>
+ <div class="row" style="margin:0 0 6px"><input class="t" id="hlSearch" aria-label="Search hooks" placeholder="Search hooks, brands, creators" style="flex:2 1 220px"><select id="hlFilter" aria-label="Filter by pattern" style="flex:1 1 180px"></select></div>
+ <p class="small" id="hlCount"></p>
+ <div class="panel" id="hlList" style="padding:4px 16px"></div>
+ <button class="btn ghost" id="hlMore" style="width:100%">Show more</button>
+</section>
+
+<section class="view" id="view-funnel">
+ <div class="kick">Learn</div>
+ <h1>Funnel <i>+ CTA.</i></h1>
+ <p class="lead" id="fnLead"></p>
+ <div class="panel" id="fnDefs"></div>
+ <div id="fnStages"></div>
+ <h2 style="margin-top:22px">CTA triggers</h2>
+ <p class="small">Pick the stage your brief allows. Use one trigger per video.</p>
+ <div class="seg" id="fnSeg"></div>
+ <div id="fnTrig"></div>
+ <div id="fnShopOnly">
+  <div class="big"><small>The bottom-of-funnel close</small><b>Real urgency + risk reversal + benefit echo.</b><q>The sale is genuinely live · the guarantee · one line on what they get.</q></div>
+  <div class="dont"><span class="lab">Never fake scarcity</span>No invented “only 3 left”, no fake countdowns. Real urgency converts and keeps ad accounts safe.</div>
+ </div>
+ <div class="panel"><h2>Delivery</h2><p>Match the CTA's energy to the video. A calm video gets a warm close. A mismatched CTA kills the click the video built.</p><p>On your own numbers, only 1% of viewers were still there for a CTA at 0:36. Put the reason to click by 10 to 15 seconds, then say it once more at the end.</p></div>
+</section>
+
+<section class="view" id="view-people">
+ <div class="kick">Ideas</div>
+ <h1>People <i>bank.</i></h1>
+ <p class="lead">One product, six people, six videos. Every person here has pains you can film and something they secretly want.</p>
+ <details class="acc" id="ppAddBox"><summary>Add a person</summary><div><form id="ppForm">
+  <div><label class="f" for="pp_who">If you’re...</label><input class="t" id="pp_who" required></div>
+  <div class="grid2"><div><label class="f" for="pp_product">Product or niche</label><input class="t" id="pp_product" ></div><div><label class="f" for="pp_real">Is this person real to you?</label><select id="pp_real" ></select></div></div>
+  <div><label class="f" for="pp_pains">Filmable pains, one per line</label><textarea id="pp_pains" ></textarea></div>
+  <div class="grid2"><div><label class="f" for="pp_wish">Secretly wants</label><input class="t" id="pp_wish" ></div><div><label class="f" for="pp_dream">Trying to...</label><input class="t" id="pp_dream" ></div></div>
+  <div class="row"><button class="btn" type="submit">Save person</button></div></form></div></details>
+ <input class="t" id="ppSearch" aria-label="Search people" placeholder="Search people and pains" style="margin:4px 0 12px">
+ <div id="ppList"></div>
+</section>
+
+<section class="view" id="view-planner">
+ <div class="kick">Make a video</div>
+ <h1>Angle <i>planner.</i></h1>
+ <p class="lead">Work angle by angle, not video by video. One angle, filmed eight different ways, then the next angle.</p>
+ <div class="panel"><div class="grid2"><div><label class="f" for="pl_angle">Angle or theme</label><input class="t" id="pl_angle" ></div><div><label class="f" for="pl_product">Product, or your pillar</label><input class="t" id="pl_product" ></div></div>
+  <div><label class="f" for="pl_who">The one person</label><input class="t" id="pl_who" ></div>
+  <div class="row"><button class="btn" id="plGo">Get 8 different concepts</button></div><div class="status" id="plStatus" role="status"></div><div id="plOut"></div></div>
+ <h2>Ideas waiting to be written</h2><div id="plIdeas"></div>
+</section>
+
+<section class="view" id="view-bhome">
+ <div class="kick">Start here</div>
+ <h1>Make one woman feel <i>less alone.</i></h1>
+ <p class="lead">The same theory as your ads: one person, one pain, below the surface. Here the win is that she comes back.</p>
+ <div class="row" style="margin:0 0 16px"><button class="btn" data-go="bwriter">Write a video</button><button class="btn ghost" data-go="b-hooklab">Find a proven hook</button></div>
+ <div class="big"><small>Point every piece back to this</small><b id="bhBelief"></b></div>
+ <div class="panel"><h2>The 10 gates</h2><ol class="steps" id="bgates"></ol></div>
+ <div class="panel"><h2>Your pillars</h2><p class="small">Rotate them. The offer is one pillar, never the whole page.</p><ol class="steps" id="bhPillars"></ol></div>
+ <div class="panel"><h2>Ads and personal brand are different skills</h2>
+  <div class="vs"><div class="bad" style="background:var(--panel2);border-color:var(--line);color:var(--text)"><span class="lab">Shoppable</span>The customer is the hero. The win is a click today. Product facts are the proof. The brief sets the funnel stage.</div><div class="good" style="background:color-mix(in srgb,var(--pink) 10%,transparent);border-color:color-mix(in srgb,var(--pink) 40%,transparent);color:var(--text)"><span class="lab">Personal brand</span>She's still the hero. The win is trust over time. Your real life is the proof. You choose the stage.</div></div></div>
+</section>
+
+<section class="view" id="view-sarah">
+ <div class="kick">Start here</div>
+ <h1>Your one <i>woman.</i></h1>
+ <p class="lead" id="saWho"></p>
+ <div class="panel"><h2>What she's thinking</h2><p class="small">Each one is a video. Tap to write to it.</p><div id="saThoughts"></div></div>
+ <div class="panel" id="saSeeBox"><h2>What she can't see yet</h2><p class="small">This is the shift your content makes.</p><ol class="steps" id="saSee"></ol></div>
+ <div class="panel" id="saWantBox"><h2>What she wants</h2><ol class="steps" id="saWant"></ol></div>
+ <div class="big"><small>How every video should leave her</small><b id="saFeel"></b></div>
+ <div class="dont" id="saNotBox"><span class="lab">Not for</span><span id="saNot"></span></div>
+</section>
+
+<section class="view" id="view-vault">
+ <div class="kick">Your proof</div>
+ <h1>Story <i>bank.</i></h1>
+ <p class="lead">Your receipts and your takes. Only you can see these. The writer uses one per video, and never makes one up.</p>
+ <div class="status" id="vaStatus" role="status"></div>
+ <details class="acc" id="vaAddBox"><summary>Add a story</summary><div><form id="vaForm">
+  <div><label class="f" for="va_title">Name it</label><input class="t" id="va_title" required></div>
+  <div><label class="f" for="va_text">What happened. Real details, dates, numbers.</label><textarea id="va_text" class="tall" required></textarea></div>
+  <div><label class="f" for="va_lesson">What it taught you</label><input class="t" id="va_lesson" ></div>
+  <div class="row"><button class="btn" type="submit" id="vaSave">Save story</button><button class="btn ghost" type="button" id="vaCancel" hidden>Cancel edit</button></div></form></div></details>
+ <h2 style="margin-top:18px">Stories</h2><div id="vaStories"></div>
+ <h2 style="margin-top:22px">Your takes</h2><p class="small">What everyone says, and what you believe. Each row is a video.</p><div id="vaTakes"></div>
+</section>
+
+<section class="view" id="view-checklist">
+ <div class="kick">Before you send it</div>
+ <h1>Pre-upload <i>checklist.</i></h1>
+ <p class="lead" id="ckLead"></p>
+ <div class="panel"><h2>Checklist <span class="n" id="ckCount"></span></h2><div class="meter"><i id="ckBar" style="width:0"></i></div><div id="ckList"></div>
+  <div class="allgood" id="ckGood" hidden>All yes. Now run it past the panel.</div>
+  <div class="row"><button class="btn ghost" id="ckReset">Clear for next script</button><button class="btn" id="ckNext">Next: the panel</button></div></div>
+</section>
+
+<section class="view" id="view-panel">
+ <div class="kick">Before you send it</div>
+ <h1>The <i>panel.</i></h1>
+ <p class="lead">Ten expert reviewers tear every script apart. Every one must score 9 or 10. The script writer runs this for you. Use this page for a script you wrote yourself or got from somewhere else.</p>
+ <div class="panel" id="panelRun"><h2>Run the panel</h2>
+  <div><label class="f" for="p_brief">Brief: who it’s for, the facts, the goal</label><textarea id="p_brief" ></textarea></div><div><label class="f" for="p_script">The script</label><textarea id="p_script" style="min-height:180px"></textarea></div>
+  <div class="row"><button class="btn" id="pRun">Run all 10 reviewers</button></div><div class="status" id="pStatus" role="status"></div><div id="pOut"></div></div>
+ <div class="panel"><h2>The ten</h2><div id="reviewers"></div><p class="small">Expert lenses. Where a lens names a marketer, it applies their published framework. It isn't them speaking.</p></div>
+</section>
+
+<section class="view" id="view-showdown">
+ <div class="kick">Before you send it</div>
+ <h1>Claude vs <i>ChatGPT.</i></h1>
+ <p class="lead">Every script has to beat a challenger. Paste the prompt into ChatGPT, bring its script back, and both get judged blind by the same panel.</p>
+ <div class="panel"><h2><span class="n">1</span>Copy the challenger prompt</h2><p class="small">Built from what's in the script writer right now.</p><div class="pre" id="chPrompt"></div><div class="row"><button class="btn" id="chCopy">Copy for ChatGPT</button></div></div>
+ <div class="panel"><h2><span class="n">2</span>Paste both scripts</h2><div><label class="f" for="s_claude">Claude’s script</label><textarea id="s_claude" class="tall"></textarea></div><div><label class="f" for="s_gpt">ChatGPT’s script</label><textarea id="s_gpt" class="tall"></textarea></div>
+  <div class="row"><button class="btn" id="sRun">Judge them blind</button></div><div class="status" id="sStatus" role="status"></div><div id="sOut"></div></div>
+</section>
+
+<section class="view" id="view-tracker">
+ <div class="kick">Track</div>
+ <h1><span id="tH1">Script</span> <i>tracker.</i></h1>
+ <p class="lead" id="tLead"></p>
+ <div class="stats" id="tStats"></div>
+ <div id="tInsight"></div>
+ <details class="acc" id="tAddBox"><summary>Add a script</summary><div><form id="tForm"><div id="tFields"></div>
+  <div class="row"><button class="btn" type="submit" id="tSave">Save</button><button class="btn ghost" type="button" id="tCancel" hidden>Cancel edit</button></div></form></div></details>
+ <div class="row" style="margin:4px 0 12px"><input class="t" id="tSearch" aria-label="Search tracker" placeholder="Search" style="flex:2 1 200px"><select id="tFilter" aria-label="Filter by status" style="flex:1 1 140px"></select><button class="btn ghost" id="tCsv" style="flex:0 1 auto">Copy as CSV</button></div>
+ <div class="status" id="tStatusMsg" role="status"></div><div id="tList"></div>
 </section>
 
 <div class="nextp" id="nextp"></div>
 </main>
-
 <nav class="bot" id="bot" aria-label="Quick links"></nav>
 <div class="toast" id="toast" role="status"></div>
-
-<script>
-{
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),1600)};
-const copy=async txt=>{try{await navigator.clipboard.writeText(txt);toast("Copied")}catch(e){toast("Copy blocked: select and copy by hand")}};
-
-/* ---------- tabs ---------- */
-const TABS=[["home","Start here"],["person","One person, one pain",1],["writer","Script writer",1],["formula","The formula"],["hooks","Hooks"],["formats","Formats"],["ctas","Get the click"],["checklist","Checklist",1],["panel","Ad panel",1],["showdown","Vs ChatGPT",1],["avoid","Avoid these"],["tracker","Tracker",1]];
-$("tabs").innerHTML=TABS.map(t=>`<button class="tab${t[2]?" key":""}" data-id="${t[0]}">${t[1]}</button>`).join("");
-const ICON={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',writer:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',checklist:'<path d="M4 12l5 5L20 6"/>',tracker:'<path d="M4 6h16M4 12h16M4 18h10"/>'};
-$("bot").innerHTML=["home","person","writer","checklist","tracker"].map(id=>`<button data-id="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg>${{home:"Home",person:"Person",writer:"Write",checklist:"Check",tracker:"Tracker"}[id]}</button>`).join("");
-function go(id,push){
- if(!TABS.some(t=>t[0]===id))id="home";
- document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
- document.querySelectorAll("#bot button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
- document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+id));
- const i=TABS.findIndex(t=>t[0]===id),p=TABS[i-1],n=TABS[i+1];
- $("nextp").innerHTML=(p?`<button data-go="${p[0]}"><small>Previous</small><b>${p[1]}</b></button>`:"<span></span>")+(n?`<button data-go="${n[0]}"><small>Next</small><b>${n[1]}</b></button>`:"");
- const tb=document.querySelector(`.tab[data-id="${id}"]`);if(tb)tb.scrollIntoView({inline:"center",block:"nearest"});
- if(push!==false&&location.hash!=="#"+id){try{history.pushState(null,"","#"+id)}catch(e){}}
- window.scrollTo(0,0);
- if(id==="showdown")buildChallenger();
-}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-id],[data-go]");if(!b||b.closest(".chips"))return;const id=b.dataset.go||b.dataset.id;if(b.matches(".tab,#bot button,[data-go]"))go(id)});
-addEventListener("hashchange",()=>go(location.hash.slice(1)||"home",false));
-
-/* ---------- data ---------- */
-const GATES=[["The brief","Real features, the live offer, the guarantee, the claims rules and what's already running."],["One person, one pain","Who, what problem, why it bothers them, what they secretly wish. Plus 3–5 filmable pain moments."],["Level 100","No line that could be said about any product to anyone."],["Feature + so + outcome","No naked specs, ever."],["One of the 7 hooks","Specific person + specific pain, with the first visual and on-screen text."],["Timed script","Hook, below the surface, body, get the click, close. FILM and ON SCREEN for each."],["18-point checklist","18 of 18 or it goes back."],["10-reviewer panel","Every reviewer 9 or 10. Rewrite and rerun until they are."],["ChatGPT showdown","Judged blind against a challenger. Winner or merged best-of-both ships."],["Tracker row","ANGLE | CONCEPT label, scores and status logged."]];
-$("gates").innerHTML=GATES.map(g=>`<li><div><b>${g[0]}.</b> <span class="small">${g[1]}</span></div></li>`).join("");
-
-const SURF=[["If your alarm is too loud","If your partner hasn't spoken to you before 9am since you started the 5am gym class"],["If you want faster recovery","If you want to walk down the stairs the morning after leg day like nothing happened"],["If you get an afternoon slump","If you get home from work with nothing left for your kids"],["If you can't sleep","If you lie there doing the maths on how many hours you'll get if you fall asleep right now"],["If you want better skin","If you've started holding your phone higher for every selfie"],["If you don't drink enough water","If your water bottle is still full at 5pm and you've got the headache to prove it"]];
-$("surface").innerHTML=SURF.map(s=>`<div class="vs"><div class="bad"><span class="lab">Surface</span>${s[0]}</div><div class="good"><span class="lab">Below the surface</span>${s[1]}</div></div>`).join("");
-const LEVELS=[["Silent alarm","“This is a silent alarm that vibrates on your wrist. You guys have to try it.”","“If you finally got the baby down at 3am and you're lying there dreading your own alarm, because one beep means another hour of rocking, put this on your wrist tonight.”"],["Red light","“This red light panel has two wavelengths and a 10-minute timer. It's so good.”","“If you're in your late 30s, you've spent a fortune on serums and you've started holding your phone higher for every selfie, give this 10 minutes a day.”"],["Electrolytes","“These electrolytes have zero sugar and loads of minerals. Link below.”","“If you're on your third coffee by 3pm, you've read the same email four times and you get home with nothing left for your kids, put one of these in your water.”"]];
-$("levels").innerHTML=LEVELS.map(l=>`<h3>${l[0]}</h3><div class="vs"><div class="bad"><span class="lab">Level 1 · no one cares</span>${l[1]}</div><div class="good"><span class="lab">Level 100</span>${l[2]}</div></div>`).join("");
-
-const FORMATS=[
- {id:"avatar",n:"The avatar call-out",f:"If you're [specific person] trying to [dream outcome] without [pain point]",tip:"The best hook on Trybe. Add qualifiers until it can only be one person.",ex:"“If you're a woman in your late 30s who's started zooming in on your own photos trying to get your glow back without paying clinic prices every month, you need this red light.”"},
- {id:"stack",n:"The pain point stack",f:"If you're [specific person] and [pain], [pain] and [pain]",tip:"Three very specific pains. You haven't mentioned the product and the right person is already locked in.",ex:"“If you're someone who sits at a desk all day and hits a wall at 3pm and you're on your third coffee and it's doing nothing, you read the same email four times and you get home with nothing left for anyone, you need these electrolytes.”"},
- {id:"stay",n:"Stay the hell away",f:"Stay the hell away from [product]. Not because [feature + outcome] ×3, but because [twist]",tip:"Every “not because” must be a feature attached to an outcome. End on a joke or a logical twist.",ex:"“If you're the person who sets six alarms and sleeps through all of them, stay the hell away from this alarm. Not because it wakes you with a vibration on your wrist, so your partner sleeps straight through... But because you'll never be able to blame your alarm for waking anyone again.”"},
- {id:"return",n:"I'm returning this",f:"I'm returning [product]. Not because [feature + outcome] ×3, but because [the offer]",tip:"“Build the desire first and reveal the offer second.” A video using this hook is in the Trybe Top 100.",ex:"“I'm returning these sleep gummies. Not because there's zero melatonin, so you wake up clear and not groggy... But because I paid full price last week and now it's up to 70% off + a free gift.”"},
- {id:"anti",n:"The anti hook",f:"If you love [the pain], keep scrolling",tip:"Go at their identity: their mornings, their body, their lifestyle, their relationships.",ex:"“If you love needing a nap at your desk every afternoon, keep scrolling.”"},
- {id:"love",n:"Someone who loves them",f:"If your [husband / wife / mom] is [the pain]",tip:"Talk to the person who lives with the buyer. Perfect for gifting season.",ex:"“If your wife is up with the baby all night and your alarm undoes it every morning, get this on your wrist.”"},
- {id:"wish",n:"The secret wish",f:"If you want [what they secretly want]",tip:"Say the thing they'd never say out loud.",ex:"“If you want to leave the bed without anyone knowing you were gone, you need this alarm.”"}];
-$("hookFormats").innerHTML=FORMATS.map((f,i)=>`<div class="panel"><h2><span class="n">${i+1}</span>${f.n}</h2><p class="fmt">${f.f}</p><p class="small">${f.tip}</p><div class="hook">${f.ex}</div></div>`).join("");
-
-const VFORMATS=[["Yapping","Talking to camera in the car, walking, at home. Unscripted, like telling a friend a story. The most organic format there is.","Open with “Last week I was with a friend and...”. No product, just a story that leads somewhere."],["Storytelling","A real story with a beginning, middle and end. Holds attention while the product waits.","A slightly messy true story beats a slick scripted one."],["Street interviews","Stop real people and ask a question. Their reactions are the content. Structurally different, inherently credible.","“What's your alarm sound, and do you actually wake up to it?”"],["Podcast / clip","As if the viewer walked in mid-conversation. Feels overheard, not sold to.","Start mid-sentence."],["Talking head","Converts only if the concept behind it is genuinely different.","30–60s. Vary setting, energy and story, not just words."],["Educational","How it actually works. Reaches the completely unaware.","Answer the questions people ask in the comments."],["Us vs them","The normal version against this one. Instant clarity.","“A normal one is this big and does this. This one...”"],["Skit / meme","Comedy, absurd scenarios. Watched to the end and shared.","Memorable beats polished."],["B-roll","Product footage with text or voiceover. Often the touch point that closes.","Ten different B-roll concepts, not one ten times."],["Mock documentary","90s TV doc look, serious voiceover, total seriousness about a small problem.","Play it straight. The deadpan is the joke."],["Nature documentary","Narrate the subject “in their natural habitat”. Very high hold.","Whisper it."],["Courtroom","Put the problem on trial. You're the prosecution or the exhausted witness.","Keep it under 45 seconds."],["Breaking news","Anchor at the desk or live at the scene of the incident.","Commit to the anchor voice."],["Musical","Sing it. A jingle, a parody, a household number.","Committed and slightly unhinged beats good singing."],["Museum / exhibit","Present the old way as historical artefacts.","“Welcome to 100 years of the same annoying problem.”"],["Heist / thriller","Trailer drama over something mundane.","Take it seriously and it lands."]];
-$("formatList").innerHTML=VFORMATS.map(f=>`<details class="acc"><summary>${f[0]}</summary><div><p>${f[1]}</p><p class="small">→ ${f[2]}</p></div></details>`).join("");
-
-const CLICK=[["Anchoring / comparison","Compare it to something they already know so the value clicks.",["A clinic charges you per session. This charges you once.","A sports drink can have over 30 grams of sugar. This has zero.","A sunrise lamp lights up the whole room. This only wakes you."]],["Curiosity","Open a loop they can only close by clicking.",["Be careful reading the reviews from couples.","I have no idea how something this small does this every time.","Wait until you see what they're including for free right now."]],["Scarcity + proof (real only)","A reason to buy today, not next week.",["They keep selling out. If the link's still below, you're in luck.","It's on sale right now. I'd be surprised if it's all still in stock by the weekend."]],["Guarantee + offer","If the brand has a guarantee or a sale, it goes in every video.",["You get 100 days to try it. If it doesn't work for you, send it back.","They give you 100 days for a reason. They put their money where their mouth is."]]];
-$("clickWays").innerHTML=CLICK.map((c,i)=>`<div class="panel"><h2><span class="n">${i+1}</span>${c[0]}</h2><p class="small">${c[1]}</p>${c[2].map(x=>`<div class="hook">“${x}”</div>`).join("")}</div>`).join("");
-
-const CHECK=[["Genuinely NEW","not a copy of a winner, and different from my own last video"],["Hook stops the scroll","strong visual OR strong words"],["Seconds 3–15 hold them","interesting AND congruent with what the hook promised"],["ONE specific person","qualifiers: age, role, lifestyle, situation. One pain (the stack is the only exception)"],["Below the surface","the secret wish is in the script"],["Level 100 throughout","no line could be said about any product to anyone"],["Every feature has a “so”","feature + so + outcome. No naked specs"],["Awareness + funnel matched","unaware / problem / solution / product / most aware"],["Doesn't look like an ad","product held back 10–15s where possible, feels like a friend's post"],["Believable from me","my real life or someone I genuinely know"],["Format varied","not my fifth talking head this week"],["2–3 benefits / objection killers","woven in, not listed"],["Strong CTA","real urgency + the guarantee + benefit echo. Never a vague “link below”"],["Compliant","supports / helps, never cures / treats. Facts exact. No fake scarcity. Disclosure"],["Light, colour, sound, sharp","one bright colour in frame, clean audio, sharp image"],["Tight edit","every second from 3 to 30 earns its place. No dead air"],["Labelled","ANGLE | CONCEPT written for the submission"],["No dead hooks","nothing already all over the brand's ads"]];
-let ck=LS.get("cb_check",[]);
-function drawCk(){const n=CHECK.filter((_,i)=>ck.includes(i)).length;$("ckList").innerHTML=CHECK.map((c,i)=>`<div class="ck${ck.includes(i)?" on":""}" data-i="${i}" role="checkbox" tabindex="0" aria-checked="${ck.includes(i)}"><span class="box">✓</span><div><b>${c[0]}</b>, <span>${c[1]}</span></div></div>`).join("");$("ckCount").textContent=n+"/18";$("ckBar").style.width=(n/18*100)+"%";$("ckGood").hidden=n<18}
-$("ckList").addEventListener("click",e=>{const r=e.target.closest(".ck");if(!r)return;const i=+r.dataset.i;ck=ck.includes(i)?ck.filter(x=>x!==i):[...ck,i];LS.set("cb_check",ck);drawCk()});
-$("ckList").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();e.target.closest(".ck")?.click()}});
-$("ckReset").onclick=()=>{ck=[];LS.set("cb_check",ck);drawCk()};
-drawCk();
-
-const REVIEWERS=[["The one person","Colin Reich's lens. The customer the script names: do I feel seen in the first 3 seconds? Is this my actual life? One person, one pain, a real dream outcome?"],["Value equation","Lens built on Alex Hormozi's published value equation: is the dream outcome big and vivid, is the perceived likelihood proven on screen, is the time delay short and the effort low? Hook, retain, reward."],["Hook specialist","Is the hook a proven pattern from top-performing videos, done in one of the 7 formats? Specific person + pain, front-loaded, visual and on-screen text set? Not a dead hook?"],["Retention editor","Seconds 3–12 are where viewers leave. Is the hook's promise proven by second 3–5? Pacing, cuts, no dead air? Names the exact second people would swipe."],["Meta media buyer","Genuinely new vs what's running? Funnel stage and Schwartz awareness level matched? Will the call-out pull buyers, not rage-baiters? Would it get spend?"],["Click + conversion lead","A reason to click by 10–15 seconds, not only at the end? Curiosity loop, anchoring, real scarcity, guarantee + offer, matched to the funnel stage the brief allows?"],["Consumer psychologist","Below the surface? Is the secret wish emotionally true? Identity, relationships, self-image (“prepared, not paranoid”)?"],["UGC creative director","Doesn't look like an ad? Every beat filmable, proof shown not told? Format, colour, setting, believable for the creator?"],["Voice + delivery coach","Does it fit how the creator actually talks? Delivery marks set: high disbelief into a low confiding drop on the hook, a pause before the payoff, calm expert voice for features, energy held into seconds 3–12."],["Brand + compliance lead","Claims safe, facts exact, brand name spelled right on screen, no fake scarcity, platform policy and disclosure covered?"]];
-$("reviewers").innerHTML=REVIEWERS.map((r,i)=>`<div class="rv"><div class="num">${i+1}</div><b>${r[0]}</b><p>${r[1]}</p></div>`).join("");
-
-const MISTAKES=[["Copying a video that's already winning","Meta already has the proven version and won't give yours spend. Create something new."],["“Different” videos that aren't different","Same video, few words changed, same room, same shirt: the same creative to Meta. Change the setting, format, story or person."],["Dead hooks","Anything already all over the brand's ads is burnt out. Invent your own."],["Opening with the product and the discount","That's a bottom-of-funnel ad. Hold the product back 10–15 seconds and earn attention with a story."],["Talking to everyone","“If you're a parent” talks to no one. Add qualifiers until it's one person."],["Level 1 lines","“You guys have to try it.” If it could be said about any product, cut it."],["Naked features","“90 LEDs” means nothing. Feature + so + outcome."],["Making it look like an ad","The moment it looks like an ad, people scroll. Feel like a friend's post."],["Great hook, weak middle","Stopping the scroll is half the job. If 3–15 don't deliver what the hook promised, no spend."],["Viral for the wrong reason","High hook rate, no clicks = the wrong people. Specific call-outs over shock."],["Dumping videos at the end of the month","Ads need about 7 days to learn. Front-load weeks 1–2."],["Weak or missing CTA","Real urgency + guarantee, never a vague “link below”."],["An angle that isn't believable for you","The camera can tell when it's not your real life."],["Wrong facts or medical claims","Exact brand wording only. Supports / helps / promotes, never cures / treats / fixes."]];
-$("mistakes").innerHTML=MISTAKES.map(m=>`<div class="dont"><span class="lab">✕ ${m[0]}</span>${m[1]}</div>`).join("");
-
-/* ---------- writer ---------- */
-const W={product:"HiStrips Onyx silent alarm",noun:"this alarm",platform:"Trybe / Meta, 30–40s",offer:"it's up to 70% off + a free gift",guar:"You get 100 days to try it. If it doesn't wake you, send it back.",
-feats:"It wakes you with a vibration on your wrist, so your partner sleeps straight through your 5am alarm\nThere's no app, no Bluetooth and no WiFi, so nothing is buzzing or glowing on your wrist all night\nThe battery lasts over 14 days, so you charge it twice a month and forget about it\nIt has three separate alarms, so your backup wakes you and not the whole house",
-person:"the one who gets up at 5am while your partner sleeps till 7",pains:"you turn your alarm off in half a second so it doesn't wake them\nyou still get the sigh from the other side of the bed\nyou've started sleeping with your phone under your pillow",
-dream:"get up for the gym",without:"waking the person next to you",wish:"to leave the bed without anyone knowing you were gone",anti:"starting every morning with an argument about your alarm",twist:"you're going to delete every alarm on your phone",
-love:"If your husband's 5am alarm wakes you every single day and he sleeps straight through it, this is his Christmas present.",anchor:"A sunrise lamp lights up the whole room. This only wakes you.",curious:"Be careful reading the reviews from couples.",honest:"Look, it won't turn you into a morning person. You still have to get up. It just means you're the only one who does.",aware:"Problem aware",funnel:"Top",angle:"Couples / opposite wake times",concept:"Filmed at 5am in the dark bedroom, partner asleep, alarm buzzing only my wrist"};
-let wf=LS.get("cb_fmt","avatar");
-const FIELDS=Object.keys(W);
-const saved=LS.get("cb_writer",null);
-FIELDS.forEach(k=>{const el=$("w_"+k);if(el)el.value=saved&&saved[k]!=null?saved[k]:W[k]});
-const val=k=>($("w_"+k)?.value||"").trim();
-const lines=k=>val(k).split("\n").map(s=>s.trim().replace(/[.]$/,"")).filter(Boolean);
-const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
-const lc=s=>s?s[0].toLowerCase()+s.slice(1):s;
-function hooks(){
- const P=val("person"),N=val("noun")||"this",pa=lines("pains"),F=lines("feats"),f3=[F[0],F[1],F[2]].filter(Boolean).map(lc);
- const stack=pa.length>1?pa.slice(0,-1).join(", ")+" and "+pa[pa.length-1]:pa[0]||"";
- const nots=f3.map((f,i)=>(i===2?"And definitely not because ":"Not because ")+f+".").join(" ");
- return {avatar:`If you're ${P} trying to ${val("dream")} without ${val("without")}, you need ${N}.`,
- stack:`If you're ${P} and ${stack}, you need ${N}.`,
- stay:`If you're ${P}, stay the hell away from ${N}. ${nots} But because ${val("twist")}.`,
- return:`I'm returning ${N}. ${nots} But because I paid full price last week and now ${val("offer")}.`,
- anti:`If you love ${val("anti")}, keep scrolling.`,love:val("love"),wish:`If you want ${val("wish")}, you need ${N}.`};
-}
-function personLabel(){const p=val("person").replace(/^(the one|someone|the person|a|an)\s+(who\s+)?/i,"");return (p.split(/,| while | and /)[0]||p).toUpperCase()}
-function templateScript(asText){
- const H=hooks(),F=lines("feats"),pa=lines("pains");
- const S=[["0–5s","The hook",[H[wf]],"Straight to camera, close up, already mid-sentence. No “hey guys”. One bright colour in frame.",personLabel()+"?"],
- ["5–12s","Below the surface",[`You want ${val("wish")}. I know, because that was me.`],`Show the real moment: ${pa[0]||"the pain"}. Film it, don't describe it.`,""],
- ["12–25s","The body: feature + outcome",[F[1]?cap(F[1])+".":"",F[2]?cap(F[2])+".":"",val("honest")].filter(Boolean),"Show it working in your real life, your proof, or reviews on screen.",val("guar")?"GUARANTEE":""],
- ["25–33s","Get the click",[val("anchor"),val("curious")].filter(Boolean),"Point down at the link. Show the product one more time.",""],
- ["Last 5s","The close",[val("guar"),`Right now ${val("offer")}. Link's below.`],"Look at the camera and say it like you mean it.",val("offer").replace(/^it's\s+/i,"").toUpperCase()]];
- if(asText)return `${val("product")} · ${cap(val("person"))} · ${FORMATS.find(f=>f.id===wf).n}\nANGLE: ${val("angle")} | CONCEPT: ${val("concept")}\nAwareness: ${val("aware")} · Funnel start: ${val("funnel")}\n\n`+S.map(s=>`${s[0]} ${s[1].toUpperCase()}\n${s[2].join("\n")}\nFILM: ${s[3]}${s[4]?"\nON SCREEN: "+s[4]:""}`).join("\n\n");
- return S;
-}
-function drawWriter(){
- $("fmtChips").innerHTML=FORMATS.map(f=>`<button class="chip${f.id===wf?" on":""}" data-f="${f.id}">${f.n}</button>`).join("");
- const S=templateScript(),fm=FORMATS.find(f=>f.id===wf);
- $("scriptOut").innerHTML=`<div class="outh"><small>${esc(val("product"))} · ${esc(fm.n)}</small><b>${esc(cap(val("person")))}</b></div><div class="outb">`+
-  `<div class="sec"><div class="k">Label</div><p class="say">ANGLE: ${esc(val("angle"))} | CONCEPT: ${esc(val("concept"))}</p><p class="film"><b>AWARENESS</b>${esc(val("aware"))} · <b>FUNNEL</b>${esc(val("funnel"))}</p></div>`+
-  S.map(s=>`<div class="sec"><div class="k">${esc(s[1])}<em>${s[0]}</em></div>${s[2].map(l=>`<p class="say">${esc(l)}</p>`).join("")}<p class="film"><b>FILM</b>${esc(s[3])}</p>${s[4]?`<p class="os"><b>ON SCREEN</b>${esc(s[4])}</p>`:""}</div>`).join("")+
-  `<div class="row"><button class="btn ghost" id="cpScript">Copy script</button><button class="btn ghost" id="toTracker">Add to tracker</button></div></div>`;
- const H=hooks();
- $("allHooks").innerHTML=FORMATS.map(f=>`<div class="hook"><span class="lab">${f.n}</span>“${esc(H[f.id])}”<div style="margin-top:6px"><button class="mini" data-cph="${f.id}">Copy</button></div></div>`).join("");
-}
-document.addEventListener("input",e=>{if(e.target.id&&e.target.id.startsWith("w_")){const o={};FIELDS.forEach(k=>o[k]=$("w_"+k)?.value);LS.set("cb_writer",o);drawWriter()}});
-$("view-writer").addEventListener("change",e=>{if(e.target.tagName==="SELECT"){const o={};FIELDS.forEach(k=>o[k]=$("w_"+k)?.value);LS.set("cb_writer",o);drawWriter()}});
-$("view-writer").addEventListener("click",e=>{
- const c=e.target.closest(".chip");if(c){wf=c.dataset.f;LS.set("cb_fmt",wf);drawWriter();return}
- const h=e.target.closest("[data-cph]");if(h){copy(hooks()[h.dataset.cph]);return}
- if(e.target.id==="cpScript")copy(templateScript(true));
- if(e.target.id==="toTracker"){fillTracker();go("tracker")}
-});
-drawWriter();
-function briefText(){return `Product: ${val("product")} (say it as "${val("noun")}")
-Platform + length: ${val("platform")}
-Real features (exact, never invent more): ${lines("feats").join("; ")}
-Live offer: ${val("offer")}
-Guarantee: ${val("guar")}
-Creator on camera: a mom over 40 living off-grid in Hawai'i; lifestyle, travel and tech creator.
-ONE PERSON: ${val("person")}
-Pain moments: ${lines("pains").join("; ")}
-Dream outcome: ${val("dream")} without ${val("without")}
-Secretly wants: ${val("wish")}
-Awareness: ${val("aware")}. Funnel start: ${val("funnel")}.
-ANGLE: ${val("angle")} | CONCEPT: ${val("concept")}`}
-function fillTracker(){$("t_brand").value=val("product");$("t_platform").value=val("platform");$("t_person").value=val("person");$("t_pain").value=lines("pains")[0]||"";$("t_hook").value=FORMATS.find(f=>f.id===wf).n;$("t_funnel").value=val("funnel");$("t_angle").value=val("angle");$("t_concept").value=val("concept");$("t_hookline").value=hooks()[wf];$("t_check").value=ck.length;$("tAddBox").open=true}
-
-/* ---------- Claude (sample) ---------- */
-const RULES=`THE CONTENT BIBLE RULES (one person, one pain; Colin Reich's method):
-1. Talk to ONE specific person (qualifiers: gender, age, job/role, lifestyle, situation) about ONE pain or dream outcome. Best hook: "If you're [specific person] + [specific pain or dream outcome]".
-2. Get below the surface: what problem, why it bothers them, what they SECRETLY wish. Put the secret wish in the script.
-3. Level 100, never level 1. Level 1 = "This is a silent alarm that vibrates on your wrist, you guys have to try it." Level 100 = "If you finally got the baby down at 3am and you're lying there dreading your own alarm, because one beep means another hour of rocking, put this on your wrist tonight."
-4. Never a feature on its own: FEATURE + so + DREAM OUTCOME or PAIN GONE.
-5. Hook formats: avatar call-out; pain point stack (3 specific pains); stay the hell away (not because feature+outcome x3, but because twist); I'm returning this (not because x3, but because the offer); anti hook (if you love [pain], keep scrolling); someone who loves them; secret wish.
-6. Hook principles: front-load, strong visual or strong words, seconds 3-15 must pay off the hook, don't open with product/offer on top of funnel, speak like a person, specific beats vague, no dead or copied hooks, no "hey guys".
-7. Doesn't look like an ad: product held back 10-15s where possible. Pain moments are filmed, not described.
-8. Body raises perceived value: feature+outcome, feature+pain gone, price anchoring, proof, one honest line. Weave in 2-3 objection killers.
-9. Get the click: anchoring/comparison, curiosity, real scarcity + proof, guarantee + offer.
-10. Close: real urgency + risk reversal (guarantee) + benefit echo. Never vague "link below". Never fake scarcity.
-11. Compliance: supports/helps, never cures/treats/fixes. Use only the given facts. Never invent facts about the creator.
-12. Believable for the creator's real life. Label: ANGLE | CONCEPT.
-13. Value equation (Hormozi's framework): make the dream outcome vivid, prove the likelihood on screen, shrink the time delay and the effort.
-14. Data from the creator's first video-ad sale on Trybe: hook 27%, but retention fell to 7% by second 12 and 1% by the CTA. So prove the hook's promise by second 3-5, put a reason to click by 10-15s, keep it 20-30s.
-15. Delivery marks in every script: [UP] disbelief, [DOWN] confiding drop, [PAUSE] before the payoff, [CALM] expert voice for features. One point per video: a second point is a second video.`;
-const CHECKTXT=CHECK.map((c,i)=>`${i+1}. ${c[0]}: ${c[1]}`).join("\n");
-const REVTXT=REVIEWERS.map((r,i)=>`${i+1}. ${r[0]}: ${r[1]}`).join("\n");
-const use=n=>{try{return window.claude?.use?Promise.resolve(window.claude.use(n)):Promise.resolve(null)}catch(e){return Promise.resolve(null)}};
-let samp=null;
-use("sample").then(s=>{samp=s;if(!s)noAI()}).catch(()=>noAI());
-setTimeout(()=>{if(!samp)noAI(true)},15000);
-function noAI(soft){if(samp)return;["aiWriteStatus","pStatus","sStatus"].forEach(id=>{const el=$(id);if(el&&!el.textContent)el.textContent=soft?"Connecting to Claude... if this stays, ask Claude in chat to run this step.":"Claude isn't available in this view. Ask Claude in chat to run this step: it follows the same rules."})}
-async function ask(prompt,statusEl,btn){
- if(!samp){statusEl.textContent="Claude isn't available in this view. Ask Claude in chat to run this step.";return null}
- btn.disabled=true;statusEl.textContent="Working... this can take a minute.";
- try{const r=await samp.json(prompt,{modelTier:"complex",cache:false});statusEl.textContent="";return r}
- catch(e){statusEl.textContent=e&&e.code==="not_granted"?"Permission wasn't given, so Claude can't run this here.":e&&e.code==="rate_limited"?"Too many requests right now. Try again in a minute.":"That didn't work. Try again.";return null}
- finally{btn.disabled=false}
-}
-$("aiWrite").onclick=async()=>{
- const r=await ask(`${RULES}\n\nBRIEF\n${briefText()}\nPreferred hook format: ${FORMATS.find(f=>f.id===wf).n}\n\nWrite the single best level 100 UGC script for this one person. Then check it yourself against this checklist and fix anything that fails:\n${CHECKTXT}\n\nReturn JSON: {"script": "the full timed script as plain text with sections 0-5s HOOK, 5-12s BELOW THE SURFACE, 12-25s BODY, 25-33s GET THE CLICK, LAST 5s CLOSE, each with the spoken lines, FILM: shot, ON SCREEN: text; then the ANGLE | CONCEPT label", "hooks": ["the same person in all 7 hook formats, 7 strings"], "concepts": ["2-3 genuinely different concepts from the same angle"]}`,$("aiWriteStatus"),$("aiWrite"));
- if(!r)return;
- const txt=(r.script||"")+"\n\nSAME PERSON, 7 HOOKS\n"+(r.hooks||[]).map((h,i)=>`${i+1}. ${h}`).join("\n")+"\n\nMORE CONCEPTS FROM THIS ANGLE\n"+(r.concepts||[]).map(c=>"• "+c).join("\n");
- $("aiWriteOut").textContent=txt;$("aiWriteOut").hidden=false;$("aiWriteBtns").hidden=false;LS.set("cb_aiscript",txt);$("s_claude").value=r.script||txt;
-};
-const lastAI=LS.get("cb_aiscript","");if(lastAI){$("aiWriteOut").textContent=lastAI;$("aiWriteOut").hidden=false;$("aiWriteBtns").hidden=false}
-$("aiCopy").onclick=()=>copy($("aiWriteOut").textContent);
-$("aiToPanel").onclick=()=>{$("p_brief").value=briefText();$("p_script").value=$("aiWriteOut").textContent;go("panel")};
-$("toPanel").onclick=()=>{$("p_brief").value=briefText();$("p_script").value=templateScript(true);go("panel")};
-
-function drawPanel(r,el){
- const rv=(r.reviewers||[]).slice(0,10),low=Math.min(...rv.map(x=>+x.score||0)),ckFails=(r.checklist||[]).filter(c=>!c.pass),pass=rv.length===10&&low>=9&&!ckFails.length;
- el.innerHTML=`<div class="verdict ${pass?"pass":"fail"}">${pass?"Passed: every reviewer 9+ and 18 of 18.":"Not yet: lowest score "+esc(low)+", "+ckFails.length+" checklist fail"+(ckFails.length===1?"":"s")+"."}</div>`+
-  rv.map((x,i)=>`<div class="rv"><div class="num ${+x.score>=9?"p":"f"}">${esc(x.score)}</div><b>${esc(REVIEWERS[i]?.[0]||x.name)}</b><p>${esc(x.comment)}</p>${+x.score<9?`<p class="fix">Weakest: “${esc(x.weakest_line)}” → ${esc(x.fix)}</p>`:""}</div>`).join("")+
-  (ckFails.length?`<div class="dont"><span class="lab">Checklist fails</span>${ckFails.map(c=>`<div>✕ ${esc(c.item)}: ${esc(c.note)}</div>`).join("")}</div>`:"")+
-  (r.revised_script?`<h3>Revised script (all fixes applied)</h3><div class="pre">${esc(r.revised_script)}</div><div class="row"><button class="btn" id="pAgain">Run the panel on the revision</button><button class="btn ghost" id="pCopy">Copy revision</button></div>`:"");
- const a=$("pAgain");if(a)a.onclick=()=>{$("p_script").value=r.revised_script;$("pRun").click()};
- const c=$("pCopy");if(c)c.onclick=()=>copy(r.revised_script);
- $("t_panel").value=low;
-}
-$("pRun").onclick=async()=>{
- const s=$("p_script").value.trim();if(!s){$("pStatus").textContent="Paste a script first.";return}
- const r=await ask(`You are a panel of 10 senior advertisers reviewing one UGC script. Be harsh and specific: 9-10 only if it is genuinely top-tier, specific to one person, and follows every rule. Never give points for effort.\n\n${RULES}\n\nTHE PANEL\n${REVTXT}\n\nCHECKLIST (18)\n${CHECKTXT}\n\nBRIEF\n${$("p_brief").value}\n\nSCRIPT\n${s}\n\nReturn JSON: {"reviewers":[{"name":"","score":0,"comment":"one sentence","weakest_line":"exact quote","fix":"the rewritten line"} x10 in panel order], "checklist":[{"item":"","pass":true,"note":""} x18], "revised_script": "if any reviewer scored under 9 or any checklist item failed, the full script rewritten with every fix applied, same timed format; otherwise empty string"}`,$("pStatus"),$("pRun"));
- if(r){LS.set("cb_panel",r);drawPanel(r,$("pOut"))}
-};
-const lastPanel=LS.get("cb_panel",null);if(lastPanel)drawPanel(lastPanel,$("pOut"));
-
-function buildChallenger(){
- $("chPrompt").textContent=`You are competing against another AI to write the best-converting UGC script for one video. A panel of 10 senior advertisers will score both scripts blind. Write your single best script.\n\nBRIEF\n${briefText()}\n\n${RULES}\n\nFORMAT\nTimed sections: 0-5s HOOK, 5-12s BELOW THE SURFACE, 12-25s BODY, 25-33s GET THE CLICK, LAST 5s CLOSE. For each: the spoken lines, FILM: the shot, ON SCREEN: the text overlay.`;
-}
-$("chCopy").onclick=()=>{buildChallenger();copy($("chPrompt").textContent)};
-$("sRun").onclick=async()=>{
- const a=$("s_claude").value.trim(),b=$("s_gpt").value.trim();if(!a||!b){$("sStatus").textContent="Paste both scripts first.";return}
- const flip=Math.random()<.5,A=flip?b:a,B=flip?a:b;
- const r=await ask(`Judge two UGC scripts blind for the same brief. You don't know who wrote which. Be honest and harsh.\n\n${RULES}\n\nTHE PANEL\n${REVTXT}\n\nBRIEF\n${briefText()}\n\nSCRIPT A\n${A}\n\nSCRIPT B\n${B}\n\nReturn JSON: {"reviewers":[{"name":"","a":0,"b":0,"deciding_line":"the line that decides it"} x10 in panel order], "winner":"A or B", "why":"two sentences", "steal":["up to 3 best lines from the losing script"], "merged_script":"the best of both, full timed script, must deserve 9+ from every reviewer"}`,$("sStatus"),$("sRun"));
- if(!r)return;
- const who=x=>x==="A"?(flip?"ChatGPT":"Claude"):(flip?"Claude":"ChatGPT");
- const rv=(r.reviewers||[]).slice(0,10),ta=rv.reduce((s,x)=>s+(+x.a||0),0),tb=rv.reduce((s,x)=>s+(+x.b||0),0);
- const res={winner:who(r.winner),why:r.why,steal:r.steal||[],merged:r.merged_script||"",rows:rv.map((x,i)=>({n:REVIEWERS[i]?.[0]||x.name,c:flip?x.b:x.a,g:flip?x.a:x.b,d:x.deciding_line})),tc:flip?tb:ta,tg:flip?ta:tb};
- LS.set("cb_show",res);drawShow(res);
- $("t_show").value=res.winner==="Claude"?"Claude won":"ChatGPT won";
-};
-function drawShow(r){
- $("sOut").innerHTML=`<div class="verdict pass">${esc(r.winner)} wins · Claude ${esc(r.tc)} vs ChatGPT ${esc(r.tg)}</div><p>${esc(r.why)}</p>`+
- `<div class="bars">${r.rows.map(x=>`<div><span>${esc(x.n)}</span><b style="color:var(--pink)">C ${esc(x.c)}</b>&nbsp;·&nbsp;<b>G ${esc(x.g)}</b></div>`).join("")}</div>`+
- (r.steal.length?`<h3>Worth stealing from the loser</h3>${r.steal.map(s=>`<div class="hook">“${esc(s)}”</div>`).join("")}`:"")+
- (r.merged?`<h3>Merged best of both</h3><div class="pre">${esc(r.merged)}</div><div class="row"><button class="btn" id="mPanel">Send merged to the panel</button><button class="btn ghost" id="mCopy">Copy</button></div>`:"");
- const m=$("mPanel");if(m)m.onclick=()=>{$("p_brief").value=briefText();$("p_script").value=r.merged;go("panel")};
- const c=$("mCopy");if(c)c.onclick=()=>copy(r.merged);
-}
-const lastShow=LS.get("cb_show",null);if(lastShow)drawShow(lastShow);
-
-/* ---------- tracker ---------- */
-const STATUSES=["Idea","Scripted","Panel passed","Ready to film","Filmed","Submitted","Approved","Winner","Rejected"];
-$("t_status").innerHTML=STATUSES.map(s=>`<option${s==="Ready to film"?" selected":""}>${s}</option>`).join("");
-$("tFilter").innerHTML=`<option value="">All statuses</option>`+STATUSES.map(s=>`<option>${s}</option>`).join("");
-$("t_hook").innerHTML=FORMATS.map(f=>`<option>${f.n}</option>`).join("")+"<option>Other</option>";
-const PERF=[["live","Went live (date)","date"],["hookRate","Hook rate %","n"],["holdRate","Hold rate %","n"],["sellPct","Still watching at selling point %","n"],["ctaPct","Still watching at CTA %","n"],["avgWatch","Avg watch (seconds)","n"],["clicks","Link clicks","n"],["ctr","Click rate %","n"],["spend","Spend","s"],["orders","Orders","n"],["sales","Sales $","n"],["earned","Earned $","n"]];
-$("tPerf").innerHTML=PERF.map(f=>`<div><label class="f" for="tp_${f[0]}">${f[1]}</label>${f[2]==="s"?`<select id="tp_${f[0]}"><option value="">–</option><option>Low</option><option>Medium</option><option>High</option></select>`:`<input class="t" id="tp_${f[0]}" ${f[2]==="date"?'type="date"':'type="number" step="any" min="0" inputmode="decimal"'}>`}</div>`).join("");
-let editing=null;
-let rows=[],db=null,dbLive=false;
-const loadLocal=()=>{rows=LS.get("cb_rows",[]);drawTracker()};
-loadLocal();
-use("db").then(d=>{
- if(!d){$("tStatusMsg").textContent="Saved on this device only. Open it signed in to save to your account.";return}
- db=d;const tm=setTimeout(()=>{if(!dbLive)$("tStatusMsg").textContent="Still loading your tracker..."},10000);
- db.collection("scripts").onSnapshot(s=>{clearTimeout(tm);dbLive=true;$("tStatusMsg").textContent="";rows=s.docs.map(d=>({id:d.id,...d.data()}));drawTracker()},()=>{clearTimeout(tm);$("tStatusMsg").textContent="Couldn't reach your saved tracker. Showing this device's copy."});
-}).catch(()=>{});
-async function saveRow(r){
- if(db){try{await db.doc("scripts/"+r.id).set(r);return}catch(e){toast("Couldn't save to your account")}}
- const i=rows.findIndex(x=>x.id===r.id);if(i<0)rows.unshift(r);else rows[i]=r;LS.set("cb_rows",rows);drawTracker();
-}
-async function delRow(id){if(db){try{await db.doc("scripts/"+id).delete();return}catch(e){}}rows=rows.filter(r=>r.id!==id);LS.set("cb_rows",rows);drawTracker()}
-function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-const TF=["brand","platform","person","pain","hook","funnel","angle","concept","check","panel","show","status","hookline","notes"];
-$("tForm").addEventListener("submit",e=>{e.preventDefault();
- const old=editing?rows.find(x=>x.id===editing):null;
- const r={...(old||{}),id:old?old.id:"s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:old?old.date:today(),brand:$("t_brand").value.trim(),platform:$("t_platform").value.trim(),person:$("t_person").value.trim(),pain:$("t_pain").value.trim(),hook:$("t_hook").value,funnel:$("t_funnel").value,angle:$("t_angle").value.trim(),concept:$("t_concept").value.trim(),check:$("t_check").value===""?null:+$("t_check").value,panel:$("t_panel").value===""?null:+$("t_panel").value,showdown:$("t_show").value,status:$("t_status").value,hookline:$("t_hookline").value.trim(),notes:$("t_notes").value.trim()};
- PERF.forEach(f=>{const v=$("tp_"+f[0]).value;r[f[0]]=v===""?null:(f[2]==="n"?+v:v)});
- if(!r.brand)return;saveRow(r);endEdit();toast(old?"Updated":"Saved");
-});
-function endEdit(){editing=null;$("tForm").reset();$("t_status").value="Ready to film";$("tSave").textContent="Save script";$("tCancel").hidden=true;$("tAddBox").querySelector("summary").textContent="Add a script"}
-$("tCancel").onclick=endEdit;
-function startEdit(id){const r=rows.find(x=>x.id===id);if(!r)return;editing=id;
- const m={brand:"t_brand",platform:"t_platform",person:"t_person",pain:"t_pain",hook:"t_hook",funnel:"t_funnel",angle:"t_angle",concept:"t_concept",check:"t_check",panel:"t_panel",showdown:"t_show",status:"t_status",hookline:"t_hookline",notes:"t_notes"};
- Object.entries(m).forEach(([k,id])=>{$(id).value=r[k]??""});PERF.forEach(f=>{$("tp_"+f[0]).value=r[f[0]]??""});
- $("tSave").textContent="Update script";$("tCancel").hidden=false;const box=$("tAddBox");box.open=true;box.querySelector("summary").textContent="Edit: "+(r.brand||"");box.scrollIntoView({block:"start"})}
-const pct=v=>v==null?"–":v+"%";
-function perfLine(r){if(!PERF.some(f=>r[f[0]]!=null&&f[0]!=="live"))return "";
- const bits=[["Hook",pct(r.hookRate)],["Hold",pct(r.holdRate)],["At sell point",pct(r.sellPct)],["At CTA",pct(r.ctaPct)],["Avg watch",r.avgWatch==null?"–":r.avgWatch+"s"],["Clicks",r.clicks??"–"],["CTR",pct(r.ctr)],["Spend",r.spend||"–"],["Orders",r.orders??"–"],["Sales",r.sales==null?"–":"$"+r.sales],["Earned",r.earned==null?"–":"$"+r.earned]];
- return `<div class="perf">${bits.map(b=>`<div><span>${b[0]}</span><b>${esc(b[1])}</b></div>`).join("")}</div>`}
-
-function drawTracker(){
- const q=$("tSearch").value.toLowerCase(),f=$("tFilter").value;
- const list=[...rows].sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.id>a.id?1:-1)).filter(r=>(!f||r.status===f)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
- $("hdrCount").textContent=rows.length;
- const n=s=>rows.filter(r=>r.status===s).length,passed=rows.filter(r=>r.check===18&&r.panel>=9).length;
- const earned=rows.reduce((a,r)=>a+(+r.earned||0),0),best=Math.max(0,...rows.map(r=>+r.hookRate||0)),orders=rows.reduce((a,r)=>a+(+r.orders||0),0);
- $("tStats").innerHTML=`<div><b>${rows.length}</b><span>Scripts</span></div><div><b>${passed}</b><span>Passed all gates</span></div><div><b>${orders}</b><span>Orders</span></div><div><b>$${earned.toFixed(2)}</b><span>Earned</span></div>`+(best?`<p class="small" style="grid-column:1/-1;margin:0">Best hook rate so far: ${best}%</p>`:"");
- $("tList").innerHTML=list.length?list.map(r=>`<div class="trow"><div class="h"><div><b>${esc(r.brand)}</b><div class="m">${esc(r.date)} · ${esc(r.platform)} · ${esc(r.hook)} · ${esc(r.funnel)} funnel</div></div><span style="display:flex;gap:6px;flex:none"><button class="mini" data-edit="${esc(r.id)}">Edit</button> <button class="mini" data-del="${esc(r.id)}" aria-label="Delete">✕</button></span></div>`+
- `<p><span>Person:</span> ${esc(r.person)}</p>${r.pain?`<p><span>Pain:</span> ${esc(r.pain)}</p>`:""}${r.hookline?`<p><span>Hook:</span> “${esc(r.hookline)}”</p>`:""}<p><span>Label:</span> ANGLE: ${esc(r.angle)} | CONCEPT: ${esc(r.concept)}</p>`+
- `<p><span class="pill ${r.check===18?"ok":"no"}">Checklist ${r.check??"–"}/18</span><span class="pill ${r.panel>=9?"ok":"no"}">Panel low ${r.panel??"–"}</span><span class="pill">${esc(r.showdown)}</span></p>${perfLine(r)}${r.notes?`<p class="small">${esc(r.notes)}</p>`:""}`+
- `<p><label class="small" for="st_${esc(r.id)}">Status </label><select id="st_${esc(r.id)}" data-st="${esc(r.id)}">${STATUSES.map(s=>`<option${s===r.status?" selected":""}>${s}</option>`).join("")}</select></p></div>`).join(""):`<div class="panel small">No scripts yet. Build one in the Script Writer and tap “Add to tracker”.</div>`;
-}
-$("tList").addEventListener("change",e=>{const id=e.target.dataset.st;if(!id)return;const r=rows.find(x=>x.id===id);if(r)saveRow({...r,status:e.target.value})});
-$("tList").addEventListener("click",e=>{if(e.target.dataset.edit){startEdit(e.target.dataset.edit);return}const id=e.target.dataset.del;if(!id)return;const b=e.target;if(b.dataset.sure){delRow(id)}else{b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="✕"}},2500)}});
-$("tSearch").oninput=drawTracker;$("tFilter").onchange=drawTracker;
-$("tCsv").onclick=()=>{const K=["date","brand","platform","person","pain","hook","hookline","funnel","angle","concept","check","panel","showdown","status","notes",...PERF.map(f=>f[0])];copy([K.join(","),...rows.map(r=>K.map(k=>`"${String(r[k]??"").replace(/"/g,'""')}"`).join(","))].join("\n"))};
-addEventListener("claude:export",e=>e.detail.setRows("#tList",rows.map(r=>({Date:r.date,Brand:r.brand,Platform:r.platform,Person:r.person,Pain:r.pain,Hook:r.hookline,Format:r.hook,Funnel:r.funnel,Angle:r.angle,Concept:r.concept,Checklist:r.check,Panel:r.panel,Showdown:r.showdown,Status:r.status,Notes:r.notes,"Hook rate %":r.hookRate,"Hold rate %":r.holdRate,"At sell point %":r.sellPct,"At CTA %":r.ctaPct,"Avg watch s":r.avgWatch,Clicks:r.clicks,"CTR %":r.ctr,Spend:r.spend,Orders:r.orders,"Sales $":r.sales,"Earned $":r.earned}))));
-
-go(location.hash.slice(1)||"home",false);
-}
-</script>
+<script src="bible.js"></script>
+<script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

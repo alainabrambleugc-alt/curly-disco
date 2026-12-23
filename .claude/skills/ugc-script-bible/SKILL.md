@@ -19,6 +19,8 @@ Only use these facts. Never invent anything about her (kids' ages, pets, car, sk
 
 ## Gate 0: the brief (get it before writing)
 
+Check the app first with `db_list` (artifact in Gate 8's tracker step): `briefs` holds saved product briefs, `people` holds the people bank. Save new ones there. Trybe currently gives her top-of-funnel briefs, so the default CTA is soft: ask them to look, check or test something, using one trigger from `TRIGGERS` in `content-bible/bible.js`.
+
 You need all of these. Pull them from the brief, the product page or the brand's notes; ask Alaina only for what you can't find.
 
 1. Brand, product, platform (TikTok Shop, Trybe, Meta, IG Reels), length.
@@ -79,6 +81,8 @@ Rotate the person, not the hook. One product, six people, six different videos.
 
 When Alaina asks for a better hook, don't brainstorm. Pull the 100 to 200 most-viewed videos and ads in that niche (DarkUGC top_hooks and search, Meta Ad Library through Adspo or Motion, Blueprint outliers, Sandcastles watchlist, Apify TikTok scraping when it connects). Group their openings into shared patterns (the template under the words), with view counts and links. Then rewrite the strongest 2 to 3 patterns for this one person, in Alaina's words, with delivery marks. Say which videos each pattern came from.
 
+What's already been pulled is in `content-bible/hooks.json` (`shop`): 122 real openings with views and links, sorted into 11 patterns. Start there, then pull fresh ones for the niche. 66 of them promote apps, so they show structure, not proof of sales. Views aren't sales.
+
 Her own proven pattern (Chef Preserve, her first sale from a video ad on Trybe: 27.2% hook rate, 3.5% click rate): **"If you think [mistaken belief about the problem], I thought so too."** Rotate the person; keep the pattern.
 
 ## Gate 5: the script structure (timed)
@@ -104,8 +108,7 @@ Measured on her Chef Preserve video (first sale from a video ad on Trybe): the h
 
 ### Lessons from her own numbers
 
-Her track record so far: a static ad the brand ran has earned about $120 in commission (around $2,000 in sales). The Chef Preserve video is her first sale from a video ad on Trybe. A Darwin Security video exists but isn't a commission partnership, so it has no stats.
-
+Her track record is in the app's tracker (collection `scripts`): read it with `db_list` before writing. The Chef Preserve video is her first sale from a video ad on Trybe. This repo is public, so keep earnings out of its files.
 
 Chef Preserve video (first sale from a video ad on Trybe; top of funnel, 40s): hook 27.2%, hold 15.5%, 181 clicks, 3.5% click rate, 1 order, 6.5s average watch. Retention: 27% at 0:03, 7% at the selling point (0:12), 1% at the CTA (0:36).
 - Prove the hook's promise by second 3 to 5 (a demo beats setup lines).
@@ -189,5 +192,6 @@ In this order, short and scannable:
 - Open with the product and the discount (unless it is a deliberate bottom-of-funnel video).
 - Naked features, level 1 lines, "hey guys", "you guys have to try this", "link below" on its own.
 - A stunt hook with a weak middle.
+- A claim that she's used the product, or that something happened to her, unless she or the brief said so. Write `[ASK: ...]` instead. This includes the "I'm returning this" and "that was me" lines.
 - Medical or cure claims, invented specs, invented reviews, fake countdowns, "only 3 left".
 - A person or story that isn't believable for Alaina.

@@ -8,4 +8,12 @@ Any time Alaina asks for a UGC, shoppable, TikTok Shop, Trybe, Meta ad or short-
 
 No generic hooks, no level 1 lines, no naked features, no invented facts about Alaina or the product.
 
+## Personal brand content has its own bible
+
+For anything on Alaina's own page (yaps, voiceovers, carousels, captions, hooks), use the `personal-brand-bible` skill instead. Same gates and pass bar, different person, stages, checklist and panel.
+
+## This repo is public
+
+Never commit Alaina's life story, audience profile, private guardrails or earnings. They belong in the app's private database.
+
 Reference: `content-bible/METHOD.md` (the full method), `content-bible/SHOWDOWN.md` (the ChatGPT showdown), `content-bible/README.md` (the app and tracker).
