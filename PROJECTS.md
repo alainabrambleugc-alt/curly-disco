@@ -3,12 +3,14 @@
 Working one at a time, in this order.
 
 ## 1. Filming tracker (in progress)
+Live page: https://claude.ai/artifact/NMfzA4ACTdu65GJ7yPYznK (source in `filming-tracker/index.html`; scripts are stored in the page's database, readable only by Alaina and her Editors).
+
 A single place for every script, split into two sides:
 
 | Personal brand | UGC jobs (client work) |
 |---|---|
 | Alaina Bramble UGC | Ghost Growth IO |
-| Mama Wild | Suno (trial just came in) |
+| Mama Wild | soona (trial video due Dec 24) |
 | Root Creative | (more as they come) |
 | ADHD Engine | |
 

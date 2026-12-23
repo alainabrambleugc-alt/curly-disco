@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filming tracker</title>
+<meta name="claude:search" content="A filming and script tracker for a UGC creator, split into two sides: personal brand content and paid UGC client jobs. Each script is a card showing its brand, hook, status and due date; opening one shows the full hook, body and call to action with filming notes, and a big-text read view for filming. Works like a content calendar or production board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101516);--ink:light-dark(#16201f,#eef3f2);--soft:light-dark(#5b6766,#a7b4b2);
+--line:light-dark(#e3e8e7,#26302f);--card:light-dark(#ffffff,#161d1e);--field:light-dark(#f4f6f6,#1d2627);
+--personal:#d9482b;--ugc:#0d6b70;--side:var(--ugc);--warn:#c4141c;--ok:light-dark(#1e7a3c,#5fc983);
+--band-ink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-side=personal]{--side:var(--personal)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid light-dark(#111,#fff);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* band */
+header{background:var(--side);color:var(--band-ink);transition:background .25s}
+header .wrap{padding-top:28px;padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+.sum{font-size:16px;opacity:.92;margin-top:8px}
+.sum b{font-weight:600}
+#add{background:#fff;color:var(--side);border:0;border-radius:999px;padding:0 22px;min-height:44px;font-weight:600}
+.sides{display:flex;gap:6px;margin-top:24px}
+.sides button{flex:1 1 0;max-width:320px;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:14px 14px 0 0;padding:14px 18px;text-align:left;min-height:64px}
+.sides button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.sides b{display:block;font-family:Archivo,sans-serif;font-size:19px}
+.sides span{font-size:14px;opacity:.8}
+
+/* toolbar */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:20px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 420px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:38px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--side);border-color:var(--side);color:#fff}
+#q{flex:0 1 260px;border:1px solid var(--line);background:var(--field);border-radius:10px;padding:0 12px;min-height:44px;font-size:16px}
+.note{font-size:14px;color:var(--soft);padding:4px 0 0;min-height:22px}
+
+/* board */
+main{padding-bottom:64px}
+.group{margin-top:26px}
+.group h2{font-size:20px;display:flex;gap:10px;align-items:baseline}
+.group h2 small{font:500 14px Inter,sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card .brand{font-size:13px;font-weight:600;color:var(--side)}
+.card h3{font-size:18px;line-height:1.2}
+.card h3 button{all:unset;cursor:pointer}
+.card h3 button:hover{text-decoration:underline}
+.card h3 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.hook{color:var(--soft);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}
+.meta select{border:1px solid var(--line);background:var(--field);border-radius:8px;min-height:38px;padding:0 8px;font-size:15px}
+.due{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--field)}
+.due.late{background:var(--warn);color:#fff}
+.due.soon{background:light-dark(#ffe2dc,#4a1d16);color:light-dark(#8a1f0e,#ffb9a9)}
+.pay{font-size:13px;color:var(--soft)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:28px;text-align:center;color:var(--soft);margin-top:24px}
+details.done{margin-top:26px}
+details.done summary{font:700 20px Archivo,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
+
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;width:min(760px,100% - 24px);max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,15,.55)}
+.dh{background:var(--side);color:#fff;padding:18px 22px;display:flex;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1}
+.dh h2{font-size:22px}
+.x{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:10px;min-width:44px;min-height:44px;font-size:20px}
+form{padding:18px 22px 22px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+label input,label select,label textarea{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:400;width:100%}
+textarea{resize:vertical;line-height:1.5}
+#f-hook{min-height:70px}#f-body{min-height:160px}#f-cta{min-height:60px}#f-notes{min-height:110px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.acts .sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 16px;min-height:44px;font-weight:600}
+.btn.main{background:var(--side);border-color:var(--side);color:#fff}
+.btn.del{color:var(--warn)}
+.src{font-size:15px}
+.src a{color:var(--side);font-weight:600}
+#msg{font-size:14px;color:var(--soft)}
+
+/* read view */
+dialog#read{width:100%;height:100%;max-width:none;max-height:none;margin:0;border-radius:0;background:#0d1213;color:#f4f7f6;overflow:auto}
+#read .in{max-width:900px;margin:0 auto;padding:28px 24px 80px}
+#read .rt{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:#0d1213;padding:8px 0}
+#read h2{font-size:clamp(20px,3vw,28px)}
+#read .lbl{font:700 15px Archivo,sans-serif;color:#ff9b85;margin-top:28px}
+#read p{font-size:clamp(26px,4vw,40px);line-height:1.35;margin:6px 0 0;white-space:pre-wrap}
+#read .sz{display:flex;gap:8px}
+#read button{background:#22302f;color:#fff;border:0;border-radius:10px;min-width:44px;min-height:44px;font-weight:600;padding:0 14px}
+@media(prefers-reduced-motion:reduce){header{transition:none}}
+</style>
+</head>
+<body data-side="personal">
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Filming tracker</h1>
+        <div class="sum" id="sum">Loading your scripts…</div>
+      </div>
+      <button id="add" type="button">+ Add script</button>
+    </div>
+    <div class="sides" role="tablist">
+      <button role="tab" id="t-personal" aria-selected="true" data-side="personal"><b>Personal brand</b><span id="n-personal">0 scripts</span></button>
+      <button role="tab" id="t-ugc" aria-selected="false" data-side="ugc"><b>UGC jobs</b><span id="n-ugc">0 scripts</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <input id="q" type="search" placeholder="Search scripts" aria-label="Search scripts">
+  </div>
+  <div class="note" id="note"></div>
+  <div id="board"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="dh"><h2 id="d-title">Script</h2><button class="x" type="button" id="d-x" aria-label="Close">×</button></div>
+  <form id="frm">
+    <div class="row">
+      <label>Side<select id="f-side"><option value="personal">Personal brand</option><option value="ugc">UGC jobs</option></select></label>
+      <label>Brand<input id="f-brand" list="brands" autocomplete="off"></label>
+      <label>Client or agency<input id="f-client" autocomplete="off"></label>
+    </div>
+    <label>Title<input id="f-title" autocomplete="off" required></label>
+    <div class="row">
+      <label>Status<select id="f-status"></select></label>
+      <label>Due<input id="f-due" type="date"></label>
+      <label>Film day<input id="f-film" type="date"></label>
+      <label>Pay<input id="f-pay" autocomplete="off" placeholder="e.g. $150"></label>
+    </div>
+    <label>Hook<textarea id="f-hook"></textarea></label>
+    <label>Body<textarea id="f-body"></textarea></label>
+    <label>Call to action<textarea id="f-cta"></textarea></label>
+    <label>Filming notes<textarea id="f-notes"></textarea></label>
+    <label>Link to brief or source<input id="f-url" type="url" placeholder="https://"></label>
+    <div class="src" id="src"></div>
+    <div class="acts">
+      <button class="btn main" type="submit">Save</button>
+      <button class="btn" type="button" id="d-read">Read to film</button>
+      <button class="btn" type="button" id="d-copy">Copy script</button>
+      <span class="sp"></span>
+      <button class="btn del" type="button" id="d-del">Delete</button>
+    </div>
+    <div id="msg" role="status"></div>
+  </form>
+</dialog>
+<datalist id="brands"></datalist>
+
+<dialog id="read" aria-label="Script read view">
+  <div class="in">
+    <div class="rt"><h2 id="r-title"></h2><div class="sz"><button id="r-minus" type="button" aria-label="Smaller text">A−</button><button id="r-plus" type="button" aria-label="Bigger text">A+</button><button id="r-x" type="button">Close</button></div></div>
+    <div id="r-body"></div>
+  </div>
+</dialog>
+
+<script type="module">
+{
+const STATUSES=["Brief in","Scripting","Ready to film","Filmed","Editing","Delivered","Posted"];
+const DONE=new Set(["Delivered","Posted"]);
+const ORDER=["Ready to film","Scripting","Brief in","Filmed","Editing"];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const F=["side","brand","client","title","status","due","film","pay","hook","body","cta","notes","url"];
+
+let db=null,rows=new Map(),loaded=false,side="personal",brand="",q="",openId=null,draft=null,readSize=1;
+
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const parseDay=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||""))return null;const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const daysTo=s=>{const d=parseDay(s);return d?Math.round((d-today())/864e5):null};
+const fmtDay=s=>{const d=parseDay(s);return d?d.toLocaleDateString(undefined,{month:"short",day:"numeric"}):""};
+
+$("f-status").innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join("");
+
+function list(){return [...rows.values()]}
+function visible(){
+  const t=q.trim().toLowerCase();
+  return list().filter(r=>r.side===side&&(!brand||r.brand===brand)&&(!t||[r.title,r.brand,r.client,r.hook,r.body,r.cta,r.notes].join(" ").toLowerCase().includes(t)));
+}
+function dueChip(r){
+  if(DONE.has(r.status)||!r.due)return "";
+  const n=daysTo(r.due);if(n===null)return "";
+  const cls=n<0?"late":n<=3?"soon":"";
+  const txt=n<0?`Overdue · ${fmtDay(r.due)}`:n===0?"Due today":n===1?"Due tomorrow":`Due ${fmtDay(r.due)}`;
+  return `<span class="due ${cls}">${txt}</span>`;
+}
+function sortKey(r){const d=parseDay(r.due);return d?d.getTime():9e15}
+function card(r){
+  const opts=STATUSES.map(s=>`<option${s===r.status?" selected":""}>${s}</option>`).join("");
+  return `<article class="card"><div class="brand">${esc(r.brand||"No brand")}${r.client?" · "+esc(r.client):""}</div>
+  <h3><button type="button" data-open="${esc(r.id)}">${esc(r.title||"Untitled script")}</button></h3>
+  ${r.hook?`<div class="hook">${esc(r.hook)}</div>`:""}
+  <div class="meta"><select data-status="${esc(r.id)}" aria-label="Status for ${esc(r.title)}">${opts}</select>${dueChip(r)}${r.pay?`<span class="pay">${esc(r.pay)}</span>`:""}</div></article>`;
+}
+function render(){
+  document.body.dataset.side=side;
+  for(const s of["personal","ugc"]){
+    $("t-"+s).setAttribute("aria-selected",s===side);
+    const n=list().filter(r=>r.side===s),open=n.filter(r=>!DONE.has(r.status));
+    $("n-"+s).textContent=`${open.length} open · ${n.length} total`;
+  }
+  const all=list().filter(r=>!DONE.has(r.status));
+  const ready=all.filter(r=>r.status==="Ready to film").length;
+  const week=all.filter(r=>{const n=daysTo(r.due);return n!==null&&n<=7}).length;
+  $("sum").innerHTML=loaded?`<b>${ready}</b> ready to film · <b>${week}</b> due in the next 7 days · <b>${all.length}</b> open across both sides`:"Loading your scripts…";
+  const brands=[...new Set(list().filter(r=>r.side===side).map(r=>r.brand).filter(Boolean))].sort();
+  if(brand&&!brands.includes(brand))brand="";
+  $("chips").innerHTML=[["","All"],...brands.map(b=>[b,b])].map(([v,l])=>`<button class="chip" type="button" data-brand="${esc(v)}" aria-pressed="${v===brand}">${esc(l)}</button>`).join("");
+  $("brands").innerHTML=[...new Set(list().map(r=>r.brand).filter(Boolean))].map(b=>`<option value="${esc(b)}">`).join("");
+  const v=visible();
+  if(!loaded){$("board").innerHTML="";return}
+  if(!v.length){$("board").innerHTML=`<div class="empty">${q||brand?"Nothing matches.":"No scripts on this side yet. Use + Add script to start one."}</div>`;return}
+  let h="";
+  for(const s of ORDER){
+    const g=v.filter(r=>r.status===s).sort((a,b)=>sortKey(a)-sortKey(b));
+    if(g.length)h+=`<section class="group"><h2>${s} <small>${g.length}</small></h2><div class="grid">${g.map(card).join("")}</div></section>`;
+  }
+  const done=v.filter(r=>DONE.has(r.status)||!STATUSES.includes(r.status));
+  if(done.length)h+=`<details class="done"><summary>Delivered and posted (${done.length})</summary><div class="grid">${done.map(card).join("")}</div></details>`;
+  $("board").innerHTML=h;
+}
+
+function setSide(s){side=s;brand="";if(location.hash!=="#"+s)history.replaceState(null,"","#"+s);render();save()}
+
+/* dialog */
+function fill(r){for(const f of F)$("f-"+f).value=r[f]??"";}
+function read(){const o={};for(const f of F)o[f]=$("f-"+f).value.trim();return o}
+function openDlg(id,d){
+  openId=id;const r=id?rows.get(id):null;
+  const base=r||{side,brand,status:"Brief in"};
+  fill(d||base);
+  $("d-title").textContent=r?"Edit script":"New script";
+  $("d-del").hidden=!r;$("msg").textContent="";
+  const u=(d||base).url;
+  $("src").innerHTML=r&&r.source?`From: ${/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(r.source)}</a>`:esc(r.source)}`:"";
+  document.body.dataset.side=$("f-side").value;
+  if(!$("dlg").open)$("dlg").showModal();
+}
+function closeDlg(){openId=null;draft=null;$("dlg").close();render();save()}
+$("f-side").addEventListener("change",e=>document.body.dataset.side=e.target.value);
+$("frm").addEventListener("input",()=>{draft=read();save()});
+$("dlg").addEventListener("close",()=>{if(openId!==null||draft){openId=null;draft=null;render();save()}});
+$("d-x").onclick=closeDlg;
+
+$("frm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!db){$("msg").textContent="Can't save right now: the tracker's storage isn't connected. Try again in a moment.";return}
+  const o=read();if(!o.title){$("f-title").focus();return}
+  const id=openId||("s"+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  const prev=rows.get(id)||{};
+  const doc={...prev,...o,id,updated:Date.now()};delete doc.id;
+  $("msg").textContent="Saving…";
+  try{await db.doc("scripts/"+id).set(doc);closeDlg()}
+  catch(err){$("msg").textContent=err?.code==="quota_exceeded"?"The tracker is full. Delete some old scripts and try again.":"Couldn't save. Check your connection and try again."}
+});
+let delArm=0;
+$("d-del").onclick=async()=>{
+  if(Date.now()-delArm>4000){delArm=Date.now();$("d-del").textContent="Tap again to delete";setTimeout(()=>$("d-del").textContent="Delete",4000);return}
+  try{await db.doc("scripts/"+openId).delete();closeDlg()}catch{$("msg").textContent="Couldn't delete. Try again."}
+};
+const scriptText=o=>[o.hook&&"HOOK\n"+o.hook,o.body&&"BODY\n"+o.body,o.cta&&"CTA\n"+o.cta].filter(Boolean).join("\n\n");
+$("d-copy").onclick=async()=>{try{await navigator.clipboard.writeText(scriptText(read()));$("msg").textContent="Script copied."}catch{$("msg").textContent="Your browser blocked copying. Select the text and copy it instead."}};
+
+/* read view */
+function openRead(){
+  const o=read();$("r-title").textContent=o.title||"Script";
+  $("r-body").innerHTML=[["Hook",o.hook],["Body",o.body],["Call to action",o.cta]].filter(x=>x[1]).map(([l,t])=>`<div class="lbl">${l}</div><p>${esc(t)}</p>`).join("")||"<p>No script text yet.</p>";
+  $("r-body").style.zoom=readSize;$("read").showModal();$("r-x").focus();
+}
+$("d-read").onclick=openRead;
+$("r-x").onclick=()=>$("read").close();
+$("read").addEventListener("close",()=>$("d-read").focus());
+$("r-plus").onclick=()=>{readSize=Math.min(1.8,readSize+.15);$("r-body").style.zoom=readSize};
+$("r-minus").onclick=()=>{readSize=Math.max(.6,readSize-.15);$("r-body").style.zoom=readSize};
+
+/* board events */
+$("board").addEventListener("click",e=>{const b=e.target.closest("[data-open]");if(b)openDlg(b.dataset.open)});
+$("board").addEventListener("change",async e=>{
+  const s=e.target.closest("[data-status]");if(!s||!db)return;
+  const id=s.dataset.status;
+  try{await db.doc("scripts/"+id).update({status:s.value,updated:Date.now()})}catch{$("note").textContent="Couldn't update that status. Try again."}
+});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-brand]");if(b){brand=b.dataset.brand;render();save()}});
+$("q").addEventListener("input",e=>{q=e.target.value;render();save()});
+document.querySelector(".sides").addEventListener("click",e=>{const b=e.target.closest("[data-side]");if(b)setSide(b.dataset.side)});
+document.querySelector(".sides").addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const s=side==="personal"?"ugc":"personal";setSide(s);$("t-"+s).focus()}});
+$("add").onclick=()=>openDlg(null);
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if((h==="personal"||h==="ugc")&&h!==side){side=h;brand="";render()}});
+
+/* keep UI state across reloads */
+function save(){window.claude?.hot?.snapshot?.(()=>({side,brand,q,openId,draft}))}
+function start(st){
+  const h=location.hash.slice(1);
+  side=h==="ugc"||h==="personal"?h:(st.side||"personal");
+  brand=st.brand||"";q=st.q||"";$("q").value=q;
+  render();
+  if(st.openId!==undefined&&st.draft){pending={id:st.openId,d:st.draft}}
+  connect();
+}
+let pending=null;
+
+async function connect(){
+  const timer=setTimeout(()=>{if(!loaded)$("note").textContent="Still waiting for your saved scripts. If this stays, reopen the page."},10000);
+  db=await window.claude?.use?.("db");
+  if(!db){clearTimeout(timer);loaded=true;$("note").textContent="Your saved scripts can't be reached in this view. Open the tracker from claude.ai while signed in.";render();return}
+  db.collection("scripts").onSnapshot(snap=>{
+    for(const ch of snap.docChanges()){
+      if(ch.type==="removed")rows.delete(ch.doc.id);
+      else rows.set(ch.doc.id,{...ch.doc.data(),id:ch.doc.id});
+    }
+    if(!snap.metadata.fromCache){loaded=true;clearTimeout(timer);$("note").textContent=""}
+    else if(!loaded&&snap.size){loaded=true}
+    if(!$("dlg").open)render();
+    if(pending&&loaded){const p=pending;pending=null;openDlg(p.id&&rows.has(p.id)?p.id:null,p.d)}
+  },err=>{clearTimeout(timer);loaded=true;$("note").textContent="Lost the connection to your saved scripts. Reopen the page to reconnect.";render()});
+}
+
+window.claude?.hot?.ready?window.claude.hot.ready(d=>start(d||{})):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
