@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Content Bible</title>
-<meta name="claude:search" content="A dark mobile playbook and script-writing tool for UGC creators, with a switch between two sides: hot pink for shoppable ads, teal for personal brand. It has a one-button script writer that runs a checklist and ten AI reviewers, a hook lab of real high-view videos, a people bank, a story bank, funnel and CTA lessons, an AI-vs-AI showdown and a results tracker. Like a creator content bible, swipe file and script generator in one.">
+<meta name="claude:search" content="A dark mobile playbook and script-writing tool for UGC creators, with a switch between two sides: hot pink for shoppable ads, teal for personal brand. It has a one-button script writer that runs a checklist and ten AI reviewers, a hook lab of real high-view videos, a people bank, a library of products, pain points and angles, a step-by-step video builder, a story bank, funnel and CTA lessons, an AI-vs-AI showdown and a results tracker. Like a creator content bible, swipe file and script generator in one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -239,6 +239,22 @@ textarea.tall{min-height:150px}
 .phone{position:relative;width:170px;aspect-ratio:9/16;border:2px solid var(--line);border-radius:22px;margin:6px auto 14px;background:var(--bg);overflow:hidden}
 .phone i{position:absolute;background:color-mix(in srgb,var(--pink) 30%,transparent);font:700 10.5px/1.2 var(--cond);font-style:normal;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px}
 .phone b{position:absolute;inset:17% 20% 26% 6%;border:1.5px dashed var(--ok);border-radius:8px;color:var(--ok);font:700 12px/1.2 var(--cond);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px}
+.ul{margin:6px 0;padding-left:19px}.ul li{margin:6px 0}
+.warnl{color:var(--warn);font-size:14.5px;margin:8px 0}
+.whyl{border-left:3px solid var(--pink);padding-left:12px;color:var(--dim)}
+.acts2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}a.mini{text-decoration:none;display:inline-block}
+.tg{display:block;font:700 13px/1.2 var(--cond);letter-spacing:.07em;text-transform:uppercase;color:var(--pink);font-style:normal;margin-bottom:3px}
+.pl{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0}.pl:first-of-type{border-top:0}.pl .mini{flex:none}
+.opt{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin:8px 0;cursor:pointer}
+.opt b{display:block;font-weight:600}.opt small{display:block;color:var(--dim);font-size:14px;margin-top:3px}.opt.on{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 12%,var(--panel2))}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.pbar{height:7px;border-radius:9px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--pink)}
+.spec{margin:8px 0 0}.spec div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;border-top:1px solid var(--line);padding:8px 0}.spec dt{color:var(--dim)}.spec dd{margin:0;font-weight:600}
+.ix{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px;margin:0 0 18px}.ix button{display:flex;gap:10px;align-items:center;text-align:left;min-height:48px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 12px;cursor:pointer;font-weight:600}.ix em{font:800 18px var(--cond);color:var(--pink);font-style:normal}.ix .rd em{color:var(--ok)}
+.phone.bigp{width:min(250px,80%)}.bigp img,.bigp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.bigp i{background:color-mix(in srgb,var(--pink) 42%,transparent);z-index:1}
+.vh{position:absolute;width:1px;height:1px;opacity:0}.vh:focus-visible{outline:none}label:has(+.vh:focus-visible){outline:2px solid var(--pink);outline-offset:2px}
+.tpbox{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}#tpText::before,#tpText::after{content:"";display:block;height:32vh}#tpText::after{height:55vh}#tpText{flex:1;min-height:0;overflow:auto;padding:0 22px;font:700 clamp(30px,8vw,54px)/1.3 var(--sans);white-space:pre-wrap;max-width:900px;width:100%;margin:0 auto}#tpText.mir{transform:scaleX(-1)}
+.tpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:var(--panel)}.tpbar .btn{flex:none;padding-inline:14px}.tpbar input{flex:1 1 90px;accent-color:var(--pink)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -254,7 +270,10 @@ textarea.tall{min-height:150px}
  <h1>Make the scripts <i>only you</i> can make.</h1>
  <p class="lead">The standard for every shoppable and UGC script. A specific person, their pain and their dream outcome, at level 100, every time. Nothing ships until it passes the checklist, the 10-reviewer panel and the ChatGPT showdown.</p>
 
- <div class="row" style="margin:0 0 16px"><button class="btn" data-go="writer">Write a script</button><button class="btn ghost" data-go="hooklab">Find a proven hook</button></div>
+ <div class="row" style="margin:0 0 16px"><button class="btn" data-go="writer">Write a script</button><button class="btn ghost" data-go="build">Build a video step by step</button></div>
+
+ <div class="panel"><h2>Work through it</h2><div id="homeProg"></div></div>
+ <div class="panel"><h2>Never stuck for an idea</h2><p id="homeLib">People, pain points and angles to film.</p><div class="row"><button class="btn ghost" data-go="pains">Pull a pain point</button><button class="btn ghost" data-go="angles">Browse angles</button><button class="btn ghost" data-go="hooklab">Find a proven hook</button></div></div>
 
  <div class="big"><small>The whole idea</small><b>Talk to one specific person about what they secretly want.</b><q>“Focus on the customer, not the product. Obsess with the customer.”</q></div>
 
@@ -846,10 +865,114 @@ textarea.tall{min-height:150px}
  <div class="panel"><div><label class="f" for="ak_q">Your question</label><textarea id="ak_q" ></textarea></div>
   <div class="chips" id="akSugg" style="margin-top:10px"></div>
   <div class="row"><button class="btn" id="akGo">Ask</button></div><div class="status" id="akStatus" role="status"></div><div id="akOut"></div></div>
- <div class="panel"><h2>Is your text hidden by the app?</h2>
-  <p class="small">The app lays its buttons over your video. Anything in the pink areas gets covered.</p>
-  <div class="phone" aria-hidden="true"><i style="top:0;left:0;right:0;height:13%">Tabs</i><i style="top:38%;right:0;width:17%;height:40%">Like share</i><i style="bottom:0;left:0;right:0;height:22%">Name + caption</i><b>Text goes here</b></div>
-  <ol class="steps" id="safe"></ol></div>
+</section>
+
+<section class="view" id="view-index">
+ <div class="kick">Everything in here</div>
+ <h1>All <i>chapters.</i></h1>
+ <p class="lead">Search every chapter, or work through them in order.</p>
+ <input class="t" id="ixQ" type="search" aria-label="Search the whole Bible" placeholder="Search everything: battery, night shift, freezer">
+ <div id="ixRes"></div>
+ <div class="panel" id="ixProg" style="margin-top:14px"></div>
+ <div id="ixAll"></div>
+</section>
+
+<section class="view" id="view-products">
+ <div class="kick">Products</div>
+ <h1>Product <i>library.</i></h1>
+ <p class="lead">Specs, benefits, buyer questions and CTAs for each product. Pick one, get the facts right, then load it into the script writer.</p>
+ <div class="chips" id="prChips" style="margin-bottom:14px"></div>
+ <div id="prOut"></div>
+</section>
+
+<section class="view" id="view-pains">
+ <div class="kick">Ideas</div>
+ <h1>Pain point <i>bank.</i></h1>
+ <p class="lead">A pain point is something that actually happens to them, that you can film. Pick one person, pick one pain, and build the whole video on it.</p>
+ <h2>Stuck? Pull one</h2>
+ <div class="panel" id="pnOne"></div>
+ <h2>Everyone in the bank</h2>
+ <input class="t" id="pnQ" type="search" aria-label="Search people and pain points" placeholder="Search: gym, night shift, teenager">
+ <div class="chips" id="pnChips" style="margin:12px 0"></div>
+ <p class="small" id="pnN" role="status"></p>
+ <div id="pnList"></div>
+</section>
+
+<section class="view" id="view-angles">
+ <div class="kick">Ideas</div>
+ <h1>Angle <i>library.</i></h1>
+ <p class="lead">Every angle starts with a person. Open one to see who it’s for, what’s really going on for them, how to open it and what to film.</p>
+ <input class="t" id="agQ" type="search" aria-label="Search angles" placeholder="Search angles, concepts and hooks">
+ <div class="chips" id="agP" style="margin:12px 0"></div>
+ <div class="chips" id="agK" style="margin:0 0 12px"></div>
+ <p class="small" id="agN" role="status"></p>
+ <div id="agList"></div>
+</section>
+
+<section class="view" id="view-build">
+ <div class="kick">Make a video</div>
+ <h1>Build a <i>video.</i></h1>
+ <p class="lead">Eight quick choices and you have a full plan: who it’s for, what to film, what to say and how to close. Then send it through every gate.</p>
+ <div class="panel" id="bld"></div>
+</section>
+
+<section class="view" id="view-brief">
+ <div class="kick">Make a video</div>
+ <h1>Brief <i>generator.</i></h1>
+ <p class="lead">Pick your product and what’s true for you. Get a person, their pain, their dream outcome, something to film and three hooks.</p>
+ <div class="panel"><h2>Product</h2><div class="chips" id="gnP"></div><h2 style="margin-top:16px">You on camera</h2><div id="gnMe"></div><div class="row"><button class="btn" id="gnGo">Generate my brief</button><button class="btn ghost" id="gnAny">Surprise me</button></div></div>
+ <div id="gnOut"></div>
+</section>
+
+<section class="view" id="view-trending">
+ <div class="kick">Ideas</div>
+ <h1>Trending <i>now.</i></h1>
+ <p class="lead">Steal the format, not the video. Your face, your life, your setting.</p>
+ <p class="warnl" id="trNote"></p>
+ <div class="chips" id="trP" style="margin:12px 0"></div>
+ <div id="trList"></div>
+</section>
+
+<section class="view" id="view-season">
+ <div class="kick">Ideas</div>
+ <h1>Offers that <i>sell.</i></h1>
+ <p class="lead">How to use a sale without sounding like one. The hooks and closes from the last big offer are here to reuse.</p>
+ <div class="big" id="snBanner"></div>
+ <p class="warnl" id="snNote"></p>
+ <div class="panel"><h2>The rules for an offer</h2><ol class="steps" id="snRules"></ol></div>
+ <h2>Seven offer angles</h2><div id="snIdeas"></div>
+ <h2 style="margin-top:22px">CTA lines</h2><div id="snCtas"></div>
+ <p class="small">When to film: new ads need a few days of testing, so make seasonal videos before people start buying.</p>
+</section>
+
+<section class="view" id="view-paid">
+ <div class="kick">Start</div>
+ <h1>How you get <i>paid.</i></h1>
+ <p class="lead">How HiStrips pays its creators: commission, retainers and how to move up. Other brands on Trybe set their own terms.</p>
+ <div class="big" id="pdBig"></div>
+ <div id="pdList"></div>
+ <div class="panel"><h2>Get feedback first</h2><p id="pdCall"></p></div>
+</section>
+
+<section class="view" id="view-tools">
+ <div class="kick">Before you upload</div>
+ <h1>Filming <i>tools.</i></h1>
+ <p class="lead">Check nothing is hidden behind the app’s buttons, then read your script off the screen.</p>
+ <div class="panel"><h2>Is anything hidden?</h2><p class="small">Add a screenshot or your video. Pink areas get covered by the app. Nothing is uploaded: it stays on your device.</p>
+  <div class="chips" id="szP"></div><div class="phone bigp"><div id="szMedia"></div><div id="szZones" aria-hidden="true"></div></div>
+  <label class="btn ghost" for="szFile" style="display:block;text-align:center">Add a screenshot or video</label><input type="file" id="szFile" accept="image/*,video/*" class="vh"><ol class="steps" id="safe"></ol></div>
+ <div class="panel"><h2>Prompter</h2><p class="small">Read it once, then talk like you're telling a friend. If it sounds read, it won't sell. It scrolls your script. It can't open your camera from here, so film with a second device or another app.</p>
+  <div><label class="f" for="tpFill">Fill from your tracker</label><select id="tpFill"><option value="">Choose a script from your tracker</option></select></div>
+  <div><label class="f" for="tp_in">Your script</label><textarea id="tp_in" class="tall"></textarea></div><div class="row"><button class="btn" id="tpOpen">Open the prompter</button></div></div>
+</section>
+
+<section class="view" id="view-school">
+ <div class="kick">Before you upload</div>
+ <h1>Creator <i>school.</i></h1>
+ <p class="lead">Trybe and the people who run the ad budgets, saying what this Bible teaches. Videos open on Instagram.</p>
+ <div class="chips" id="scF"></div>
+ <div class="panel" id="scList" style="margin-top:12px"></div>
+ <h2>Read it as a document</h2><div class="panel" id="scDocs"></div>
 </section>
 
 <section class="view" id="view-tracker">
@@ -867,9 +990,11 @@ textarea.tall{min-height:150px}
 <div class="nextp" id="nextp"></div>
 </main>
 <nav class="bot" id="bot" aria-label="Quick links"></nav>
+<div class="tpbox" id="tpBox" role="dialog" aria-label="Prompter" hidden><div id="tpText"></div><div class="tpbar"><button class="btn" id="tpPlay">Start</button><button class="btn ghost" id="tpBack">Top</button><button class="btn ghost" id="tpMirror">Mirror</button><label for="tpSpeed">Speed</label><input type="range" id="tpSpeed" min="15" max="140" value="55"><button class="btn ghost" id="tpClose">Close</button></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script src="bible.js"></script>
 <script src="app.js"></script>
+<script src="library.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

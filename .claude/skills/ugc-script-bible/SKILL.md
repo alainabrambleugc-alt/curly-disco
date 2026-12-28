@@ -19,7 +19,12 @@ Only use these facts. Never invent anything about her (kids' ages, pets, car, sk
 
 ## Gate 0: the brief (get it before writing)
 
-Check the app first with `db_list` (artifact in Gate 8's tracker step): `briefs` holds saved product briefs, `people` holds the people bank. Save new ones there. Trybe currently gives her top-of-funnel briefs, so the default CTA is soft: ask them to look, check or test something, using one trigger from `TRIGGERS` in `content-bible/bible.js`.
+Check the app first with `db_list` (artifact in Gate 8's tracker step): `briefs` holds saved product briefs, `people` holds the people bank. Save new ones there. Then read two more things:
+
+- `vault/shoprules` with `db_get`: her own script rules, what is really true where she films, and her phrases. A line that breaks one is cut. Follow her `alaina-script-rules` and `winner-iteration-preflight` skills too when they're available. If they conflict with this file, hers win.
+- For a HiStrips product, `library.json` in the artifact (`read_file`): exact specs, safe wording, buyer questions, 71 specific people with 355 filmable pains, 280 angles with concepts. Start from a person there who fits her real life instead of inventing one. Its offer lines are only usable if the brand's site shows the offer on the day.
+
+Trybe currently gives her top-of-funnel briefs, so the default CTA is soft: ask them to look, check or test something, using one trigger from `TRIGGERS` in `content-bible/bible.js`.
 
 You need all of these. Pull them from the brief, the product page or the brand's notes; ask Alaina only for what you can't find.
 
@@ -195,6 +200,7 @@ In this order, short and scannable:
 5. Checklist result (20/20) and panel scores (all ten, with any fixes made).
 6. The challenger prompt for ChatGPT, ready to copy (unless she skipped the showdown).
 7. A tracker row: date, brand, product, person, pain, dream outcome, hook format, ANGLE | CONCEPT, funnel, checklist, panel lowest score, showdown result, status "Ready to film". If the claude-artifacts db tools are available, write it with `db_write` to artifact `d8f2736a-194a-4c86-b8a0-4859e1f282e1`, collection `scripts` (fields in `content-bible/README.md`), so it shows in the Tracker tab of the app.
+8. The script in a copy-and-paste box and as a clean new PDF. When you change a script, say what changed, what was removed and why. Never drop a line silently.
 
 ## Never
 

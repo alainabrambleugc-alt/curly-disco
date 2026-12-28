@@ -18,9 +18,11 @@ One app, two bibles, switched at the top. They share one engine and differ in pe
 - `index.html`: markup and styles.
 - `bible.js`: every rule, list, checklist, reviewer and CTA trigger. Edit this to change the method.
 - `app.js`: behaviour.
+- `library.js`: the library chapters (products, pain point bank, angle library, Build a video, brief generator, trending, offers, getting paid, school, filming tools, search).
+- `library.json`: the library's words: 5 HiStrips products, 71 people with 355 pain points, 280 angles, trends, offers, pay terms. **Not in this repo on purpose** (it's HiStrips' own material and this repo is public; see `.gitignore`). It lives in the artifact: read it back with `read_file` on `library.json`.
 - `hooks.json`: the researched hooks, `{shop, brand}`, each `{lead, patterns, hooks}`. `p` on a hook is its pattern id. `prod: 1` means a product video (shop) or a regular creator post (brand); 0 means an app promo.
 
-Publish all four with `publish_files`. This repo is public: nothing personal goes in these files.
+Publish with `publish_files` in patch mode, naming only the files that changed, so `library.json` stays. This repo is public: nothing personal goes in these files.
 
 ## The script writer
 
@@ -32,7 +34,7 @@ Won't start until all three parts of the sequence are filled in (the person need
 - `posts`: `id, date, brand (title), platform, person (her feeling), dream (what she wants), funnel (stage), pillar, pattern, format, hookline, check (0-17), panel, showdown, status, notes, script`. Results: `live, views, hookRate, avgWatch, likes, comments, saves, shares, follows, dms`.
 - `briefs`: `id, product, noun, platform, secs, allow (top|any), offer, guar, feats, objs (buyer questions with answers), claims, dead, true`.
 - `people`: `id, brief, product, who, pains[], dream, without, wish, angle, real (me|know|idea)`. `who`, `pains` and `dream` are required: a person without all three is flagged.
-- `vault`: `sarah`, `pillars`, `voice`, `guard`, stories (`kind: "story"`), takes (`kind: "take"`).
+- `vault`: `shoprules` (her own script rules, real-life limits and phrases; added to every shoppable prompt), `sarah`, `pillars`, `voice`, `guard`, stories (`kind: "story"`), takes (`kind: "take"`).
 
 Statuses: Idea, Scripted, Panel passed, Ready to film, Filmed, Submitted, Approved, Winner, Rejected (posts use Posted instead of the last few). Rows with status Idea show in the Angle planner.
 
