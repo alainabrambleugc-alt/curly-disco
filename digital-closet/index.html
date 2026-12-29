@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Digital closet</title>
+<meta name="claude:search" content="A digital closet and weekly outfit planner. Add photos of clothes, have plain backgrounds cut out and labels filled in, then plan an outfit for each day by hand or let Claude style the whole week from what is really in the closet. Outfits show as a flat lay collage in teal and purple, like a capsule wardrobe or virtual wardrobe app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Kalam:wght@400;700&family=Montserrat:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15101a);--fg:light-dark(#1d1023,#f6f0f9);--soft:light-dark(#5f5166,#bfb1c7);--line:light-dark(#d9cedf,#46384f);--tint:light-dark(#f8effb,#231a2b);--teal:#0df1d6;--purple:#a402cf;--link:light-dark(#8d00b3,#e39bf7);--warn:light-dark(#9a2b00,#ffb08a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 18px/1.4 "Barlow Condensed","Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,"Arial Black",sans-serif;font-weight:800;line-height:1.08;margin:0;letter-spacing:-.01em}h1,h2{text-transform:uppercase}h1{font-size:clamp(25px,5.4vw,48px)}h2{font-size:22px}h3{font-size:23px;overflow-wrap:anywhere}p{margin:0}
+header,main{padding-inline:max(16px,calc((100vw - 1160px)/2))}
+header{background:var(--teal);color:#1d1023;padding-block:24px 0}
+.sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}.sh h1{flex:1 1 100px}.sh h2{flex:1 1 220px}
+#days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}#days button{border:0;border-radius:0;background:#1d1023;color:#fff;min-height:66px;padding:8px 4px;font-size:16px}#days b{display:block;font:800 21px/1.1 Montserrat,sans-serif}#days i{display:block;width:8px;height:8px;border-radius:50%;margin:5px auto 0;background:transparent}#days .set i{background:var(--teal)}#days [aria-pressed=true]{background:var(--purple)}
+button,.file{font:600 17px/1.1 "Barlow Condensed",sans-serif;min-height:44px;padding:9px 15px;border:2px solid var(--purple);border-radius:4px;background:transparent;color:var(--fg);cursor:pointer;display:inline-block;text-align:center}.file{display:inline-flex;align-items:center}
+button.go,.file{background:var(--purple);color:#fff}header button{border-color:#1d1023;color:#1d1023}button.del{border-color:var(--warn);color:var(--warn)}button:disabled{opacity:.45;cursor:default}
+:focus-visible,.file:focus-within{outline:3px solid var(--link);outline-offset:2px}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}
+main{padding-block:0 80px}
+#look{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;padding-block:24px}
+#board{position:relative;aspect-ratio:1/1;max-height:620px;width:100%;background:#f6eefa;color:#1d1023;overflow:hidden}
+#board button{position:absolute;border:0;padding:0;background:none;min-height:0}#board img,#board svg{width:100%;height:100%;object-fit:contain;display:block}
+#board .none{position:absolute;inset:auto 0 0;padding:14px;text-align:center;font:700 20px/1.3 Kalam,cursive;background:#f6eefae0}
+.li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.li img{width:52px;height:52px;object-fit:contain;background:#f6eefa}.li small{display:block;font-size:16px;color:var(--soft)}
+#why{margin:8px 0 12px;max-width:52ch}
+.ask{background:var(--tint);padding:18px;margin-bottom:38px;display:grid;gap:12px}.ask .sh{margin:0}
+input,textarea,select{font:500 18px/1.35 "Barlow Condensed",sans-serif;width:100%;min-height:46px;padding:10px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--fg)}textarea{min-height:76px;display:block}input[type=checkbox]{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--purple);flex:none}
+label{font-weight:600}label.ck{display:flex;gap:9px;align-items:center;font-weight:500;min-height:44px}form label:not(.ck){display:block;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.chips button{border-radius:22px;border-color:var(--line)}.chips [aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#1d1023}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:16px 12px}.it{position:relative}.it .pic{display:block;width:100%;aspect-ratio:4/5;padding:8px;border:2px solid transparent;border-radius:0;background:#f6eefa}.it .pic[aria-pressed=true]{border-color:var(--purple);box-shadow:inset 0 0 0 3px var(--purple)}.it img{width:100%;height:100%;object-fit:contain;display:block}.it.wash img{opacity:.4}
+.it .nm{border:0;padding:6px 0;text-align:left;width:100%;font-weight:600}.it small{display:block;font-weight:500;font-size:16px;color:var(--soft)}
+.empty{color:var(--soft);max-width:60ch}
+#msg{padding-top:16px;color:var(--warn);font-weight:600}#msg.ok{color:var(--fg)}
+dialog{border:0;border-top:10px solid var(--teal);padding:22px;width:min(480px,calc(100vw - 20px));max-height:92dvh;overflow:auto;background:var(--bg);color:var(--fg)}dialog::backdrop{background:#1d1023b8}dialog img{display:block;height:190px;width:100%;object-fit:contain;background:#f6eefa;margin-top:12px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.acts .del{margin-left:auto}
+@media(max-width:720px){#look{grid-template-columns:minmax(0,1fr);gap:16px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}}
+</style></head><body>
+<header><div class="sh"><h1 id="wk">This week</h1><button id="prev" aria-label="Previous week">‹</button><button id="now">Today</button><button id="next" aria-label="Next week">›</button></div><div id="days"></div></header>
+<main><p id="msg" role="status" hidden></p>
+<section id="look"><div id="board"></div><div><h3 id="dt"></h3><p id="why"></p><div id="parts"></div><div class="acts"><button id="mix">Mix me an outfit</button><button id="clear">Clear this day</button></div></div></section>
+<section class="ask" id="ask"><div class="sh"><h2>Style my week</h2><button class="go" id="style">Style these 7 days</button></div>
+<label for="brief">What’s going on this week?<textarea id="brief" placeholder="Hot and rainy. Filming Tuesday and Thursday, airport Saturday, luau on Tuesday night."></textarea></label>
+<label class="ck" for="keep"><input type="checkbox" id="keep" checked>Keep days I already planned</label></section>
+<section><div class="sh"><h2 id="ct">My closet</h2><label class="file">Add clothes<input id="up" type="file" accept="image/*" multiple></label></div>
+<label class="ck" for="cut"><input type="checkbox" id="cut" checked>Cut out plain backgrounds</label>
+<div class="chips" id="chips"></div><div class="grid" id="grid"></div></section></main>
+<dialog id="dlg"><form id="form"><h2>Edit item</h2><img id="ei" alt=""><label for="nm">Name<input id="nm" maxlength="80" required autocomplete="off"></label><label for="kd">Type<select id="kd"></select></label><label for="cl">Color<input id="cl" maxlength="60" autocomplete="off"></label><label for="nt">Notes for styling<input id="nt" maxlength="200" placeholder="only with the high-waist jeans" autocomplete="off"></label><label class="ck" for="ws"><input type="checkbox" id="ws">In the wash</label>
+<div class="acts"><button class="go">Save</button><button type="button" id="cancel">Cancel</button><button type="button" class="del" id="del">Delete</button></div></form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(t,p={},...k)=>{const{cls,aria,...r}=p,n=Object.assign(document.createElement(t),r);if(cls)n.className=cls;for(const a in aria||{})n.setAttribute('aria-'+a,aria[a]);n.append(...k.filter(x=>x!=null));return n};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),D=s=>{const[y,m,d]=s.split('-');return new Date(+y,m-1,+d,12)},add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},today=()=>iso(new Date()),monday=s=>add(s,-((D(s).getDay()+6)%7)),fmt=(s,o)=>D(s).toLocaleDateString('en-US',o);
+const KINDS=['Top','Bottom','Dress','Layer','Shoes','Bag','Accessory'],MANY={Top:'Tops',Bottom:'Bottoms',Dress:'Dresses',Layer:'Layers',Shoes:'Shoes',Bag:'Bags',Accessory:'Accessories'};
+// Where each kind sits on the flat lay: left, top, width, height in percent.
+const SPOT={Top:[[7,5,41,40],[30,8,34,34]],Dress:[[8,4,46,72]],Bottom:[[50,34,34,60]],Layer:[[54,2,38,37]],Shoes:[[6,72,32,24]],Bag:[[8,47,28,25]],Accessory:[[40,48,16,16],[40,66,16,16],[41,84,14,14],[84,40,14,14],[84,56,14,14]]};
+const I={},L={};let db=null,assets=null,sample=null,images=false,sel=today(),filter='All',ed=null,armed=false,loaded=false,busy=false;
+const src=i=>i.url||'/_blob/'+i.asset,items=()=>Object.entries(I).map(([id,r])=>({id,...r})).sort((a,b)=>b.created-a.created),say=(t,ok)=>{$('msg').textContent=t;$('msg').className=ok?'ok':'';$('msg').hidden=!t};
+const store={items:I,looks:L},chain={};
+function put(c,id,data){const m=store[c],old=m[id];if(data)m[id]=data;else delete m[id];draw();if(!db){say('Changes can’t be saved in this view, so they’re temporary.');return Promise.resolve(false)}
+ const k=c+'/'+id;return chain[k]=(chain[k]||Promise.resolve()).then(()=>data?db.doc(k).set(data):db.doc(k).delete()).then(()=>true,()=>{if(old)m[id]=old;else delete m[id];draw();say('That didn’t save. Check your connection and try again.');return false})}
+const SH={Top:'M35 15l15 8 15-8 27 17-11 20-12-6v42H31V46l-12 6L8 32z',Bottom:'M30 6h40l9 88H56l-6-56-6 56H21z',Shoes:'M8 40h22q9 18 32 20 26 2 30 18H8z',Bag:'M14 40h72l7 52H7zM32 40q0-30 18-30t18 30h-7q0-22-11-22t-11 22z'};
+function board(){const l=L[sel],ids=(l?.items||[]).filter(i=>I[i]),n={},b=$('board');
+ if(!ids.length){b.replaceChildren();[['Top','#a402cf'],['Bottom','#3d2949'],['Bag','#ffd23f']].forEach(([k,c])=>{const s=SPOT[k][0],d=mk('div',{style:`position:absolute;left:${s[0]}%;top:${s[1]}%;width:${s[2]}%;height:${s[3]}%;opacity:.9`});d.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="${c}" d="${SH[k]}"/></svg>`;b.append(d)});b.append(mk('p',{cls:'none',textContent:items().length?'Nothing planned yet. Tap clothes below to build it.':'Your outfit goes here. Add photos of your clothes to start.'}));return}
+ b.replaceChildren(...ids.map(id=>{const i=I[id],k=SPOT[i.kind]?i.kind:'Accessory',q=n[k]=(n[k]??-1)+1,s=SPOT[k][q%SPOT[k].length],o=Math.floor(q/SPOT[k].length)*7+(SPOT[k].length===1?0:0);return mk('button',{style:`left:${s[0]+o}%;top:${s[1]+o}%;width:${s[2]}%;height:${s[3]}%`,title:i.name,onclick:()=>edit(id),aria:{label:'Edit '+i.name}},mk('img',{src:src(i),alt:i.name}))}))}
+function draw(){const w=monday(sel),cur=monday(today());$('wk').textContent=w===cur?'This week':w===add(cur,7)?'Next week':`${fmt(w,{month:'short',day:'numeric'})} to ${fmt(add(w,6),{month:'short',day:'numeric'})}`;
+ $('days').replaceChildren(...[0,1,2,3,4,5,6].map(i=>{const d=add(w,i),set=(L[d]?.items||[]).some(x=>I[x]);return mk('button',{cls:set?'set':'',onclick:()=>{sel=d;draw()},aria:{pressed:d===sel,label:fmt(d,{weekday:'long',month:'long',day:'numeric'})+(set?', planned':'')}},fmt(d,{weekday:'short'}),mk('b',{textContent:+d.slice(8)}),mk('i'))}));
+ const l=L[sel],ids=(l?.items||[]).filter(i=>I[i]);board();
+ $('dt').textContent=fmt(sel,{weekday:'long',month:'long',day:'numeric'});$('why').textContent=ids.length?[l.title,l.why].filter(Boolean).join('. '):'';
+ $('parts').replaceChildren(...ids.map(id=>mk('div',{cls:'li'},mk('img',{src:src(I[id]),alt:''}),mk('div',{},I[id].name,mk('small',{textContent:[I[id].kind,I[id].color,I[id].wash?'in the wash':''].filter(Boolean).join(', ')})),mk('button',{textContent:'Remove',onclick:()=>flip(id),aria:{label:'Remove '+I[id].name}}))));
+ const all=items();$('clear').hidden=!ids.length;$('mix').hidden=all.length<3;$('ask').hidden=!sample||all.length<3;$('ct').textContent='My closet'+(all.length?', '+all.length:'');
+ const fs=['All',...KINDS.filter(k=>all.some(i=>i.kind===k)),...(all.some(i=>i.wash)?['In the wash']:[])];if(!fs.includes(filter))filter='All';
+ $('chips').replaceChildren(...all.length?fs.map(k=>mk('button',{textContent:k==='All'?'All':(MANY[k]||k)+' '+all.filter(i=>k==='In the wash'?i.wash:i.kind===k).length,onclick:()=>{filter=k;draw()},aria:{pressed:k===filter}})):[]);
+ const vis=all.filter(i=>filter==='All'||(filter==='In the wash'?i.wash:i.kind===filter));
+ $('grid').replaceChildren(...vis.map(i=>mk('div',{cls:'it'+(i.wash?' wash':'')},mk('button',{cls:'pic',onclick:()=>flip(i.id),aria:{pressed:ids.includes(i.id),label:(ids.includes(i.id)?'Take off ':'Wear ')+i.name}},mk('img',{src:src(i),alt:i.name,loading:'lazy'})),mk('button',{cls:'nm',onclick:()=>edit(i.id),aria:{label:'Edit '+i.name}},i.name,mk('small',{textContent:i.wash?'In the wash':i.color||i.kind})))));
+ if(!all.length)$('grid').replaceChildren(mk('p',{cls:'empty',style:'grid-column:1/-1',textContent:loaded?'Lay each piece flat on a plain sheet or wall, one item per photo, and add them all at once. Store product photos work too. Start with about 10 pieces you wear all the time.':'Loading your closet…'}))}
+function flip(id){const l=L[sel]||{items:[]},on=l.items.includes(id);put('looks',sel,{items:on?l.items.filter(x=>x!==id):[...l.items.filter(x=>I[x]),id],title:'',why:''})}
+function mixFor(used=[]){const ok=items().filter(i=>!i.wash),pick=k=>{const g=ok.filter(i=>i.kind===k),f=g.filter(i=>!used.includes(i.id)),p=f.length?f:g;return p[Math.random()*p.length|0]};const dress=pick('Dress'),t=pick('Top'),b=pick('Bottom');const base=dress&&(!(t&&b)||Math.random()<.3)?[dress]:[t,b];return[...base,pick('Shoes'),pick('Bag'),Math.random()<.5?pick('Accessory'):null].filter(Boolean).map(i=>i.id)}
+$('mix').onclick=()=>{const w=monday(sel),used=[0,1,2,3,4,5,6].flatMap(i=>L[add(w,i)]?.items||[]),m=mixFor(used);if(!m.length)return say('Everything is in the wash, so there’s nothing to mix.');say('');put('looks',sel,{items:m,title:'Shuffled',why:''})};
+$('clear').onclick=()=>put('looks',sel,null);
+$('prev').onclick=()=>{sel=add(sel,-7);draw()};$('next').onclick=()=>{sel=add(sel,7);draw()};$('now').onclick=()=>{sel=today();draw()};
+KINDS.forEach(k=>$('kd').append(mk('option',{value:k,textContent:k})));
+function edit(id){ed=id;const i=I[id];armed=false;$('del').textContent='Delete';$('ei').src=src(i);$('nm').value=i.name;$('kd').value=i.kind;$('cl').value=i.color||'';$('nt').value=i.note||'';$('ws').checked=!!i.wash;$('dlg').showModal()}
+$('form').onsubmit=e=>{e.preventDefault();$('dlg').close();put('items',ed,{...I[ed],name:$('nm').value.trim()||'Item',kind:$('kd').value,color:$('cl').value.trim(),note:$('nt').value.trim(),wash:$('ws').checked})};
+$('cancel').onclick=()=>$('dlg').close();
+$('del').onclick=async()=>{if(!armed){armed=true;$('del').textContent='Tap again to delete for good';return}const a=I[ed].asset;$('dlg').close();if(await put('items',ed,null)&&a)assets?.delete(a).catch(()=>{})};
+// Clears a plain background by spreading in from the edges, then trims the empty space.
+function cutOut(cv){const c=cv.getContext('2d',{willReadFrequently:true}),W=cv.width,H=cv.height,im=c.getImageData(0,0,W,H),p=im.data,edge=[];
+ for(let x=0;x<W;x++)edge.push(x,(H-1)*W+x);for(let y=0;y<H;y++)edge.push(y*W,y*W+W-1);
+ if(edge.filter(i=>p[i*4+3]<10).length<edge.length*.3){
+  const med=k=>{const v=edge.map(i=>p[i*4+k]).sort((a,b)=>a-b);return v[v.length>>1]},bg=[med(0),med(1),med(2)],far=(i,t)=>{const a=p[i*4]-bg[0],b=p[i*4+1]-bg[1],d=p[i*4+2]-bg[2];return a*a+b*b+d*d>t*t};
+  if(edge.filter(i=>!far(i,42)).length<edge.length*.72)return cv;
+  const seen=new Uint8Array(W*H),q=[];let n=0;for(const i of edge)if(!seen[i]&&!far(i,38)){seen[i]=1;q.push(i)}
+  while(q.length){const i=q.pop(),x=i%W;n++;for(const j of[x?i-1:-1,x<W-1?i+1:-1,i-W,i+W])if(j>=0&&j<W*H&&!seen[j]&&!far(j,38)){seen[j]=1;q.push(j)}}
+  if(n>W*H*.96)return cv;for(let i=0;i<W*H;i++)if(seen[i])p[i*4+3]=0;c.putImageData(im,0,0)}
+ let a=W,b=H,r=0,d=0;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(p[(y*W+x)*4+3]>20){if(x<a)a=x;if(x>r)r=x;if(y<b)b=y;if(y>d)d=y}
+ if(r-a<20||d-b<20)return cv;const o=mk('canvas',{width:r-a+1,height:d-b+1});o.getContext('2d').drawImage(cv,-a,-b);return o}
+const blob=(cv,t,q)=>new Promise((ok,no)=>cv.toBlob(b=>b?ok(b):no(Error('blob')),t,q));
+function load(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),i=new Image;i.onload=()=>{const s=Math.min(1,800/Math.max(i.naturalWidth,i.naturalHeight)),c=mk('canvas',{width:Math.max(1,Math.round(i.naturalWidth*s)),height:Math.max(1,Math.round(i.naturalHeight*s))});c.getContext('2d',{willReadFrequently:true}).drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c)};i.onerror=()=>{URL.revokeObjectURL(u);no(Error('read'))};i.src=u})}
+async function label(cv){const c=mk('canvas',{width:cv.width,height:cv.height}),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);
+ const r=await sample.json(`This photo shows one item from a personal closet. Reply with JSON only: {"name": short plain name of 2 to 4 words, "kind": one of ${JSON.stringify(KINDS)}, "color": main color or pattern in 1 to 3 words}. Shorts, skirts and pants are Bottom. Cardigans, jackets and kimonos are Layer. Jumpsuits are Dress. Hats and jewelry are Accessory.`,{images:[await blob(c,'image/jpeg',.8)],modelTier:'quick'});
+ return{name:String(r?.name||'').slice(0,80),kind:KINDS.includes(r?.kind)?r.kind:'',color:String(r?.color||'').slice(0,60)}}
+$('up').onchange=async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length||busy)return;busy=true;$('up').disabled=true;let bad=[],raw=0,tags=!!sample&&images,done=0,full=false;
+ for(const[n,f]of fs.entries()){say(`Adding ${n+1} of ${fs.length}…`,true);
+  try{let c=await load(f);if($('cut').checked)c=cutOut(c);let b=await blob(c,'image/webp',.86);let t={};
+   if(tags)try{t=await label(c)}catch(x){if(['not_granted','rate_limited'].includes(x?.code))tags=false}
+   if(!t.kind)raw++;const id=Date.now().toString(36)+n+Math.random().toString(36).slice(2,5),r={name:t.name||f.name.replace(/\.\w+$/,'').slice(0,60)||'New item',kind:t.kind||'Top',color:t.color||'',note:'',wash:false,created:Date.now()};
+   if(assets){const a=await assets.upload(b);r.asset=a.id;if(!await put('items',id,r)){assets.delete(a.id).catch(()=>{});throw Error('save')}}
+   else{I[id]={...r,url:URL.createObjectURL(b)};draw()}done++}
+  catch(x){bad.push(f.name);if(/quota|limit/.test(x?.code||'')){full=true;break}}}
+ busy=false;$('up').disabled=false;
+ say([done?`Added ${done} ${done===1?'item':'items'}.`:'',raw&&done?`${raw} still ${raw===1?'needs its':'need their'} name and type. Tap the name to fix it.`:'',bad.length?`Couldn’t add ${bad.join(', ')}.${full?' Storage is full or busy right now.':' Try a JPG or PNG.'}`:'',!db?'Nothing is saved in this view.':''].filter(Boolean).join(' '),!bad.length&&!!db)};
+try{$('brief').value=localStorage.closetBrief||''}catch{}$('brief').oninput=()=>{try{localStorage.closetBrief=$('brief').value}catch{}};
+$('style').onclick=async()=>{const w=monday(sel),keep=$('keep').checked,has=d=>(L[d]?.items||[]).some(i=>I[i]),wk=[0,1,2,3,4,5,6].map(i=>add(w,i)),days=wk.filter(d=>d>=today()&&!(keep&&has(d)));
+ if(!days.length)return say(wk[6]<today()?'That week is over. Go to this week or next week.':'Every day left this week is planned. Untick “Keep days I already planned” to redo them.');
+ const ok=items().filter(i=>!i.wash);if(ok.length<3)return say('Most of your closet is in the wash. Mark a few pieces clean first.');
+ const code={},list=ok.map((i,n)=>{code['c'+n]=i.id;return{id:'c'+n,name:i.name,type:i.kind,color:i.color,note:i.note}}),back=Object.fromEntries(Object.entries(code).map(([a,b])=>[b,a]));
+ const worn=[...Array(7)].map((_,i)=>add(w,i-7)).concat(wk).filter(d=>!days.includes(d)&&has(d)).map(d=>({date:d,items:L[d].items.map(i=>back[i]).filter(Boolean)}));
+ $('style').disabled=true;$('style').textContent='Styling…';say('Picking outfits from your closet…',true);
+ try{const r=await sample.json(`You are styling one person's week using ONLY the clothes in their closet list. Plan one outfit for each of these dates: ${days.map(d=>d+' '+fmt(d,{weekday:'long'})).join(', ')}.
+Their notes about the week: ${JSON.stringify($('brief').value.trim()||'nothing special')}
+Closet: ${JSON.stringify(list)}
+Already worn or planned: ${JSON.stringify(worn)}
+Rules: each outfit is a Dress, or a Top plus a Bottom, with Shoes if they have any, and optionally a Layer, a Bag and up to 2 Accessories. Match the weather and plans in the notes. Obey item notes. Combine colors well. Avoid repeating the same top or dress in the week unless the closet is too small. If the closet is missing a type, leave it out.
+Reply with JSON only, an array: [{"date":"YYYY-MM-DD","items":["c0"],"title":"2 to 4 word name","why":"one short friendly sentence on why it works"}]`);
+  let n=0;for(const o of Array.isArray(r)?r:[]){const ids=[...new Set((Array.isArray(o?.items)?o.items:[]).map(x=>Object.hasOwn(code,x)?code[x]:null).filter(x=>x&&I[x]))];if(!days.includes(o?.date)||!ids.length)continue;if(await put('looks',o.date,{items:ids,title:String(o.title||'').replace(/\.$/,'').slice(0,60),why:String(o.why||'').slice(0,240)})||!db)n++}
+  if(n&&!has(sel))sel=days[0];draw();say(n?`Styled ${n} ${n===1?'day':'days'}. Tap any piece below to swap it in or out.`:'Claude’s answer didn’t match your closet. Try again.',!!n)}
+ catch(x){say(x?.code==='not_granted'?'Styling needs your OK to use Claude on this page. Tap the button again to allow it.':x?.code==='rate_limited'?'You’ve hit a Claude limit for now. Try again later, or use “Mix me an outfit”.':'Styling didn’t work that time. Try again.')}
+ $('style').disabled=false;$('style').textContent='Style these 7 days'};
+draw();const slow=setTimeout(()=>{if(!loaded)say('Your closet is taking a while to load. Give it a minute, or reopen the page.')},10000);
+const use=async n=>{try{return await window.claude?.use?.(n)||null}catch{return null}};
+use('sample').then(async s=>{sample=s;try{images=!!(await s?.limits())?.images}catch{}draw()});
+$('up').disabled=true;Promise.all([use('db'),use('assets')]).then(([d,a])=>{db=d;assets=a;$('up').disabled=!!(d&&!a);
+ if(!db){clearTimeout(slow);loaded=true;draw();say('Saving isn’t available in this view, so anything you add is temporary.');return}
+ if(!a)say('Photo uploads aren’t available in this view.');const got={};
+ for(const c in store)db.collection(c).onSnapshot(s=>{const m=store[c];for(const k in m)delete m[k];s.docs.forEach(x=>m[x.id]=x.data());got[c]=1;if(got.items&&got.looks&&!loaded){loaded=true;clearTimeout(slow)}if(!busy||c==='looks')draw()},()=>say('Some of your closet didn’t load. Reopen the page to try again.'))});
+}
+</script></body></html>

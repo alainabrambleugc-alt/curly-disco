@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Reel toolkit</title>
+<meta name="claude:search" content="A visual menu of 29 moving video effects for reels: 3D books and cards, paper collage, words, numbers and screen graphics. Search or filter, mark each one keep or maybe, deal 3 at random, change the words and colors, then copy the request to hand to Claude. Teal and purple, like a sticker sheet or motion graphics swipe file.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Kalam:wght@400;700&family=Montserrat:wght@800&display=swap">
+<link rel="stylesheet" href="effects.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15101a);--fg:light-dark(#1d1023,#f6f0f9);--soft:light-dark(#5f5166,#bfb1c7);--line:light-dark(#e2d9e6,#3a2f42);--tint:light-dark(#f8effb,#231a2b);--teal:#0df1d6;--purple:#a402cf;--link:light-dark(#8d00b3,#e39bf7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 18px/1.4 "Barlow Condensed","Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2{font-family:Montserrat,"Arial Black",sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(32px,6vw,52px)}h2{font-size:23px;margin:34px 0 14px}p{margin:0}
+header,main{padding-inline:max(16px,calc((100vw - 1160px)/2))}
+header{background:var(--teal);color:#1d1023;padding-block:28px 26px}header p{font-size:20px;max-width:56ch;margin:8px 0 18px}
+.find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:680px}
+input,textarea{font:500 18px/1.3 "Barlow Condensed",sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--soft);border-radius:4px;background:var(--bg);color:var(--fg)}
+button{font:600 17px/1.1 "Barlow Condensed",sans-serif;min-height:44px;padding:9px 16px;border:2px solid var(--purple);border-radius:4px;background:transparent;color:var(--fg);cursor:pointer}
+button.go{background:var(--purple);color:#fff}header button.go{background:#1d1023;border-color:#1d1023}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.chips button{border-radius:22px;border-color:#1d1023;color:#1d1023}.chips button[aria-pressed=true]{background:#1d1023;color:#fff}
+main{padding-block:0 80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:22px 14px}
+.card .open{display:block;width:100%;padding:0;border:0;text-align:left;font-weight:500}
+.card .stage{border-radius:10px;margin-bottom:9px}.card b{font-weight:700;font-size:20px;display:block}.card small{font-size:16px;color:var(--soft)}
+.vote{display:flex;gap:6px;margin-top:8px}.vote button{flex:1;padding:6px;border-color:var(--line)}.vote button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#1d1023}.vote button.m[aria-pressed=true]{background:#ffd23f;border-color:#ffd23f}
+.stage{--pic:none;background:linear-gradient(170deg,#c98f7c,#6d5563 55%,#2f2b3d)}
+dialog{border:0;border-top:10px solid var(--teal);padding:20px;width:min(860px,calc(100vw - 16px));max-height:94dvh;overflow:auto;background:var(--bg);color:var(--fg)}dialog::backdrop{background:#1d1023b8}
+.ed{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:start}.ed .stage{border-radius:14px}.ed h2{margin:0 0 6px}
+label{display:block;font-weight:600;margin-top:12px}label small{font-weight:500;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:end}.row label{margin:0;display:grid;gap:4px}input[type=color]{width:64px;padding:4px}
+output{display:block;background:var(--tint);padding:12px 14px;margin-top:14px;overflow-wrap:anywhere;user-select:all}
+.empty,#msg{color:var(--soft);margin-top:18px}
+@media(max-width:640px){.ed{grid-template-columns:minmax(0,1fr)}.ed .stage{width:min(210px,60vw);margin-inline:auto}.grid{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header><h1>Reel toolkit</h1><p>Everything the engine can put in a reel, with a moving preview of each. Tap one to change the words and copy the request.</p>
+<div class="find"><input id="q" type="search" placeholder="Search: 3D, count-up, calendar…" aria-label="Search effects"><button class="go" id="deal">Stuck? Deal me 3</button></div>
+<div class="chips" id="chips"></div></header>
+<main><p id="msg" role="status" hidden></p><div id="list"></div></main>
+<dialog id="dlg" aria-labelledby="dn"><div class="ed"><div class="stage" id="big"></div><div><h2 id="dn"></h2><div id="fields"></div>
+<div class="row"><label for="at">Start at (seconds)<input id="at" type="number" min="0" step="0.5" value="0"></label><label for="c1">Color 1<input id="c1" type="color" value="#a402cf"></label><label for="c2">Color 2<input id="c2" type="color" value="#0df1d6"></label></div>
+<div id="ph"><label for="photo">Try it with your own photo <small id="phn"></small><input id="photo" type="file" accept="image/*"></label></div>
+<output id="ask"></output><div class="row"><button class="go" id="copy">Copy request</button><button id="again">Play again</button><button id="close">Close</button></div></div></div></dialog>
+<script src="effects.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),mk=(t,p={},...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n};
+const uri=s=>`url(data:image/svg+xml;base64,${btoa(s)})`;
+const SCENE=uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800"><path fill="#ffb199" d="M0 0h600v800H0z"/><circle cx="430" cy="220" r="90" fill="#fff1c9"/><path d="M0 430Q150 300 320 420T600 380V800H0z" fill="#3b7f8c"/><path d="M0 560Q200 470 380 570T600 540V800H0z" fill="#1d4f55"/></svg>');
+const WHO=uri('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" width="400" height="800"><path d="M120 110q0-80 80-80t80 80v110q30 10 30 60v260H90V280q0-50 30-60z" fill="#3a2418"/><circle cx="200" cy="130" r="58" fill="#e8b48f"/><path d="M100 250q100-60 200 0l24 250h-60v300h-52V560h-24v240h-52V500H76z" fill="#ff7a59"/></svg>');
+const CATS=['3D','Paper','Words','Numbers','Screen'],NOTE={'3D':'Things that turn in space.',Paper:'Cutouts, torn prints, tape.',Words:'Hooks, takeovers, quotes, lists.',Numbers:'Results that move.',Screen:'Comments, search bars, labels, buttons.'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,votes={};let filter='All',dealt=null,db=null,cur=null,url=null;
+const pic=x=>x.cut?WHO:SCENE,play=r=>{if(calm)REEL.seek(r,3300);else for(const a of r.getAnimations({subtree:true})){a.currentTime=0;a.play()}};
+const seen=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){seen.add(e.target);play(e.target)}else{seen.delete(e.target);e.target.getAnimations({subtree:true}).forEach(a=>a.pause())}}));
+if(!calm)setInterval(()=>{if(!$('dlg').open)seen.forEach(play)},5500);
+const hit=x=>{const q=$('q').value.trim().toLowerCase();return(dealt?dealt.includes(x.id):filter==='All'||filter===x.cat||(filter==='Keeps'&&votes[x.id]==='keep')||(filter==='Maybes'&&votes[x.id]==='maybe'))&&(!q||(x.name+' '+x.cat+' '+x.say).toLowerCase().includes(q))};
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+async function vote(x,v){const old=votes[x.id];const nv=old===v?null:v;if(nv)votes[x.id]=nv;else delete votes[x.id];draw();
+ if(!db)return say('Your picks can’t be saved in this view, so they last until you close the page.');
+ try{await db.doc('votes/'+x.id).set({v:nv});say('')}catch{if(old)votes[x.id]=old;else delete votes[x.id];draw();say('That pick didn’t save. Try again.')}}
+function card(x){const st=mk('div',{className:'stage'});st.innerHTML=REEL.html(x.id,{},pic(x));io.observe(st);
+ const b=(k,t)=>{const n=mk('button',{textContent:t,className:k[0],onclick:()=>vote(x,k)});n.ariaPressed=String(votes[x.id]===k);n.ariaLabel=t+': '+x.name;return n};
+ return mk('div',{className:'card'},mk('button',{className:'open',onclick:()=>open(x)},st,mk('b',{textContent:x.name}),mk('small',{textContent:'say: “'+x.say+'”'})),mk('div',{className:'vote'},b('keep','Keep'),b('maybe','Maybe')))}
+function draw(){io.disconnect();seen.clear();const n=k=>REEL.effects.filter(x=>votes[x.id]===k).length;
+ $('chips').replaceChildren(...[['All','All '+REEL.effects.length],['Keeps','Keeps '+n('keep')],['Maybes','Maybes '+n('maybe')],...CATS.map(c=>[c,c])].map(([k,t])=>{const b=mk('button',{textContent:t,onclick:()=>{filter=k;dealt=null;draw()}});b.ariaPressed=String(!dealt&&filter===k);return b}));
+ const xs=REEL.effects.filter(hit),out=[];
+ if(dealt)out.push(mk('h2',{textContent:'Your 3 for the next reel'}),mk('div',{className:'grid'},...xs.map(card)));
+ else for(const c of CATS){const g=xs.filter(x=>x.cat===c);if(g.length)out.push(mk('h2',{textContent:c}),mk('p',{textContent:NOTE[c],style:'margin:-10px 0 14px;color:var(--soft)'}),mk('div',{className:'grid'},...g.map(card)))}
+ if(!xs.length)out.push(mk('p',{className:'empty',textContent:filter==='Keeps'||filter==='Maybes'?'Nothing here yet. Tap Keep or Maybe under an effect you like.':'No effect matches that search.'}));
+ $('list').replaceChildren(...out)}
+const vals=()=>Object.fromEntries(Object.keys(cur.fields).map(k=>[k,$('f-'+k).value]));
+function ask(){const f=vals(),t=Object.entries(f).map(([k,v])=>`${k}: “${v}”`).join(', ');
+ $('ask').textContent=`Use my reel toolkit on this clip. At ${$('at').value||0} seconds, ${cur.say}${t?' with '+t:''}. Effect id: ${cur.id}. Colors: ${$('c1').value} and ${$('c2').value}.${cur.photo?` I’ll attach ${cur.photo}.`:''}`}
+function show(){const s=$('big');s.style.setProperty('--c1',$('c1').value);s.style.setProperty('--c2',$('c2').value);s.innerHTML=REEL.html(cur.id,vals(),url?`url(${url})`:pic(cur));play(s);ask()}
+function open(x){cur=x;$('dn').textContent=x.name;$('fields').replaceChildren(...Object.entries(x.fields).flatMap(([k,v])=>{const l=mk('label',{htmlFor:'f-'+k,textContent:k[0].toUpperCase()+k.slice(1)+' '});if(v.includes('|'))l.append(mk('small',{textContent:'put | between lines'}));return[l,mk('input',{id:'f-'+k,value:v,oninput:show})]}));
+ $('ph').hidden=!x.photo;$('phn').textContent=x.photo?'needs '+x.photo:'';$('photo').value='';if(url)URL.revokeObjectURL(url);url=null;$('dlg').showModal();show()}
+$('photo').onchange=e=>{const f=e.target.files[0];if(url)URL.revokeObjectURL(url);url=f?URL.createObjectURL(f):null;show()};
+$('c1').oninput=$('c2').oninput=show;$('at').oninput=ask;$('again').onclick=()=>play($('big'));$('close').onclick=()=>$('dlg').close();
+$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText($('ask').textContent)}catch{ok=0}$('copy').textContent=ok?'Copied':'Select the text above to copy';setTimeout(()=>$('copy').textContent='Copy request',2200)};
+$('q').oninput=()=>{dealt=null;draw()};
+$('deal').onclick=()=>{$('q').value='';const c=[...CATS].sort(()=>Math.random()-.5).slice(0,3);dealt=c.map(k=>{const g=REEL.effects.filter(x=>x.cat===k);return g[Math.random()*g.length|0].id});draw()};
+draw();
+(async()=>{db=await window.claude?.use?.('db')||null;if(!db)return;db.collection('votes').onSnapshot(s=>{for(const k in votes)delete votes[k];s.docs.forEach(d=>{const v=d.data().v;if(v)votes[d.id]=v});draw()},()=>say('Your saved picks didn’t load.'))})();
+}
+</script></body></html>
