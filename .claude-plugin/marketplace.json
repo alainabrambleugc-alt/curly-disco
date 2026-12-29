@@ -1,0 +1,7 @@
+{
+  "name": "curly-disco",
+  "owner": { "name": "alainabrambleugc-alt" },
+  "plugins": [
+    { "name": "ugc-manager", "source": "./ugc-manager", "description": "Finds and pitches brands for a UGC creator, with approval before anything sends." }
+  ]
+}

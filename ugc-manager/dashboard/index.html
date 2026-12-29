@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>UGC manager</title>
+<meta name="claude:search" content="A brand partnership dashboard for a UGC creator. Review and edit drafted brand pitches, approve or skip them, and follow each brand from pitch to reply, booking and payment against monthly goals. Deep teal header with progress bars, coral accents. Also: pitch tracker, brand deal CRM, outreach pipeline.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071d24);--ink:light-dark(#0c2a33,#eaf5f6);--soft:light-dark(#4b656d,#a5c0c6);--line:light-dark(#cfdcdf,#24444e);--field:light-dark(#fff,#0c2b35);--sea:light-dark(#0b4251,#0d3541);--hot:#ff6a4d;--link:light-dark(#b5301a,#ff9a84)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+header,main{padding-inline:max(5vw,16px)}header>*,main>*{max-width:1160px;margin-inline:auto}
+header{background:var(--sea);color:#fff;padding-block:28px 34px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0}h2{font-size:26px;line-height:1.15;margin:44px 0 6px}h3{font-size:21px;margin:0}
+p{margin:0;max-width:68ch}.soft{color:var(--soft)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}input,select,textarea{font-weight:400}
+button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid currentColor;background:none;cursor:pointer;font-weight:600}
+button.go{background:var(--hot);border-color:var(--hot);color:#22100b}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink)}
+textarea{resize:vertical;line-height:1.5}label{display:block;font-weight:600;margin-top:12px}
+#goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:28px}
+#goals b{display:block;font-size:clamp(34px,5vw,54px);line-height:1}#goals span{display:block;font-size:15px}
+.bar{height:14px;border-radius:7px;background:#ffffff2e;margin:12px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--hot)}
+#goalForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;margin-top:22px}#goalForm[hidden]{display:none}#goalForm label{margin:0}
+#next{margin-top:24px;padding:14px 16px;border-radius:10px;background:#fff;color:#0c2a33;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}#next[hidden]{display:none}
+.pitch{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:28px}
+.pitch dl{margin:12px 0 0}.pitch dt{font-weight:600;font-size:14px;color:var(--soft)}.pitch dd{margin:0 0 10px;overflow-wrap:anywhere}
+.pitch .row{margin-top:16px}.pitch label:first-child{margin-top:0}summary{cursor:pointer;min-height:44px;padding-top:12px;font-weight:600}
+a{color:var(--link)}
+table{width:100%;border-collapse:collapse;margin-top:14px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:14px;color:var(--soft)}
+td select{min-width:130px}td input{max-width:110px}
+.empty{padding:22px 0;border-top:1px solid var(--line);margin-top:14px}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:520px;background:#0c2a33;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}#toast[hidden]{display:none}
+main{padding-bottom:110px}#skipped li{margin:8px 0}#skipped ul{padding-left:20px}
+@media(max-width:760px){.pitch{grid-template-columns:minmax(0,1fr);gap:14px}#goals{grid-template-columns:repeat(2,minmax(0,1fr))}#goalForm{grid-template-columns:minmax(0,1fr)}
+thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:4px 0;display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}td::before{content:attr(data-l);font-size:14px;color:var(--soft)}}
+</style></head><body>
+<header>
+<div class="top"><h1 id="title">Your month</h1><div class="row"><button id="prev" aria-label="Previous month">Previous</button><button id="nextM" aria-label="Next month">Next</button><button id="editGoals">Set goals</button></div></div>
+<div id="goals"></div>
+<form id="goalForm" hidden><label>Pitches a month<input id="gPitches" type="number" min="0" inputmode="numeric"></label><label>Deals a month<input id="gDeals" type="number" min="0" inputmode="numeric"></label><label>Booked income a month ($)<input id="gIncome" type="number" min="0" inputmode="numeric"></label><button class="go" id="saveGoals">Save goals</button></form>
+<div id="next" hidden><span id="nextText"></span><button id="copyCmd">Copy message</button></div>
+</header>
+<main>
+<h2>Pitches to review</h2><p class="soft">Edit anything. Approving covers the pitch and both follow-ups. Nothing is emailed until you approve it and ask Claude to send.</p>
+<div id="queue"></div><p class="empty" id="queueEmpty">Loading your pitches…</p>
+<h2>Pipeline</h2><div id="pipe"></div><p class="empty" id="pipeEmpty" hidden>Approved and sent pitches will show here.</p>
+<details id="skipped" hidden><summary id="skippedSum"></summary><ul id="skippedList"></ul></details>
+</main>
+<div id="toast" role="status" hidden><span id="toastText"></span><button id="undo">Undo</button></div>
+<script>
+{
+const $=i=>document.getElementById(i), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k.filter(x=>x!=null));return e};
+const pad=n=>String(n).padStart(2,'0'), day=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const money=n=>'$'+Number(n||0).toLocaleString('en-US'), nice=s=>s?new Date(s.slice(0,10)+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'';
+const LABEL={review:'To review',approved:'Approved',sending:'Sending',sent:'Pitched',replied:'Replied',negotiating:'Negotiating',booked:'Booked',paid:'Paid',passed:'Passed'};
+const ORDER=['review','approved','sending','sent','replied','negotiating','booked','paid'], F=['subject','body','followup1','followup2'];
+let db=null,brands=new Map(),goals={},shown=new Date(),cards=new Map(),rows=new Map(),drafts={},undoFn=null,loaded=false,toastTimer;
+shown=new Date(shown.getFullYear(),shown.getMonth(),1);
+
+function toast(text,undo){$('toastText').textContent=text;undoFn=undo||null;$('undo').hidden=!undo;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,9000)}
+$('undo').onclick=()=>{const f=undoFn;$('toast').hidden=true;if(f)f()};
+async function save(id,data,msg,undo){
+  if(!db){toast('Not connected, so that was not saved.');return false}
+  try{await db.doc('brands/'+id).update({...data,updatedAt:new Date().toISOString()});if(msg)toast(msg,undo);return true}
+  catch(e){toast('That did not save. Please try again.');return false}
+}
+function datesFor(b,s){ // keep month totals true when a brand moves forwards or back
+  const i=ORDER.indexOf(s),d={status:s};if(i<0)return d;
+  if(s==='sent'&&!b.sentAt)d.sentAt=day();if(i<3)d.sentAt=null;
+  if(i>=4&&!b.repliedAt)d.repliedAt=day();if(i<4)d.repliedAt=null;
+  if(i>=6&&!b.bookedAt)d.bookedAt=day();if(i<6)d.bookedAt=null;
+  if(s==='paid'&&!b.paidAt)d.paidAt=day();if(i<7)d.paidAt=null;
+  if(i>=4)d.nextFollowUp=null;return d}
+const setStatus=(id,s)=>{const b=brands.get(id),old={};const d=datesFor(b,s);for(const k in d)old[k]=b[k]??null;return save(id,d,b.name+': '+LABEL[s].toLowerCase(),()=>save(id,old))};
+
+function drawGoals(){
+  const m=shown.getFullYear()+'-'+pad(shown.getMonth()+1),all=[...brands.values()],inM=k=>all.filter(b=>(b[k]||'').startsWith(m));
+  const booked=inM('bookedAt'),v=[['Pitches sent',inM('sentAt').length,goals.pitches],['Replies',inM('repliedAt').length,null],['Deals booked',booked.length,goals.deals],['Income booked',booked.reduce((a,b)=>a+Number(b.fee||0),0),goals.income,1]];
+  $('title').textContent=shown.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  $('goals').replaceChildren(...v.map(([n,x,g,cash])=>{const i=el('i');i.style.width=(g?Math.min(100,x/g*100):0)+'%';const f=cash?money:String;
+    return el('div',{},el('b',{textContent:f(x)}),el('span',{textContent:n}),n==='Replies'?null:el('div',{className:'bar'},i),el('span',{textContent:n==='Replies'?(v[0][1]?Math.round(x/v[0][1]*100)+'% of pitches':''):g?(x>=g?'Goal reached: ':'Goal: ')+f(g):'No goal set yet'}))}));
+  $('editGoals').textContent=goals.pitches||goals.deals||goals.income?'Edit goals':'Set goals';
+  const ok=all.filter(b=>b.status==='approved').length;$('next').hidden=!ok;
+  $('nextText').textContent=ok+(ok===1?' pitch is':' pitches are')+' approved. Tell Claude: "Send my approved pitches"';
+}
+const link=(u,t)=>/^https:\/\//.test(u||'')?el('a',{href:u,target:'_blank',rel:'noopener',textContent:t}):null;
+function card(id){
+  const b=brands.get(id),c=b.contact||{},form=b.route==='form',inputs={},info=el('dl');
+  const add=(t,...v)=>{v=v.filter(x=>x!=null&&x!=='');if(v.length)info.append(el('dt',{textContent:t}),el('dd',{},...v))};
+  add('Why it fits',b.why);add('Goes to',form?'Their creator application form ':[c.name,c.role,c.email].filter(Boolean).join(', ')+' ',form?link(b.formUrl,'Open form'):link(c.source,'Where it was found'));
+  add('Ships to Hawai‘i',b.hawaii==='yes'?'Yes':'Not confirmed, ask before you agree');add('Watch out for',b.caution);
+  const box=el('div'),field=(k,l,n)=>{const e=inputs[k]=el(n?'textarea':'input',{id:k+'-'+id,value:drafts[id]?.[k]??b[k]??''});if(n)e.rows=n;e.oninput=()=>{(drafts[id]??={})[k]=e.value};return el('label',{},l,e)};
+  if(!form)box.append(field('subject','Subject'));box.append(field('body',form?'Pitch to paste into the form':'Pitch',12));
+  if(!form)box.append(el('details',{},el('summary',{textContent:'Two follow-ups, sent only if they stay quiet'}),field('followup1','After 4 days',5),field('followup2','After 10 days, the last one',5)));
+  const vals=()=>Object.fromEntries(Object.entries(inputs).map(([k,e])=>[k,e.value]));
+  const go=el('button',{className:'go',textContent:form?'I applied':'Approve'}),skip=el('button',{textContent:'Skip brand'}),keep=el('button',{textContent:'Save edits'});
+  const act=async(d,msg)=>{const btn=[go,skip,keep];btn.forEach(x=>x.disabled=true);const ok=await save(id,{...vals(),...d},msg,d.status?()=>save(id,{status:'review',sentAt:null,approvedAt:null}):null);if(ok)delete drafts[id];btn.forEach(x=>x.disabled=false)};
+  go.onclick=()=>{if(!inputs.body.value.trim()||(!form&&!inputs.subject.value.trim()))return toast('Add a subject and a pitch first.');act(form?{status:'sent',sentAt:day()}:{status:'approved',approvedAt:new Date().toISOString()},b.name+(form?' marked as applied':' approved'))};
+  skip.onclick=()=>act({status:'passed',passReason:'Skipped by you'},b.name+' skipped');keep.onclick=()=>act({},'Edits saved');
+  const copy=form?el('button',{textContent:'Copy pitch',onclick:()=>navigator.clipboard.writeText(inputs.body.value).then(()=>toast('Pitch copied'),()=>toast('Copy was blocked. Select the text instead.'))}):null;
+  box.append(el('div',{className:'row'},go,copy,keep,skip));
+  return el('article',{className:'pitch'},el('div',{},el('h3',{textContent:b.name}),el('p',{className:'soft'},b.niche||'',' ',link(b.site,'Visit site')),info),box);
+}
+function drawQueue(){
+  const ids=[...brands].filter(([,b])=>b.status==='review').sort((a,b)=>(b[1].score||0)-(a[1].score||0)).map(x=>x[0]);
+  for(const [id,c] of cards)if(!ids.includes(id)){c.node.remove();cards.delete(id)}
+  for(const id of ids){const b=brands.get(id),sig=JSON.stringify([b.name,b.why,b.contact,b.route,b.formUrl,b.hawaii,b.caution,...F.map(k=>b[k])]),old=cards.get(id);
+    if(old&&(old.sig===sig||drafts[id]||old.node.contains(document.activeElement)))continue;
+    const node=card(id);if(old)old.node.replaceWith(node);else $('queue').append(node);cards.set(id,{node,sig})}
+  $('queueEmpty').hidden=ids.length>0;if(loaded)$('queueEmpty').textContent='Nothing waiting. Ask Claude: "Find me 5 brands to pitch".';
+}
+function drawPipe(){
+  const list=[...brands].filter(([,b])=>!['review','passed'].includes(b.status)).sort((a,b)=>ORDER.indexOf(b[1].status)-ORDER.indexOf(a[1].status)||a[1].name.localeCompare(b[1].name));
+  $('pipeEmpty').hidden=list.length>0;
+  if(!$('pipe').contains(document.activeElement)){
+    const td=(l,...k)=>{const t=el('td',{},...k);t.dataset.l=l;return t};
+    $('pipe').replaceChildren(...(list.length?[el('table',{},el('thead',{},el('tr',{},...['Brand','Stage','Pitched','Next step','Fee ($)'].map(h=>el('th',{textContent:h})))),el('tbody',{},...list.map(([id,b])=>{
+      const s=el('select',{id:'stage-'+id,ariaLabel:'Stage for '+b.name},...Object.keys(LABEL).filter(k=>k!=='sending'||b.status==='sending').map(k=>el('option',{value:k,textContent:LABEL[k]})));s.value=b.status;s.onchange=()=>{const v=s.value;s.blur();setStatus(id,v)};
+      const f=el('input',{id:'fee-'+id,type:'number',min:0,value:b.fee??'',ariaLabel:'Fee for '+b.name});f.onchange=()=>{f.blur();save(id,{fee:f.value===''?null:Math.max(0,Number(f.value)||0)},'Fee saved')};
+      const step=b.nextStep||(b.status==='approved'?'Waiting for Claude to send':b.status==='sending'?'Check your Sent folder':b.status==='sent'&&b.nextFollowUp?'Follow up '+nice(b.nextFollowUp):'');
+      return el('tr',{},td('Brand',el('span',{},el('strong',{textContent:b.name}),' ',link(b.threadUrl,'Open email'))),td('Stage',s),td('Pitched',nice(b.sentAt)),td('Next step',step),td('Fee ($)',f))})))]:[]));
+  }
+  const no=[...brands].filter(([,b])=>b.status==='passed');$('skipped').hidden=!no.length;$('skippedSum').textContent=no.length+(no.length===1?' brand':' brands')+' ruled out';
+  $('skippedList').replaceChildren(...no.map(([id,b])=>el('li',{},el('strong',{textContent:b.name}),': '+(b.passReason||'Passed')+' ',b.body?el('button',{textContent:'Bring back',onclick:()=>save(id,{status:'review',passReason:null})}):null)));
+}
+const draw=()=>{drawGoals();drawQueue();drawPipe()};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(loaded)draw()},50));
+const move=n=>()=>{shown=new Date(shown.getFullYear(),shown.getMonth()+n,1);drawGoals()};$('prev').onclick=move(-1);$('nextM').onclick=move(1);
+$('editGoals').onclick=()=>{const f=$('goalForm');f.hidden=!f.hidden;if(!f.hidden){$('gPitches').value=goals.pitches||'';$('gDeals').value=goals.deals||'';$('gIncome').value=goals.income||'';$('gPitches').focus()}};
+$('goalForm').onsubmit=async e=>{e.preventDefault();if(!db)return toast('Not connected, so that was not saved.');const n=i=>Math.max(0,Number($(i).value)||0);
+  try{await db.doc('settings/goals').set({pitches:n('gPitches'),deals:n('gDeals'),income:n('gIncome')});$('goalForm').hidden=true;toast('Goals saved')}catch(x){toast('Goals did not save. Please try again.')}};
+$('copyCmd').onclick=()=>navigator.clipboard.writeText('Send my approved pitches').then(()=>toast('Copied. Paste it to Claude.'),()=>toast('Copy was blocked. Type: Send my approved pitches'));
+window.claude?.hot?.snapshot?.(()=>({drafts}));
+const boot=async d=>{
+  drafts=d?.drafts||{};drawGoals();
+  const lost=()=>{if(!loaded)$('queueEmpty').textContent='Your pitches can’t be reached right now. Leave this open, or come back in a minute.'};
+  const timer=setTimeout(lost,10000);
+  try{db=await window.claude?.use?.('db')||null}catch(e){}
+  if(!db){clearTimeout(timer);return lost()}
+  db.collection('brands').onSnapshot(s=>{if(!s.metadata?.fromCache||s.docs.length){loaded=true;clearTimeout(timer)}brands=new Map(s.docs.map(x=>[x.id,{name:x.id,...x.data()}]));draw()},()=>{clearTimeout(timer);loaded?toast('Lost the connection. Reload to keep working.'):lost()});
+  db.doc('settings/goals').onSnapshot(s=>{goals=s.exists?s.data():{};drawGoals()},()=>{});
+};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script></body></html>
