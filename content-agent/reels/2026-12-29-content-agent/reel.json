@@ -1,0 +1,1208 @@
+{
+ "headline": [
+  "Steal my off-grid",
+  "Instagram content agent"
+ ],
+ "voice": {
+  "name": "af_heart",
+  "speed": 1.15
+ },
+ "overview": {
+  "x": 1617,
+  "y": 1590,
+  "z": 0.25
+ },
+ "panels": [
+  {
+   "title": "Find what's working",
+   "tone": "red",
+   "x": 20,
+   "y": 33,
+   "w": 2356,
+   "h": 746
+  },
+  {
+   "title": "Make the video",
+   "tone": "blue",
+   "x": 125,
+   "y": 800,
+   "w": 2257,
+   "h": 1557
+  },
+  {
+   "title": "Post and learn",
+   "tone": "purple",
+   "x": 2409,
+   "y": 1670,
+   "w": 825,
+   "h": 706
+  },
+  {
+   "tone": "purple",
+   "x": 125,
+   "y": 2416,
+   "w": 3109,
+   "h": 832
+  }
+ ],
+ "nodes": [
+  {
+   "id": "start",
+   "type": "step",
+   "label": "Every day, 6am",
+   "icon": "⏰",
+   "x": 165,
+   "y": 455,
+   "tone": "brown"
+  },
+  {
+   "id": "wall",
+   "type": "wall",
+   "label": "10 accounts I watch",
+   "x": 442,
+   "y": 455,
+   "size": [
+    230,
+    330
+   ],
+   "emoji": [
+    "📱",
+    "🎬",
+    "🌴",
+    "💡",
+    "🎁",
+    "📈",
+    "🍽",
+    "📷",
+    "✨",
+    "🎧"
+   ]
+  },
+  {
+   "id": "research",
+   "type": "agent",
+   "label": "Research agent",
+   "sub": "Reads 30 top reels",
+   "x": 832,
+   "y": 455,
+   "tools": [
+    [
+     "🔎",
+     "Watchlist"
+    ],
+    [
+     "📈",
+     "Outliers"
+    ],
+    [
+     "👁",
+     "Views"
+    ]
+   ]
+  },
+  {
+   "id": "ten",
+   "type": "step",
+   "label": "10x normal?",
+   "icon": "🔍",
+   "x": 1234,
+   "y": 455,
+   "tone": "teal"
+  },
+  {
+   "id": "skip",
+   "type": "step",
+   "label": "Skip",
+   "icon": "🚫",
+   "x": 1234,
+   "y": 690,
+   "tone": "plum"
+  },
+  {
+   "id": "hook",
+   "type": "agent",
+   "label": "Hook agent",
+   "sub": "Saves how each one starts",
+   "x": 1624,
+   "y": 455,
+   "tools": [
+    [
+     "claude",
+     "Claude"
+    ],
+    [
+     "🪝",
+     "Hook bank"
+    ],
+    [
+     "📝",
+     "Shapes"
+    ]
+   ]
+  },
+  {
+   "id": "strategy",
+   "type": "agent",
+   "label": "Strategy agent",
+   "sub": "Picks today's topic",
+   "x": 2125,
+   "y": 455,
+   "tools": [
+    [
+     "claude",
+     "Claude"
+    ],
+    [
+     "🗺",
+     "Content map"
+    ],
+    [
+     "📓",
+     "Lessons"
+    ]
+   ]
+  },
+  {
+   "id": "script",
+   "type": "agent",
+   "label": "Script agent",
+   "sub": "Writes in my voice",
+   "x": 2125,
+   "y": 1241,
+   "tools": [
+    [
+     "claude",
+     "Claude"
+    ],
+    [
+     "🗣",
+     "My voice"
+    ],
+    [
+     "🪝",
+     "Hook bank"
+    ]
+   ]
+  },
+  {
+   "id": "fact",
+   "type": "agent",
+   "label": "Fact check",
+   "sub": "Flags what it can't back up",
+   "x": 1624,
+   "y": 1241,
+   "tools": []
+  },
+  {
+   "id": "passes",
+   "type": "step",
+   "label": "Passes?",
+   "icon": "🔀",
+   "x": 1234,
+   "y": 1241,
+   "tone": "teal"
+  },
+  {
+   "id": "pick",
+   "type": "step",
+   "label": "Pick a style",
+   "icon": "🎨",
+   "x": 878,
+   "y": 1241,
+   "tone": "teal"
+  },
+  {
+   "id": "s1",
+   "type": "pic",
+   "label": "Animated map",
+   "x": 323,
+   "y": 1016,
+   "size": [
+    211,
+    330
+   ],
+   "scene": {
+    "g": 7,
+    "e": "🗺️",
+    "t": "drawn for you"
+   }
+  },
+  {
+   "id": "s2",
+   "type": "pic",
+   "label": "Talking head",
+   "x": 587,
+   "y": 1016,
+   "size": [
+    211,
+    330
+   ],
+   "scene": {
+    "g": 0,
+    "e": "🤳",
+    "t": "you film"
+   }
+  },
+  {
+   "id": "s3",
+   "type": "pic",
+   "label": "Vlog",
+   "x": 323,
+   "y": 1478,
+   "size": [
+    211,
+    330
+   ],
+   "scene": {
+    "g": 2,
+    "e": "🌴",
+    "t": "your real day"
+   }
+  },
+  {
+   "id": "s4",
+   "type": "pic",
+   "label": "Voiceover",
+   "x": 587,
+   "y": 1478,
+   "size": [
+    211,
+    330
+   ],
+   "scene": {
+    "g": 3,
+    "e": "🎙️",
+    "t": "your clips"
+   }
+  },
+  {
+   "id": "video",
+   "type": "agent",
+   "label": "Video agent",
+   "sub": "Voice, frames, captions",
+   "x": 508,
+   "y": 2026,
+   "tools": [
+    [
+     "🎙",
+     "Voice"
+    ],
+    [
+     "🖼",
+     "Frames"
+    ],
+    [
+     "💬",
+     "Captions"
+    ],
+    [
+     "🎵",
+     "Sound"
+    ]
+   ]
+  },
+  {
+   "id": "frame",
+   "type": "agent",
+   "label": "Frame check",
+   "sub": "Redraws broken frames",
+   "x": 997,
+   "y": 2026,
+   "tools": []
+  },
+  {
+   "id": "looks",
+   "type": "step",
+   "label": "Looks right?",
+   "icon": "🔀",
+   "x": 1373,
+   "y": 2026,
+   "tone": "teal"
+  },
+  {
+   "id": "cover",
+   "type": "agent",
+   "label": "Cover + caption",
+   "sub": "Best frame, written caption",
+   "x": 1782,
+   "y": 2026,
+   "tools": []
+  },
+  {
+   "id": "yes",
+   "type": "step",
+   "label": "I tap yes",
+   "icon": "📱",
+   "x": 2198,
+   "y": 2026,
+   "tone": "plum"
+  },
+  {
+   "id": "wait",
+   "type": "step",
+   "label": "Wait for 7pm",
+   "icon": "⏳",
+   "x": 2500,
+   "y": 2026,
+   "tone": "plum"
+  },
+  {
+   "id": "post",
+   "type": "step",
+   "label": "Post",
+   "icon": "📣",
+   "x": 2759,
+   "y": 2026,
+   "tone": "teal"
+  },
+  {
+   "id": "ig",
+   "type": "net",
+   "icon": "instagram",
+   "label": "Instagram",
+   "x": 3040,
+   "y": 1810
+  },
+  {
+   "id": "tt",
+   "type": "net",
+   "icon": "tiktok",
+   "label": "TikTok",
+   "x": 3040,
+   "y": 2026
+  },
+  {
+   "id": "yt",
+   "type": "net",
+   "icon": "youtube",
+   "label": "YouTube Shorts",
+   "x": 3040,
+   "y": 2242
+  },
+  {
+   "id": "reply",
+   "type": "agent",
+   "label": "Reply agent",
+   "sub": "Drafts replies, sends DMs",
+   "x": 2680,
+   "y": 2812,
+   "tools": [
+    [
+     "💬",
+     "Comments"
+    ],
+    [
+     "✉️",
+     "DMs"
+    ],
+    [
+     "📄",
+     "Guide"
+    ]
+   ]
+  },
+  {
+   "id": "wait3",
+   "type": "step",
+   "label": "Wait 3 days",
+   "icon": "⏳",
+   "x": 2198,
+   "y": 2812,
+   "tone": "plum"
+  },
+  {
+   "id": "stats",
+   "type": "agent",
+   "label": "Analytics agent",
+   "sub": "Views, saves, watch time",
+   "x": 1782,
+   "y": 2812,
+   "tools": [
+    [
+     "📊",
+     "Insights"
+    ],
+    [
+     "⚖️",
+     "My normal"
+    ],
+    [
+     "claude",
+     "Claude"
+    ]
+   ]
+  },
+  {
+   "id": "hit",
+   "type": "step",
+   "label": "Hit or flop?",
+   "icon": "🔀",
+   "x": 1373,
+   "y": 2812,
+   "tone": "teal"
+  },
+  {
+   "id": "hook2",
+   "type": "agent",
+   "label": "Hook agent",
+   "sub": "3 new hooks to test",
+   "x": 924,
+   "y": 2587,
+   "tools": []
+  },
+  {
+   "id": "lesson",
+   "type": "agent",
+   "label": "Lesson agent",
+   "sub": "Writes one lesson",
+   "x": 924,
+   "y": 3030,
+   "tools": []
+  },
+  {
+   "id": "doc",
+   "type": "step",
+   "label": "Lessons",
+   "icon": "📓",
+   "x": 475,
+   "y": 3030,
+   "tone": "grey"
+  }
+ ],
+ "edges": [
+  {
+   "from": "start",
+   "to": "wall"
+  },
+  {
+   "from": "wall",
+   "to": "research"
+  },
+  {
+   "from": "research",
+   "to": "ten"
+  },
+  {
+   "from": "ten",
+   "to": "skip"
+  },
+  {
+   "from": "ten",
+   "to": "hook"
+  },
+  {
+   "from": "hook",
+   "to": "strategy"
+  },
+  {
+   "from": "strategy",
+   "to": "script",
+   "sides": "RR",
+   "bend": 210
+  },
+  {
+   "from": "script",
+   "to": "fact"
+  },
+  {
+   "from": "fact",
+   "to": "passes"
+  },
+  {
+   "from": "passes",
+   "to": "script",
+   "sides": "TT",
+   "bend": 190,
+   "retry": true
+  },
+  {
+   "from": "passes",
+   "to": "pick"
+  },
+  {
+   "from": "pick",
+   "to": "s1",
+   "sides": "LR"
+  },
+  {
+   "from": "pick",
+   "to": "s2",
+   "sides": "LR"
+  },
+  {
+   "from": "pick",
+   "to": "s3",
+   "sides": "LR"
+  },
+  {
+   "from": "pick",
+   "to": "s4",
+   "sides": "LR"
+  },
+  {
+   "from": "s1",
+   "to": "video",
+   "sides": "LL",
+   "bend": 250
+  },
+  {
+   "from": "video",
+   "to": "frame"
+  },
+  {
+   "from": "frame",
+   "to": "looks"
+  },
+  {
+   "from": "looks",
+   "to": "frame",
+   "sides": "TT",
+   "bend": 120,
+   "retry": true
+  },
+  {
+   "from": "looks",
+   "to": "cover"
+  },
+  {
+   "from": "cover",
+   "to": "yes"
+  },
+  {
+   "from": "yes",
+   "to": "wait"
+  },
+  {
+   "from": "wait",
+   "to": "post"
+  },
+  {
+   "from": "post",
+   "to": "ig",
+   "sides": "RL"
+  },
+  {
+   "from": "post",
+   "to": "tt"
+  },
+  {
+   "from": "post",
+   "to": "yt",
+   "sides": "RL"
+  },
+  {
+   "from": "yt",
+   "to": "reply",
+   "sides": "BT",
+   "bend": 300
+  },
+  {
+   "from": "reply",
+   "to": "wait3"
+  },
+  {
+   "from": "wait3",
+   "to": "stats"
+  },
+  {
+   "from": "stats",
+   "to": "hit"
+  },
+  {
+   "from": "hit",
+   "to": "hook2",
+   "sides": "LR"
+  },
+  {
+   "from": "hit",
+   "to": "lesson",
+   "sides": "LR"
+  },
+  {
+   "from": "lesson",
+   "to": "doc"
+  },
+  {
+   "from": "doc",
+   "to": "strategy",
+   "loop": true,
+   "via": [
+    [
+     417,
+     3030
+    ],
+    [
+     -30,
+     3030
+    ],
+    [
+     -30,
+     -60
+    ],
+    [
+     2125,
+     -60
+    ],
+    [
+     2125,
+     396
+    ]
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "say": "At 6am, the research agent checks 30 reels from 10 accounts I watch.",
+   "focus": [
+    "start",
+    "wall",
+    "research"
+   ],
+   "at": [
+    0,
+    0.18,
+    0.36
+   ],
+   "zoom": 1.15,
+   "pop": {
+    "on": "research",
+    "kind": "grid",
+    "icon": "🔎",
+    "title": "30 reels · 10 accounts",
+    "sub": "Real view counts from today's run",
+    "w": 720,
+    "h": 416,
+    "views": [
+     "14M",
+     "7.5M",
+     "1.2M",
+     "946K",
+     "730K",
+     "474K",
+     "538K",
+     "476K",
+     "393K",
+     "301K",
+     "370K",
+     "279K",
+     "239K",
+     "233K",
+     "241K",
+     "225K",
+     "1.5M",
+     "215K",
+     "168K",
+     "198K",
+     "189K",
+     "144K",
+     "139K",
+     "139K",
+     "125K",
+     "848K",
+     "125K",
+     "114K",
+     "118K",
+     "99K"
+    ],
+    "emoji": [
+     "📱",
+     "🎬",
+     "💡",
+     "🎁",
+     "📈",
+     "🍽",
+     "📷",
+     "✨",
+     "🎧",
+     "🌴"
+    ]
+   }
+  },
+  {
+   "say": "It finds the outliers, reels that got 10 times more views than that account normally gets.",
+   "focus": [
+    "ten"
+   ],
+   "pop": {
+    "kind": "cards",
+    "icon": "🔍",
+    "title": "Outliers this month",
+    "sub": "Views compared with the account's normal",
+    "w": 580,
+    "h": 384,
+    "items": [
+     {
+      "badge": "127x",
+      "label": "474K views",
+      "scene": {
+       "g": 0,
+       "e": "🎁",
+       "t": "two for one"
+      }
+     },
+     {
+      "badge": "56x",
+      "label": "233K views",
+      "scene": {
+       "g": 2,
+       "e": "🎬",
+       "t": "shot list"
+      }
+     },
+     {
+      "badge": "50x",
+      "label": "1.5M views",
+      "scene": {
+       "g": 3,
+       "e": "📣",
+       "t": "shout out"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "say": "The hook agent saves how each one starts, and keeps the shape in a hook bank.",
+   "focus": [
+    "hook"
+   ],
+   "pop": {
+    "kind": "list",
+    "icon": "🪝",
+    "title": "Hook bank",
+    "sub": "The shape of each winning opener",
+    "w": 610,
+    "h": 305,
+    "rows": [
+     [
+      "Steal my ______.",
+      "Tutorial",
+      "blue"
+     ],
+     [
+      "Use this when you're stuck.",
+      "Problem",
+      "teal"
+     ],
+     [
+      "Your ______ is already in your ______.",
+      "Promise",
+      "pink"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "The strategy agent checks my content map, and picks a topic that worked for them that I haven't made yet.",
+   "focus": [
+    "strategy"
+   ],
+   "pop": {
+    "kind": "list",
+    "icon": "🗺️",
+    "title": "Content map",
+    "sub": "What worked for them vs what I've made",
+    "w": 600,
+    "h": 368,
+    "rows": [
+     [
+      "Losing power off grid",
+      "Made",
+      "green"
+     ],
+     [
+      "UGC rules after 40",
+      "Made",
+      "green"
+     ],
+     [
+      "The AI agent behind my page",
+      "Today",
+      "coral",
+      1
+     ],
+     [
+      "My tiny off-grid office",
+      "Made",
+      "green"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Claude writes the script in my voice, using a hook that already won.",
+   "focus": [
+    "script"
+   ],
+   "pop": {
+    "kind": "script",
+    "icon": "✍️",
+    "title": "Script",
+    "sub": "Hook shape: Steal my ______",
+    "w": 620,
+    "h": 300,
+    "lines": [
+     "Steal my off-grid Instagram content agent.",
+     "At 6am, the research agent checks 30 reels from 10 accounts I watch."
+    ]
+   }
+  },
+  {
+   "say": "A second check flags any claim I can't back up, and sends it back to rewrite.",
+   "focus": [
+    "fact",
+    "passes"
+   ],
+   "at": [
+    0,
+    0.6
+   ],
+   "warn": [
+    "passes"
+   ],
+   "cam": {
+    "x": 1429,
+    "y": 1120,
+    "z": 1.33
+   },
+   "pop": {
+    "on": "fact",
+    "hold": true,
+    "dx": -195,
+    "kind": "check",
+    "edge": "amber",
+    "icon": "🔎",
+    "title": "Fact check",
+    "sub": "Every claim needs proof",
+    "w": 600,
+    "h": 250,
+    "quote": "“This gets you 10 brand deals a week.”",
+    "verdict": "No proof. Sent back to rewrite."
+   }
+  },
+  {
+   "say": "Then it picks a style. An animated map, a talking head, a vlog, or a voiceover.",
+   "focus": [
+    "pick",
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+   ],
+   "at": [
+    0,
+    0.27,
+    0.5,
+    0.68,
+    0.82
+   ],
+   "zoom": 1.25,
+   "dy": 20
+  },
+  {
+   "say": "If I have to film it, I get a shot list.",
+   "focus": [
+    "s2"
+   ],
+   "zoom": 1.3,
+   "pop": {
+    "kind": "list",
+    "side": "below",
+    "gap": -40,
+    "dx": 130,
+    "icon": "🤳",
+    "title": "Shot list",
+    "sub": "Film in this order",
+    "w": 520,
+    "h": 305,
+    "rows": [
+     [
+      "Hook, straight to camera",
+      "1",
+      "coral"
+     ],
+     [
+      "Rain on the roof",
+      "2",
+      "blue"
+     ],
+     [
+      "Laptop on the counter",
+      "3",
+      "blue"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "If it's the map, it records the voice, draws every frame, and times each caption to the words.",
+   "focus": [
+    "video"
+   ],
+   "pop": {
+    "kind": "wave",
+    "icon": "🎙️",
+    "title": "Voiceover",
+    "sub": "Every word timed",
+    "w": 560,
+    "h": 335,
+    "frames": [
+     {
+      "g": 7,
+      "e": "⏰",
+      "t": "At 6am"
+     },
+     {
+      "g": 5,
+      "e": "🔎",
+      "t": "outliers"
+     },
+     {
+      "g": 3,
+      "e": "🪝",
+      "t": "hook"
+     },
+     {
+      "g": 1,
+      "e": "🗺️",
+      "t": "topic"
+     },
+     {
+      "g": 2,
+      "e": "✍️",
+      "t": "script"
+     }
+    ]
+   }
+  },
+  {
+   "say": "A frame check catches words running off the screen, and redraws it.",
+   "focus": [
+    "frame",
+    "looks"
+   ],
+   "at": [
+    0,
+    0.72
+   ],
+   "cam": {
+    "x": 1185,
+    "y": 1835,
+    "z": 1.33
+   },
+   "pop": {
+    "on": "frame",
+    "hold": true,
+    "kind": "frame",
+    "w": 300,
+    "h": 380,
+    "text": "LIVING OFF THE GRID IN HAWAI'I",
+    "emoji": "🌋"
+   }
+  },
+  {
+   "say": "It picks the cover, writes the caption, and sends it to my phone. I tap yes.",
+   "focus": [
+    "cover",
+    "yes"
+   ],
+   "at": [
+    0,
+    0.52
+   ],
+   "pop": [
+    {
+     "on": "cover",
+     "kind": "cover",
+     "w": 580,
+     "h": 320,
+     "caption": "I live off grid, and this runs my content while I sleep. Comment AGENT for the guide.",
+     "html": "<div class=\"sc\" style=\"background:#17161b\"><em style=\"top:10%;font-size:18px;color:#ff6b5b\">Steal my off-grid</em><em style=\"top:27%;font-size:14px\">Instagram content agent</em><div style=\"font-size:54px;padding-top:80px\">🗺️</div></div>"
+    },
+    {
+     "on": "yes",
+     "side": "below",
+     "gap": 62,
+     "kind": "phone",
+     "icon": "📱",
+     "title": "My phone",
+     "sub": "Now",
+     "w": 520,
+     "h": 270,
+     "msg": "Today's reel is ready. Post it at 7pm?"
+    }
+   ]
+  },
+  {
+   "say": "At 7pm, it posts to Instagram, TikTok, and YouTube Shorts.",
+   "focus": [
+    "wait",
+    "post",
+    "ig",
+    "tt",
+    "yt"
+   ],
+   "at": [
+    0,
+    0.2,
+    0.38,
+    0.58,
+    0.76
+   ],
+   "zoom": 1.3,
+   "dy": 20
+  },
+  {
+   "say": "The reply agent drafts answers in my voice, and the guide goes to everyone who comments the keyword.",
+   "focus": [
+    "reply"
+   ],
+   "pop": {
+    "kind": "chat",
+    "w": 580,
+    "h": 320,
+    "msgs": [
+     [
+      "them",
+      "💬 do you really live off grid??"
+     ],
+     [
+      "me",
+      "I do! Rainforest outside Hilo 🌧️"
+     ],
+     [
+      "them",
+      "💬 AGENT"
+     ],
+     [
+      "me",
+      "📄 DM: here's the guide!"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Three days later, the analytics agent pulls the views, shares, saves, and watch time.",
+   "focus": [
+    "wait3",
+    "stats"
+   ],
+   "at": [
+    0,
+    0.2
+   ],
+   "pop": {
+    "on": "stats",
+    "kind": "stats",
+    "icon": "📊",
+    "title": "How it did",
+    "sub": "My Vlogmas power outage reel",
+    "w": 560,
+    "h": 310,
+    "items": [
+     [
+      "Views",
+      "1,340"
+     ],
+     [
+      "My normal",
+      "106"
+     ],
+     [
+      "Watch time",
+      "12.3s"
+     ],
+     [
+      "Result",
+      "12x"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "If it's a hit, it writes three new hooks to test.",
+   "focus": [
+    "hit",
+    "hook2"
+   ],
+   "at": [
+    0,
+    0.25
+   ],
+   "pop": {
+    "on": "hook2",
+    "kind": "list",
+    "edge": "green",
+    "icon": "🔥",
+    "title": "Hit: 12x my normal",
+    "sub": "3 new hooks to test",
+    "w": 620,
+    "h": 305,
+    "rows": [
+     [
+      "Our power went out. We live off grid.",
+      "A",
+      "blue"
+     ],
+     [
+      "350 inches of rain broke our plan.",
+      "B",
+      "blue"
+     ],
+     [
+      "What do you do when solar isn't enough?",
+      "C",
+      "blue"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "If it flops, it writes down one lesson, like “real life beats UGC tips for you.”",
+   "focus": [
+    "lesson"
+   ],
+   "pop": {
+    "kind": "quote",
+    "side": "below",
+    "edge": "blue",
+    "icon": "📓",
+    "title": "Flop: below my normal",
+    "sub": "One lesson",
+    "w": 560,
+    "h": 180,
+    "text": "“Real life beats UGC tips for you.”"
+   }
+  },
+  {
+   "say": "That lesson goes back to the start, so tomorrow's video starts smarter.",
+   "focus": [
+    "doc",
+    "strategy"
+   ],
+   "at": [
+    0,
+    0.5
+   ],
+   "zoom": 1.3
+  },
+  {
+   "say": "Then the whole thing starts again.",
+   "view": "all"
+  },
+  {
+   "say": "I put every agent and every prompt into one guide. Comment “AGENT” and I'll send it to you.",
+   "view": "cta"
+  }
+ ],
+ "cta": {
+  "word": "AGENT",
+  "avatar": "🌺",
+  "icons": [
+   "instagram",
+   "tiktok",
+   "youtube",
+   "claude"
+  ]
+ }
+}
